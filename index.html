@@ -149,6 +149,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .row.you{background:#24321A;outline:2px solid var(--lime);animation:pop .6s ease}
 @keyframes pop{40%{transform:scale(1.03)}}
 .pos{width:26px;font-family:Archivo,sans-serif;font-style:italic;font-weight:900;font-size:18px;color:var(--mut);flex:none}
+.lv{display:inline-flex;align-items:center;gap:3px;font-weight:700;flex:none;white-space:nowrap}
+.lv svg{flex:none}
+.lv.ouro{color:#F5C842}.lv.prata{color:var(--lime)}
+.lvcard{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--card);margin-top:8px}
+.lvdot{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--bg)}
+.splits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:10px;font-size:13px}
+.splits div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #ffffff10;padding:4px 0}
 .ver{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
 .empty{text-align:center;color:var(--mut);padding:26px 14px}
 .fi{padding:14px;display:flex;gap:12px}
@@ -168,7 +175,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="seg" id="scopes" role="group" aria-label="Alcance"></div>
     <div id="mecard"></div>
     <div id="coach"></div>
-    <div class="lbl" style="display:flex;justify-content:space-between;padding:16px 4px 6px"><span>Atleta</span><span>Tempo</span></div>
+    <div class="lbl" id="list-head" style="display:flex;justify-content:space-between;align-items:center;padding:16px 4px 6px"><span>Atleta</span><button id="b-trust" style="color:var(--lime);font-size:12px;font-weight:600;min-height:32px">Como validamos?</button><span>Tempo</span></div>
     <div id="list" style="display:flex;flex-direction:column;gap:6px"></div>
     <p class="sub" style="text-align:center;margin:14px 0 0;font-size:12px">Atletas e tempos fictícios para a demonstração. Toque num atleta para ver o perfil.</p>
   </div>
@@ -232,9 +239,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <div id="wks" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"></div>
   <button class="simbtn" id="b-sim"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="14" rx="3"/><path d="M9 2h6M9 22h6M12 9v3l2 1"/></svg>Simular corrida no relógio</button>
   <div class="dash">
-    <b style="font-size:15px">Hyrox ou CrossFit?</b>
-    <div class="sub" style="margin-top:4px">Lance o tempo manualmente e envie o vídeo ou o resultado oficial para validação.</div>
-    <button class="small" data-go="manual" style="margin-top:12px">Lançar com vídeo</button>
+    <b style="font-size:15px">Fez Hyrox?</b>
+    <div class="sub" style="margin-top:4px">Importe o resultado oficial pelo número de peito ou envie um simulado para o coach do seu box validar. CrossFit chega em breve.</div>
+    <button class="small" data-go="manual" style="margin-top:12px">Enviar tempo de Hyrox</button>
   </div>
   <div style="flex:1;min-height:16px"></div>
   <div class="card" style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none" id="est"></div>
@@ -242,16 +249,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </section>
 
 <section class="scr hero" id="s-manual">
-  <div class="top" style="justify-content:flex-start"><button class="iconbtn" data-back aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="disp" style="font-size:24px">Lançar com vídeo</div></div>
-  <form id="f-man" novalidate style="display:flex;flex-direction:column;flex:1">
-    <div class="field"><label class="lbl" for="m-cat">Modalidade</label><select id="m-cat"><option value="hyrox">Hyrox</option><option value="fran">CrossFit · Fran</option></select></div>
-    <div class="field"><label class="lbl" for="m-time">Tempo (mm:ss ou h:mm:ss)</label><input id="m-time" inputmode="numeric" placeholder="1:18:42" autocomplete="off"></div>
-    <div class="field"><label class="lbl" for="m-vid">Vídeo ou foto do resultado</label><input id="m-vid" type="file" accept="video/*,image/*" style="padding:13px 16px;height:auto"></div>
-    <div class="err" id="man-err" role="alert"></div>
-    <p class="sub">Seu tempo entra no ranking como <b>em análise</b>. Na demo, a validação do juiz chega em alguns segundos.</p>
-    <div style="flex:1"></div>
-    <button class="btn">Enviar para análise</button>
-  </form>
+  <div class="top" style="justify-content:flex-start"><button class="iconbtn" data-back aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="disp" style="font-size:24px">Tempo de Hyrox</div></div>
+  <p class="sub" style="margin:10px 0 0">Escolha como o seu tempo foi medido. Só tempos oficiais ou validados entram no ranking.</p>
+  <div class="seg" id="man-seg" role="group" aria-label="Como o tempo foi medido"></div>
+  <div id="man-body" style="display:flex;flex-direction:column;flex:1"></div>
 </section>
 
 <!-- ============ RELÓGIOS ============ -->
@@ -388,7 +389,7 @@ const CATS = [
   {id:'10k', label:'Corrida 10K', short:'10K', km:10, base:2280, step:110, auto:true},
   {id:'21k', label:'Meia maratona', short:'21K', km:21.1, base:5100, step:260, auto:true},
   {id:'hyrox', label:'Hyrox', short:'Hyrox', base:3900, step:240},
-  {id:'fran', label:'CrossFit · Fran', short:'Fran', base:150, step:22}
+  {id:'fran', label:'CrossFit · Fran', short:'Fran', base:150, step:22, soon:true}
 ];
 const catOf = id => CATS.find(c => c.id === id);
 const SCOPES = [{id:'cidade',label:'Natal',k:1},{id:'brasil',label:'Brasil',k:.72},{id:'box',label:'Minha academia',k:1.18}];
@@ -425,6 +426,11 @@ const ROUTES = [
 ];
 const routeOf = id => ROUTES.find(r => r.id === id);
 const LEAGUE = [{name:'Natal Runners', pts:4820, ath:212}, {name:'CrossFit Ponta Negra', pts:4410, ath:168}, {name:'Assessoria Pé na Areia', pts:3975, ath:143}, {name:'Box Potengi', pts:3300, ath:97}];
+const HX_EVENTS = ['Hyrox Fortaleza 2026', 'Hyrox Rio de Janeiro 2026', 'Hyrox São Paulo 2026'];
+const HX_ST = ['SkiErg 1000 m','Sled Push 50 m','Sled Pull 50 m','Burpee Broad Jump 80 m','Remo 1000 m','Farmers Carry 200 m','Sandbag Lunges 100 m','Wall Balls 100'];
+const LV = {ouro:{name:'Oficial', color:'#F5C842'}, prata:{name:'Validado', color:'#D4F542'}};
+const lvOf = r => r ? (r.lvl || (r.ver ? 'prata' : null)) : null;
+const lvBadge = l => l ? `<span class="lv ${l}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>${LV[l].name}</span> · ` : '';
 const CHAL = [
   {id:'patro', title:'50 km em dezembro', desc:'Complete 50 km no mês e ganhe 20% de desconto + kit exclusivo da marca parceira.', tag:'Patrocinado', who:2860, kind:'km', target:50, sponsor:true},
   {id:'sub25', title:'Sub-25 no 5K', desc:'Corra 5 km abaixo de 25:00 até 31/12.', tag:'Dezembro', who:312, kind:'beat', cat:'5k', target:1500},
@@ -449,14 +455,15 @@ function board(c, sc){
   for (let i = 0; i < n; i++) {
     const name = NAMES[(i + off) % NAMES.length];
     rows.push({ name, time: C.base*(sc==='brasil'?.9:1) + C.step*k*(i + i*i/18) + ((i*37)%11),
-      src: C.auto ? SRC[(i+off)%SRC.length] : (i%3===2 ? 'Em análise' : 'Validado por juiz'), ver: C.auto || i%3!==2 });
+      src: C.auto ? (i%4===1 ? 'Chip · Corrida de Natal' : 'GPS · ' + SRC[(i+off)%SRC.length]) : (i%2 ? 'Coach · ' + BOXES[(i+off)%BOXES.length] : 'Chip · ' + HX_EVENTS[i%3]),
+      lvl: C.auto ? (i%4===1 ? 'ouro' : 'prata') : (i%2 ? 'prata' : 'ouro') });
   }
   const r = S.recs[c];
-  if (r && (sc !== 'box' || S.box)) rows.push({name:S.name, time:r.t, src:r.src, ver:r.ver, you:true});
+  if (r && lvOf(r) && (sc !== 'box' || S.box)) rows.push({name:S.name, time:r.t, src:r.src, lvl:lvOf(r), you:true});
   return rows.sort((a,b) => a.time - b.time);
 }
 const myPos = c => { const i = board(c,'cidade').findIndex(r => r.you); return i < 0 ? null : i + 1; };
-const athlete = name => { const out = {}; CATS.forEach(c => { const b = board(c.id,'cidade'); const i = b.findIndex(r => r.name === name && !r.you); if (i >= 0) out[c.id] = {pos:i+1, time:b[i].time, src:b[i].src, ver:b[i].ver}; }); return out; };
+const athlete = name => { const out = {}; CATS.filter(c => !c.soon).forEach(c => { const b = board(c.id,'cidade'); const i = b.findIndex(r => r.name === name && !r.you); if (i >= 0) out[c.id] = {pos:i+1, time:b[i].time, src:b[i].src, ver:b[i].ver}; }); return out; };
 const medal = ['#D4F542','#C9D3E6','#E0A96D'];
 const vsvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D4F542" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 
@@ -470,6 +477,8 @@ function drawRank(){
   if (view === 'routes') return drawRoutes();
   $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}</button>`).join('');
   $('#scopes').innerHTML = SCOPES.map(s => `<button data-sc="${s.id}" aria-pressed="${s.id===scope}">${esc(s.id==='box' && S.box ? S.box : s.label)}</button>`).join('');
+  if (catOf(cat).soon) { drawSoon(); return; }
+  $('#list').style.display = '';
   const rows = board(cat, scope), C = catOf(cat), yi = rows.findIndex(r => r.you);
   const goTo = C.auto ? 'send' : 'manual';
   if (scope === 'box' && !S.box) {
@@ -481,9 +490,86 @@ function drawRank(){
   } else {
     $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">${C.label}</div><div class="disp" style="font-size:24px;line-height:1.15">Você ainda não<br>está aqui</div></div><button class="go" data-go="${goTo}">Enviar tempo</button></div>`;
   }
-  $('#list').innerHTML = rows.map((r,i) => `<button class="row ${i<3?'top3':''} ${r.you?'you':''}" ${r.you?'id="you" data-go="prof"':'data-ath="'+esc(r.name)+'"'}><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div class="av" ${r.you?'style="background:var(--lime);color:var(--bg)"':''}>${esc(ini(r.name))}</div><div style="flex:1"><div style="font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}${r.you?' <span class="lime" style="font-size:12px">(você)</span>':''}</div><div class="ver">${r.ver ? vsvg + '<span class="lime">Verificado</span> · ' : '<span style="color:var(--warn)">●</span> '}${esc(r.src)}</div></div><div class="tm">${fmt(r.time)}</div></button>`).join('');
+  $('#list').innerHTML = rows.map((r,i) => `<button class="row ${i<3?'top3':''} ${r.you?'you':''}" ${r.you?'id="you" data-go="prof"':'data-ath="'+esc(r.name)+'"'}><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div class="av" ${r.you?'style="background:var(--lime);color:var(--bg)"':''}>${esc(ini(r.name))}</div><div style="flex:1"><div style="font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}${r.you?' <span class="lime" style="font-size:12px">(você)</span>':''}</div><div class="ver">${lvBadge(r.lvl)}${esc(r.src)}</div></div><div class="tm">${fmt(r.time)}</div></button>`).join('');
   drawCoach(rows, yi, C);
   if (flash === cat && $('#you')) { setTimeout(() => $('#you')?.scrollIntoView({block:'center', behavior:'smooth'}), 80); flash = null; }
+}
+
+/* ---------- CrossFit em breve + níveis ---------- */
+function drawSoon(){
+  $('#scopes').innerHTML = SCOPES.map(s => `<button data-sc="${s.id}" aria-pressed="${s.id===scope}">${esc(s.id==='box' && S.box ? S.box : s.label)}</button>`).join('');
+  $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">CrossFit · em breve</div><div class="disp" style="font-size:24px;line-height:1.15">WODs com juiz<br>chegam na fase 3</div><div style="font-size:13px;font-weight:600;margin-top:4px">Fran, Grace e Murph validados pelo box</div></div><button class="go" id="b-cfnotify">${S.cfNotify ? 'Você será avisado ✓' : 'Me avise'}</button></div>`;
+  $('#coach').innerHTML = `<div class="coach"><div class="lbl">Como vai funcionar</div>
+  <div class="tgt"><div style="flex:1"><b style="font-size:14px">Juiz no box parceiro</b><div class="sub" style="font-size:12px">O coach valida no app, como no CrossFit Open.</div></div></div>
+  <div class="tgt"><div style="flex:1"><b style="font-size:14px">Ou vídeo gravado no Target Time</b><div class="sub" style="font-size:12px">Cronômetro impresso na imagem, sem edição, revisado antes de entrar.</div></div></div></div>`;
+  $('#list').innerHTML = ''; $('#list').style.display = 'none';
+}
+function openTrust(){
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Como validamos os tempos</div><p class="sub">Só entram no ranking tempos com prova. É isso que deixa o Target Time confiável.</p>
+  <div class="lvcard"><span class="lvdot" style="background:#F5C842">1</span><div><b>Oficial</b><div class="sub">Resultado de prova com chip, importado da cronometragem oficial (ex.: Hyrox, corridas com chip).</div></div></div>
+  <div class="lvcard"><span class="lvdot" style="background:#D4F542">2</span><div><b>Validado</b><div class="sub">Treino do relógio com GPS checado (ritmo humano, distância, checkpoints) ou simulado aprovado pelo coach de um box parceiro.</div></div></div>
+  <div class="lvcard" style="opacity:.75"><span class="lvdot" style="background:#8E9AB8">3</span><div><b>Treino pessoal</b><div class="sub">Lançado pelo próprio atleta, sem prova. Fica só no seu perfil e nunca entra no ranking.</div></div></div>
+  <button class="ghost" data-close style="margin-top:10px">Entendi</button>`);
+}
+
+/* ---------- Hyrox: oficial, box, pessoal ---------- */
+let manMode = 'oficial', hxFound = null;
+const hxSplits = t => { const run = t * .5, st = t * .42, w = [.11,.1,.12,.15,.12,.07,.15,.18], out = [];
+  for (let i = 0; i < 8; i++) { out.push(['Corrida ' + (i+1), run/8 * (0.94 + (i%3)*.04)]); out.push([HX_ST[i], st * w[i]]); } return out; };
+function drawManual(){
+  const modes = [['oficial','Prova oficial'],['box','Simulado no box'],['pessoal','Treino pessoal']];
+  $('#man-seg').innerHTML = modes.map(([id,l]) => `<button data-mmode="${id}" aria-pressed="${manMode===id}">${l}</button>`).join('');
+  const boxes = [...new Set([...(S.box ? [S.box] : []), ...LEAGUE.map(x => x.name)])];
+  const body = $('#man-body');
+  if (manMode === 'oficial') {
+    body.innerHTML = `<div class="lvcard" style="margin-top:14px"><span class="lvdot" style="background:#F5C842">1</span><div><b>Nível Oficial</b><div class="sub">Buscamos seu tempo na cronometragem da prova. Não precisa digitar nada.</div></div></div>
+    <div class="field"><label class="lbl" for="hx-ev">Prova</label><select id="hx-ev">${HX_EVENTS.map(e => `<option>${e}</option>`).join('')}</select></div>
+    <div class="field"><label class="lbl" for="hx-bib">Número de peito</label><input id="hx-bib" inputmode="numeric" maxlength="5" placeholder="Ex.: 1482" autocomplete="off"></div>
+    <div class="err" id="man-err" role="alert"></div><div id="hx-res"></div><div style="flex:1;min-height:12px"></div>
+    <button class="btn" id="hx-find">Buscar resultado oficial</button>`;
+  } else if (manMode === 'box') {
+    body.innerHTML = `<div class="lvcard" style="margin-top:14px"><span class="lvdot" style="background:#D4F542">2</span><div><b>Nível Validado</b><div class="sub">O coach do box parceiro confirma o seu simulado no app. Só depois o tempo entra no ranking.</div></div></div>
+    <div class="field"><label class="lbl" for="bx-box">Box parceiro</label><select id="bx-box">${boxes.map(b => `<option>${esc(b)}</option>`).join('')}</select></div>
+    <div class="field"><label class="lbl" for="bx-time">Tempo do simulado (h:mm:ss)</label><input id="bx-time" inputmode="numeric" placeholder="1:18:42" autocomplete="off"></div>
+    <div class="field"><label class="lbl" for="bx-vid">Vídeo do simulado (opcional)</label><input id="bx-vid" type="file" accept="video/*" style="padding:13px 16px;height:auto"></div>
+    <div class="err" id="man-err" role="alert"></div>${(S.pending||[]).length ? `<div class="sub" style="margin-top:6px">${S.pending.length} simulado(s) aguardando o coach.</div>` : ''}<div style="flex:1;min-height:12px"></div>
+    <button class="btn" id="bx-send">Enviar para o coach validar</button>`;
+  } else {
+    const list = (S.personal||[]).slice(-3).reverse();
+    body.innerHTML = `<div class="lvcard" style="margin-top:14px;opacity:.85"><span class="lvdot" style="background:#8E9AB8">3</span><div><b>Treino pessoal</b><div class="sub">Para acompanhar sua evolução. Fica só no seu perfil e não entra no ranking.</div></div></div>
+    <div class="field"><label class="lbl" for="ps-time">Tempo (h:mm:ss)</label><input id="ps-time" inputmode="numeric" placeholder="1:22:10" autocomplete="off"></div>
+    <div class="err" id="man-err" role="alert"></div>
+    ${list.length ? `<div class="lbl" style="margin-top:10px">Últimos registros</div>${list.map(p => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10;font-size:14px"><span>${dayName(p.at)}</span><span class="tm" style="font-size:15px">${fmt(p.t)}</span></div>`).join('')}` : ''}
+    <div style="flex:1;min-height:12px"></div><button class="btn" id="ps-save">Salvar no meu perfil</button>`;
+  }
+}
+function hxFind(){
+  const bib = $('#hx-bib').value.trim(), ev = $('#hx-ev').value;
+  if (!/^\d{1,5}$/.test(bib)) { $('#man-err').textContent = 'Digite só os números do seu peito (até 5 dígitos).'; return; }
+  $('#man-err').textContent = '';
+  $('#hx-res').innerHTML = '<div class="card" style="padding:16px;margin-top:12px;display:flex;align-items:center;gap:10px"><span class="spin"></span><span class="sub">Consultando a cronometragem oficial…</span></div>';
+  setTimeout(() => {
+    const digits = bib.split('').reduce((a,d) => a + +d, 0), t = 4020 + (digits * 137 + +bib) % 1800;
+    hxFound = {t, ev, bib};
+    const better = !S.recs.hyrox || t < S.recs.hyrox.t;
+    $('#hx-res').innerHTML = `<div class="card" style="padding:16px;margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="lbl">${esc(ev)} · peito ${esc(bib)}</div><div style="font-weight:700">${esc(S.name)}</div></div><span class="lv ouro">${crown} Oficial</span></div>
+    <div class="disp" style="font-size:36px;margin-top:6px">${fmt(t)}</div><div class="splits">${hxSplits(t).map(([n,v]) => `<div><span class="sub" style="font-size:12px">${n}</span><span class="tm" style="font-size:13px">${fmt(v)}</span></div>`).join('')}</div>
+    ${better ? '' : `<div class="sub" style="margin-top:10px">Seu recorde atual (${fmt(S.recs.hyrox.t)}) é melhor que esse resultado.</div>`}</div>`;
+    const b = $('#hx-find'); b.id = 'hx-add'; b.textContent = better ? 'Adicionar ao ranking' : 'Buscar outro resultado'; if (!better) { b.id = 'hx-find'; hxFound = null; }
+  }, 1600);
+}
+function validateLater(c, t, box){
+  S.pending = (S.pending || []).concat([{c, t, box, at:Date.now()}]); save();
+  notify('Seu simulado de ' + fmt(t) + ' foi enviado para o coach do ' + box + '.', 'info');
+  setTimeout(() => {
+    S.pending = (S.pending || []).filter(p => !(p.t === t && p.box === box));
+    const old = S.recs[c];
+    if (!old || t < old.t) { S.recs[c] = {t, src:'Coach · ' + box, lvl:'prata', ver:true, at:Date.now()}; S.sent++;
+      const pos = myPos(c); S.events.unshift({id:'e'+Date.now(), txt:'teve o simulado de Hyrox validado pelo coach do ' + box, cat:c, t, at:Date.now(), k:0});
+      notify('O coach do ' + box + ' validou seu simulado: ' + fmt(t) + ' (#' + pos + ' em Natal).', 'up'); toast('Coach validou seu Hyrox: #' + pos + ' em Natal'); confetti(); }
+    else notify('Simulado validado, mas seu recorde atual continua melhor.', 'info');
+    save(); checkChallenges(); if (cur === 'rank') drawRank(); if (cur === 'manual') drawManual();
+  }, 8000);
 }
 
 /* ---------- coach do próximo alvo ---------- */
@@ -570,7 +656,7 @@ function runRoute(id){
 async function makeStory(kind, id){
   let title, big, pos, sub2, km;
   if (kind === 'route') { const R = routeOf(id), b = routeBoard(id), yi = b.findIndex(r => r.you); title = R.name; big = fmt(b[yi].time); pos = yi + 1; sub2 = yi === 0 ? 'REI DO PERCURSO' : 'GPS VERIFICADO'; km = R.km; }
-  else { const C = catOf(id), b = board(id, 'cidade'), yi = b.findIndex(r => r.you); if (yi < 0) return null; title = C.label; big = fmt(b[yi].time); pos = yi + 1; sub2 = b[yi].ver ? 'TEMPO VERIFICADO' : 'EM ANÁLISE'; km = C.km; }
+  else { const C = catOf(id), b = board(id, 'cidade'), yi = b.findIndex(r => r.you); if (yi < 0) return null; title = C.label; big = fmt(b[yi].time); pos = yi + 1; sub2 = b[yi].lvl === 'ouro' ? 'TEMPO OFICIAL' : 'TEMPO VALIDADO'; km = C.km; }
   try { await Promise.all(['italic 900 100px Archivo','600 40px Inter','700 40px Inter'].map(f => document.fonts.load(f))); } catch(_) {}
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const g = x.createRadialGradient(W*.75, H*.18, 50, W*.6, H*.35, H*.9); g.addColorStop(0,'#1E2B52'); g.addColorStop(.6,'#0B1120'); g.addColorStop(1,'#070B16'); x.fillStyle = g; x.fillRect(0,0,W,H);
@@ -691,11 +777,11 @@ function drawSend(){
   $('#b-send').disabled = !!worse;
   $('#b-send').textContent = worse ? 'Não supera seu recorde de ' + fmt(r.t) : (r ? 'Enviar novo recorde (−' + fmt(r.t - w.t) + ')' : 'Enviar para o ranking');
 }
-function submitTime(c, t, src, ver, wid){
+function submitTime(c, t, src, lvl, wid){
   const before = myPos(c), old = S.recs[c];
-  S.recs[c] = {t, src, ver, at:Date.now()}; S.sent++; if (wid) S.used[wid] = 1;
+  S.recs[c] = {t, src, lvl, ver:true, at:Date.now()}; S.sent++; if (wid) S.used[wid] = 1;
   const after = myPos(c), C = catOf(c);
-  S.events.unshift({id:'e'+Date.now(), txt: old ? 'bateu o recorde pessoal no ' + C.short + (ver?'':' (em análise)') : 'entrou no ranking de ' + C.label + (ver?'':' (em análise)'), cat:c, t, at:Date.now(), k:0});
+  S.events.unshift({id:'e'+Date.now(), txt: old ? 'bateu o recorde pessoal no ' + C.short : 'entrou no ranking de ' + C.label + (lvl === 'ouro' ? ' com tempo oficial' : ''), cat:c, t, at:Date.now(), k:0});
   const b = board(c,'cidade'), passed = before ? b.slice(after, before).filter(r => !r.you).map(r => r.name) : [];
   if (passed.length) notify('Você passou ' + passed.slice(0,2).join(' e ') + (passed.length > 2 ? ' e mais ' + (passed.length-2) : '') + ' no ' + C.short + '. Agora é #' + after + '.', 'up');
   else notify('Seu tempo de ' + fmt(t) + ' no ' + C.short + ' entrou em #' + after + ' de Natal.', 'up');
@@ -706,7 +792,6 @@ function submitTime(c, t, src, ver, wid){
   if (after <= 10 || old) confetti();
   const fan = NAMES[(S.sent * 3) % NAMES.length];
   setTimeout(() => { notify(fan + ' deu kudos no seu tempo de ' + fmt(t) + '.', 'info'); toast(esc(fan) + ' curtiu seu tempo'); }, 6000);
-  if (!ver) setTimeout(() => { if (S.recs[c] && !S.recs[c].ver) { S.recs[c].ver = true; S.recs[c].src = 'Validado por juiz'; notify('Seu tempo de ' + C.label + ' foi validado pelo juiz.', 'up'); save(); if (cur === 'rank') drawRank(); toast('Tempo validado pelo juiz ✓'); } }, 9000);
 }
 
 /* ---------- relógios ---------- */
@@ -820,7 +905,7 @@ function go(id, noHist){
   $$('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
   $('#nav').classList.toggle('on', MAIN.includes(id));
   MAIN.forEach(n => { const b = $('#n-' + n); if (n === id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  ({rank:drawRank, chal:drawChal, send:drawSend, prof:drawProf, watch:drawWatch})[id]?.();
+  ({rank:drawRank, chal:drawChal, send:drawSend, prof:drawProf, watch:drawWatch, manual:drawManual})[id]?.();
   const sc = $('#s-' + id); if (sc) sc.scrollTop = 0;
 }
 function back(){ let p = prev.pop(); while (p && !['rank','chal','watch','prof','send'].includes(p)) p = prev.pop(); go(p || 'rank', true); }
@@ -840,7 +925,7 @@ $('#p-no').addEventListener('click', () => { $('#perm').classList.remove('on'); 
 $('#p-yes').addEventListener('click', () => { $('#perm').classList.remove('on'); S.connected = true; S.synced = false; S.syncAt.apple = Date.now(); notify('Apple Watch conectado via Apple Saúde.', 'info'); save(); toast('Apple Saúde conectado ✓'); go('send'); });
 $('#b-bell').addEventListener('click', openNotifs);
 $('#b-edit').addEventListener('click', editProfile);
-$('#b-send').addEventListener('click', () => { const w = S.workouts.find(x => x.id === pick); if (w) submitTime(w.cat, w.t, 'Apple Watch', true, w.id); });
+$('#b-send').addEventListener('click', () => { const w = S.workouts.find(x => x.id === pick); if (w) submitTime(w.cat, w.t, 'GPS · Apple Watch', 'prata', w.id); });
 $('#b-sim').addEventListener('click', e => {
   const b = e.currentTarget; if (b.dataset.busy) return; b.dataset.busy = 1;
   b.innerHTML = '<span class="spin"></span>Recebendo treino do relógio…';
@@ -856,15 +941,6 @@ $('#b-sim').addEventListener('click', e => {
     toast('Nova corrida chegou do Apple Watch: ' + catOf(c).short + ' em ' + fmt(t));
     drawSend(); checkChallenges();
   }, 1400);
-});
-$('#f-man').addEventListener('submit', e => { e.preventDefault(); const c = $('#m-cat').value, t = parse($('#m-time').value);
-  const C = catOf(c), lo = c === 'fran' ? 90 : 2400, hi = c === 'fran' ? 1800 : 10800;
-  if (!t) { $('#man-err').textContent = 'Use o formato mm:ss ou h:mm:ss, por exemplo 1:18:42.'; return; }
-  if (t < lo || t > hi) { $('#man-err').textContent = 'Esse tempo parece fora do normal para ' + C.label + '. Confira e tente de novo.'; return; }
-  if (S.recs[c] && S.recs[c].t <= t) { $('#man-err').textContent = 'Seu recorde atual é ' + fmt(S.recs[c].t) + '. Envie um tempo melhor.'; return; }
-  $('#man-err').textContent = '';
-  const vid = $('#m-vid').files.length; e.target.reset();
-  submitTime(c, t, vid ? 'Em análise · vídeo enviado' : 'Em análise', false);
 });
 $('#p-chartcat').addEventListener('change', e => { chartCat = e.target.value; drawChart(); });
 $('#b-reset').addEventListener('click', () => openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Reiniciar a demonstração?</div><p class="sub">Apaga seu nome, tempos e conexões deste aparelho para mostrar o app do zero.</p><button class="btn" data-reset style="background:#FF6B6B">Reiniciar</button><button class="ghost" data-close>Cancelar</button>`));
@@ -884,6 +960,18 @@ document.addEventListener('click', e => {
   if (el = q('[data-cat]')) { cat = el.dataset.cat; drawRank(); return; }
   if (el = q('[data-sc]')) { scope = el.dataset.sc; drawRank(); return; }
   if (q('#b-edit2') || q('#b-edit3')) { editProfile(); return; }
+  if (q('#b-trust')) { openTrust(); return; }
+  if (q('#b-cfnotify')) { S.cfNotify = true; save(); notify('Você será avisado quando o CrossFit chegar ao Target Time.', 'info'); drawRank(); toast('Combinado! Avisamos quando abrir.'); return; }
+  if (el = q('[data-mmode]')) { manMode = el.dataset.mmode; hxFound = null; drawManual(); return; }
+  if (q('#hx-find')) { hxFind(); return; }
+  if (q('#hx-add')) { if (hxFound) { const f = hxFound; hxFound = null; submitTime('hyrox', f.t, 'Chip · ' + f.ev, 'ouro'); } return; }
+  if (q('#bx-send')) { const t = parse($('#bx-time').value), box = $('#bx-box').value;
+    if (!t) { $('#man-err').textContent = 'Use o formato h:mm:ss, por exemplo 1:18:42.'; return; }
+    if (t < 2400 || t > 10800) { $('#man-err').textContent = 'Esse tempo parece fora do normal para Hyrox. Confira e tente de novo.'; return; }
+    validateLater('hyrox', t, box); toast('Enviado! O coach do ' + box + ' vai validar.'); drawManual(); return; }
+  if (q('#ps-save')) { const t = parse($('#ps-time').value);
+    if (!t) { $('#man-err').textContent = 'Use o formato h:mm:ss, por exemplo 1:22:10.'; return; }
+    S.personal = (S.personal || []).concat([{c:'hyrox', t, at:Date.now()}]); save(); toast('Salvo no seu perfil (não entra no ranking)'); drawManual(); return; }
   if (el = q('[data-story]')) { openStory(el.dataset.story); return; }
   if (el = q('[data-runroute]')) { runRoute(el.dataset.runroute); return; }
   if (el = q('[data-route]')) { openRoute(el.dataset.route); return; }
