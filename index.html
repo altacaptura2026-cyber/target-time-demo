@@ -162,18 +162,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     <div class="disp brand" style="font-size:22px"><svg width="26" height="26" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="13" stroke-linecap="round"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div>
     <button class="iconbtn" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button>
   </div>
-  <div class="tabs" role="group" aria-label="Visão"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="feed" aria-pressed="false">Feed</button></div>
+  <div class="tabs" role="group" aria-label="Visão"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="routes" aria-pressed="false">Percursos</button><button data-view="feed" aria-pressed="false">Feed</button></div>
   <div id="v-rank" style="display:flex;flex-direction:column">
     <div class="chips" id="cats" role="group" aria-label="Modalidade"></div>
     <div class="seg" id="scopes" role="group" aria-label="Alcance"></div>
     <div id="mecard"></div>
+    <div id="coach"></div>
     <div class="lbl" style="display:flex;justify-content:space-between;padding:16px 4px 6px"><span>Atleta</span><span>Tempo</span></div>
     <div id="list" style="display:flex;flex-direction:column;gap:6px"></div>
     <p class="sub" style="text-align:center;margin:14px 0 0;font-size:12px">Atletas e tempos fictícios para a demonstração. Toque num atleta para ver o perfil.</p>
   </div>
+  <div id="v-routes" style="display:none;flex-direction:column;gap:12px;margin-top:14px"></div>
   <div id="v-feed" style="display:none;flex-direction:column;gap:10px;margin-top:14px"></div>
 </section>
 
+<style>
+.coach{margin-top:10px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid #ffffff10;flex:none}
+.coach .tgt{display:flex;align-items:center;gap:12px;padding:10px 0}
+.coach .tgt+.tgt{border-top:1px solid #ffffff10}
+.pace{font-family:Archivo,sans-serif;font-weight:800;font-style:italic;font-size:20px;color:var(--lime);white-space:nowrap}
+.rt{padding:0;overflow:hidden;width:100%;text-align:left}
+.rt .mapw{position:relative;height:150px;background:#0E1730}
+.rt .mapw svg{position:absolute;inset:0;width:100%;height:100%}
+.king{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:#F5C84222;color:#F5C842;font-size:12px;font-weight:700;white-space:nowrap}
+.chk2{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;opacity:.35;transition:opacity .3s}
+.chk2.ok{opacity:1}
+.chk2 .ci{width:22px;height:22px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.chk2.ok .ci{background:var(--ok)}
+.lg{display:flex;align-items:center;gap:10px;padding:9px 0}
+.lg+.lg{border-top:1px solid #ffffff10}
+.lg .b{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.lg .b i{display:block;height:100%;background:var(--lime);border-radius:3px}
+.lg.mine .b i{background:#F5C842}
+.sponsor{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:#ffffff08;border:1px dashed #ffffff26}
+.sponsor .lo{width:44px;height:44px;border-radius:10px;background:repeating-linear-gradient(45deg,#ffffff10 0 6px,#ffffff05 6px 12px);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--soft);text-align:center;line-height:1.1;flex:none}
+.story-img{display:block;width:100%;max-width:260px;margin:0 auto;border-radius:18px;box-shadow:0 20px 50px #000a}
+.sharebtn{width:44px;height:44px;border-radius:12px;background:#0B112022;color:var(--bg);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;flex:none}
+</style>
 <!-- ============ DESAFIOS ============ -->
 <style>
 .ch{padding:16px;position:relative;overflow:hidden}
@@ -187,6 +212,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="lbl" style="font-size:13px">Competir</div>
   <div class="disp" style="font-size:32px;line-height:1.1;margin:2px 0 4px">Desafios</div>
   <p class="sub" style="margin:0 0 6px">Entre num desafio e seus treinos contam automaticamente.</p>
+  <div id="league"></div>
   <div id="chal" style="display:flex;flex-direction:column;gap:12px;margin-top:8px"></div>
 </section>
 
@@ -389,7 +415,18 @@ const seedWorkouts = () => [
   {id:'w8', cat:'5k', km:5.00, t:1452, at:NOW - 44*DAY},
   {id:'w9', cat:'5k', km:5.02, t:1498, at:NOW - 58*DAY}
 ];
+const ROUTES = [
+  {id:'costeira', name:'Via Costeira 5K', short:'Via Costeira', km:5.0, elev:38, base:1065, step:47, desc:'Beira-mar, ida e volta, quase plano.', who:1840,
+   d:'M30 140 C 70 132, 95 118, 125 104 S 185 78, 215 62 S 262 38, 292 30', zone:'<path d="M190 0 H320 V180 H300 C 270 150, 250 120, 236 92 S 206 30, 190 0 Z" fill="#1B3A6B" opacity=".55"/><text x="282" y="160" fill="#8AB4FF" font-size="10" font-weight="600" text-anchor="end">Oceano</text>'},
+  {id:'ponte', name:'Subida da Ponte Newton Navarro', short:'Ponte Newton Navarro', km:1.8, elev:56, base:432, step:21, desc:'Tiro curto com subida forte no vão central.', who:960,
+   d:'M28 148 L 96 128 Q 165 20 232 66 L 292 80', zone:'<path d="M0 112 C 80 100, 160 118, 320 100 V140 C 160 158, 80 140, 0 152 Z" fill="#1B3A6B" opacity=".55"/><text x="20" y="134" fill="#8AB4FF" font-size="10" font-weight="600">Rio Potengi</text>'},
+  {id:'dunas', name:'Trilha do Parque das Dunas', short:'Parque das Dunas', km:3.2, elev:74, base:842, step:39, desc:'Areia, subidas e sombra. Tempo bruto vale ouro.', who:715,
+   d:'M40 150 C 78 104, 58 74, 108 62 S 168 110, 200 72 S 254 28, 292 48', zone:'<path d="M20 40 C 80 10, 170 20, 230 30 S 310 90, 290 150 C 220 175, 90 170, 40 150 S -20 70, 20 40 Z" fill="#1F4D35" opacity=".5"/><text x="168" y="160" fill="#7FD6A2" font-size="10" font-weight="600">Mata atlântica</text>'}
+];
+const routeOf = id => ROUTES.find(r => r.id === id);
+const LEAGUE = [{name:'Natal Runners', pts:4820, ath:212}, {name:'CrossFit Ponta Negra', pts:4410, ath:168}, {name:'Assessoria Pé na Areia', pts:3975, ath:143}, {name:'Box Potengi', pts:3300, ath:97}];
 const CHAL = [
+  {id:'patro', title:'50 km em dezembro', desc:'Complete 50 km no mês e ganhe 20% de desconto + kit exclusivo da marca parceira.', tag:'Patrocinado', who:2860, kind:'km', target:50, sponsor:true},
   {id:'sub25', title:'Sub-25 no 5K', desc:'Corra 5 km abaixo de 25:00 até 31/12.', tag:'Dezembro', who:312, kind:'beat', cat:'5k', target:1500},
   {id:'km100', title:'100 km em dezembro', desc:'Some 100 km de corrida no mês. Todo treino do relógio conta.', tag:'Volume', who:1240, kind:'km', target:100},
   {id:'sub50', title:'Sub-50 nos 10K', desc:'Feche 10 km abaixo de 50:00.', tag:'Velocidade', who:188, kind:'beat', cat:'10k', target:3000},
@@ -397,10 +434,11 @@ const CHAL = [
 ];
 
 /* ---------- estado ---------- */
-const blank = () => ({v:3, name:'', box:'', connected:false, synced:false, dev:{}, syncAt:{}, recs:{}, sent:0, goals:{'5k':1320,'10k':2700,'21k':6300,'hyrox':4500,'fran':300}, joined:{}, duels:[], kudos:{}, notifs:[], events:[], workouts:seedWorkouts(), used:{}});
+const blank = () => ({v:3, name:'', box:'', connected:false, synced:false, dev:{}, syncAt:{}, recs:{}, sent:0, goals:{'5k':1320,'10k':2700,'21k':6300,'hyrox':4500,'fran':300}, joined:{}, duels:[], kudos:{}, notifs:[], events:[], workouts:seedWorkouts(), used:{}, runs:[]});
 let S;
 try { S = JSON.parse(localStorage.getItem('tt-demo')); if (!S || S.v !== 3) S = blank(); } catch(e) { S = blank(); }
 const save = () => { try { localStorage.setItem('tt-demo', JSON.stringify(S)); } catch(e) {} };
+S.runs = S.runs || [];
 let cat = '5k', scope = 'cidade', view = 'rank', pick = null, flash = null, cur = 'start', prev = [];
 
 /* ---------- ranking ---------- */
@@ -426,8 +464,10 @@ function drawRank(){
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
   $('#v-rank').style.display = view === 'rank' ? 'flex' : 'none';
   $('#v-feed').style.display = view === 'feed' ? 'flex' : 'none';
+  $('#v-routes').style.display = view === 'routes' ? 'flex' : 'none';
   drawBell();
   if (view === 'feed') return drawFeed();
+  if (view === 'routes') return drawRoutes();
   $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}</button>`).join('');
   $('#scopes').innerHTML = SCOPES.map(s => `<button data-sc="${s.id}" aria-pressed="${s.id===scope}">${esc(s.id==='box' && S.box ? S.box : s.label)}</button>`).join('');
   const rows = board(cat, scope), C = catOf(cat), yi = rows.findIndex(r => r.you);
@@ -437,12 +477,141 @@ function drawRank(){
   } else if (yi >= 0) {
     const gap = yi >= 10 ? rows[yi].time - rows[9].time : yi > 0 ? rows[yi].time - rows[yi-1].time : 0;
     const sub = yi === 0 ? 'Você é o número 1. Defenda o posto!' : yi >= 10 ? 'Faltam ' + fmt(gap) + ' para o top 10' : 'Faltam ' + fmt(gap) + ' para passar ' + esc(rows[yi-1].name);
-    $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">Sua posição · ${C.label}</div><div class="disp" style="font-size:34px;line-height:1.1">#${yi+1} <span style="font-size:20px">· ${fmt(rows[yi].time)}</span></div><div style="font-size:13px;font-weight:600">${sub}</div></div><button class="go" data-go="${goTo}">Bater tempo</button></div>`;
+    $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">Sua posição · ${C.label}</div><div class="disp" style="font-size:34px;line-height:1.1">#${yi+1} <span style="font-size:20px">· ${fmt(rows[yi].time)}</span></div><div style="font-size:13px;font-weight:600">${sub}</div></div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;position:relative;z-index:1"><button class="go" data-go="${goTo}">Bater tempo</button><button class="sharebtn" data-story="cat:${cat}" aria-label="Compartilhar nos Stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`;
   } else {
     $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">${C.label}</div><div class="disp" style="font-size:24px;line-height:1.15">Você ainda não<br>está aqui</div></div><button class="go" data-go="${goTo}">Enviar tempo</button></div>`;
   }
   $('#list').innerHTML = rows.map((r,i) => `<button class="row ${i<3?'top3':''} ${r.you?'you':''}" ${r.you?'id="you" data-go="prof"':'data-ath="'+esc(r.name)+'"'}><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div class="av" ${r.you?'style="background:var(--lime);color:var(--bg)"':''}>${esc(ini(r.name))}</div><div style="flex:1"><div style="font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}${r.you?' <span class="lime" style="font-size:12px">(você)</span>':''}</div><div class="ver">${r.ver ? vsvg + '<span class="lime">Verificado</span> · ' : '<span style="color:var(--warn)">●</span> '}${esc(r.src)}</div></div><div class="tm">${fmt(r.time)}</div></button>`).join('');
+  drawCoach(rows, yi, C);
   if (flash === cat && $('#you')) { setTimeout(() => $('#you')?.scrollIntoView({block:'center', behavior:'smooth'}), 80); flash = null; }
+}
+
+/* ---------- coach do próximo alvo ---------- */
+const paceOf = (t, km) => { const p = t / km; return Math.floor(p/60) + ':' + String(Math.round(p%60)).padStart(2,'0') + '/km'; };
+function drawCoach(rows, yi, C){
+  const box = $('#coach');
+  if (scope === 'box' && !S.box) { box.innerHTML = ''; return; }
+  const me = yi >= 0 ? rows[yi] : null;
+  const tgts = [];
+  if (!me) { const t10 = rows[Math.min(9, rows.length-1)]; tgts.push({lbl:'Entrar no top 10', who:'passar ' + t10.name, t:t10.time - 1}); }
+  else {
+    if (yi > 0) tgts.push({lbl:'Próximo alvo', who:'passar ' + rows[yi-1].name, t:rows[yi-1].time - 1});
+    if (yi > 3) tgts.push({lbl:'Pódio', who:'entrar no top 3', t:rows[2].time - 1});
+    if (yi > 0 && yi <= 3) tgts.push({lbl:'Liderança', who:'passar ' + rows[0].name, t:rows[0].time - 1});
+  }
+  if (!tgts.length) { box.innerHTML = `<div class="coach"><div class="lbl">Coach Target</div><div style="margin-top:6px;font-weight:600">Você lidera. O 2º lugar está a ${fmt(rows[1].time - me.time)}. Corra para abrir vantagem.</div></div>`; return; }
+  let trend = '';
+  if (me && C.auto) {
+    const pts = S.workouts.filter(w => w.cat === C.id).sort((a,b) => a.at - b.at);
+    if (pts.length >= 2) { const days = Math.max(1, (pts[pts.length-1].at - pts[0].at) / DAY), rate = (pts[0].t - pts[pts.length-1].t) / days;
+      if (rate > 0) { const wk = Math.max(1, Math.round((me.time - tgts[0].t) / rate / 7)); trend = `<div class="sub" style="margin-top:8px;font-size:12px">No seu ritmo de evolução (−${fmt(rate*7)} por semana), você chega lá em <b class="lime">~${wk} semana${wk>1?'s':''}</b>.</div>`; } }
+  }
+  box.innerHTML = `<div class="coach"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Coach Target · como subir</span>${me && C.km ? `<span class="sub" style="font-size:12px">Seu pace: ${paceOf(me.time, C.km)}</span>` : ''}</div>
+  ${tgts.map(g => `<div class="tgt"><div style="flex:1"><div style="font-size:12px;color:var(--mut);font-weight:600">${g.lbl}</div><div style="font-weight:600;font-size:14px">${esc(g.who)}</div></div><div style="text-align:right">${C.km ? `<div class="pace">${paceOf(g.t, C.km)}</div><div class="sub" style="font-size:12px">${fmt(g.t)} no total</div>` : `<div class="pace">${fmt(g.t)}</div><div class="sub" style="font-size:12px">${me ? '−' + fmt(me.time - g.t) : 'tempo alvo'}</div>`}</div></div>`).join('')}${trend}</div>`;
+}
+
+/* ---------- percursos ---------- */
+const routeBoard = id => { const R = routeOf(id), rows = [];
+  for (let i = 0; i < 10; i++) rows.push({name:NAMES[(i + R.id.length) % NAMES.length], time:R.base + R.step*(i + i*i/16) + ((i*23)%7), src:SRC[(i+2)%SRC.length]});
+  const mine = S.runs.filter(r => r.route === id).sort((a,b) => a.t - b.t)[0];
+  if (mine) rows.push({name:S.name, time:mine.t, src:'Apple Watch', you:true});
+  return rows.sort((a,b) => a.time - b.time); };
+const mapSvg = (R, uid, big) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-label="Mapa do percurso ${esc(R.name)}" role="img">
+  <defs><pattern id="gr${uid}" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff0d"/></pattern></defs>
+  <rect width="320" height="180" fill="url(#gr${uid})"/>${R.zone}
+  <path d="${R.d}" fill="none" stroke="#D4F542" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>
+  <path id="rp${uid}" d="${R.d}" fill="none" stroke="#D4F542" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${big?'0':'7 6'}"/>
+  ${big ? [.33,.66].map((k,i) => `<circle r="5" fill="#0B1120" stroke="#F5F3EE" stroke-width="2"><animateMotion dur="0.01s" fill="freeze" keyPoints="${k};${k}" keyTimes="0;1" calcMode="linear"><mpath href="#rp${uid}"/></animateMotion></circle>`).join('') : ''}
+  <circle r="7" fill="#3DDC97" stroke="#0B1120" stroke-width="2"><animateMotion dur="0.01s" fill="freeze" keyPoints="0;0" keyTimes="0;1" calcMode="linear"><mpath href="#rp${uid}"/></animateMotion></circle>
+  <circle r="7" fill="#FF6B6B" stroke="#0B1120" stroke-width="2"><animateMotion dur="0.01s" fill="freeze" keyPoints="1;1" keyTimes="0;1" calcMode="linear"><mpath href="#rp${uid}"/></animateMotion></circle>
+  <g><circle r="9" fill="#D4F542" opacity=".25"/><circle r="5" fill="#D4F542"/><animateMotion dur="${big?5:7}s" repeatCount="indefinite" rotate="auto"><mpath href="#rp${uid}"/></animateMotion></g></svg>`;
+function drawRoutes(){
+  $('#v-routes').innerHTML = `<p class="sub" style="margin:0">Trechos oficiais de Natal. Só entram tempos com GPS contínuo, ritmo humano e todos os checkpoints.</p>` + ROUTES.map(R => {
+    const b = routeBoard(R.id), k = b[0], yi = b.findIndex(r => r.you);
+    return `<button class="card rt" data-route="${R.id}"><div class="mapw">${mapSvg(R, 'l'+R.id, false)}</div><div style="padding:14px 16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="disp" style="font-size:19px;line-height:1.15">${esc(R.name)}</div>${chev2}</div>
+    <div class="sub" style="margin-top:4px">${R.km.toFixed(1).replace('.',',')} km · ${R.elev} m de subida · ${R.who.toLocaleString('pt-BR')} atletas</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px"><span class="king">${crown} ${k.you ? 'Você é o Rei' : esc(k.name)} · ${fmt(k.time)}</span>${yi >= 0 ? `<span class="tm" style="font-size:14px">Você: #${yi+1}</span>` : '<span class="sub" style="font-size:12px">Você ainda não correu</span>'}</div></div></button>`; }).join('');
+}
+const crown = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>';
+const chev2 = '<svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#ffffff50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg>';
+function openRoute(id){
+  const R = routeOf(id), b = routeBoard(id), yi = b.findIndex(r => r.you);
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;line-height:1.1">${esc(R.name)}</div><div class="sub" style="margin-top:4px">${esc(R.desc)}</div>
+  <div class="card" style="margin-top:14px;overflow:hidden;height:190px;position:relative;padding:0">${mapSvg(R, 'b'+R.id, true)}</div>
+  <div class="stats" style="margin-top:12px"><div><b>${R.km.toFixed(1).replace('.',',')}</b><span class="lbl">km</span></div><div><b>${R.elev} m</b><span class="lbl">subida</span></div><div><b>${paceOf(b[0].time, R.km).replace('/km','')}</b><span class="lbl">pace do Rei</span></div></div>
+  <div class="grp"><h4 style="margin-left:4px">Ranking verificado</h4><div class="list">${b.slice(0, 6).map((r,i) => `<div class="li" style="gap:12px;min-height:52px;${r.you?'background:#24321A':''}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1"><div style="font-weight:600">${esc(r.name)}${i===0?' <span style="color:#F5C842">'+crown+'</span>':''}${r.you?' <span class="lime" style="font-size:12px">(você)</span>':''}</div><div class="ver">${vsvg}<span class="lime">GPS verificado</span> · ${esc(r.src)}</div></div><div class="tm">${fmt(r.time)}</div></div>`).join('')}${yi >= 6 ? `<div class="li" style="background:#24321A;gap:12px"><div class="pos">${yi+1}</div><div style="flex:1;font-weight:600">${esc(S.name)} <span class="lime" style="font-size:12px">(você)</span></div><div class="tm">${fmt(b[yi].time)}</div></div>` : ''}</div></div>
+  <button class="btn" data-runroute="${id}" style="margin-top:18px">${S.connected ? 'Correr este percurso (simular)' : 'Conecte o relógio para correr'}</button>
+  ${yi >= 0 ? `<button class="ghost" data-story="route:${id}" style="color:var(--lime)">Compartilhar nos Stories</button>` : ''}<button class="ghost" data-close>Fechar</button>`);
+}
+function runRoute(id){
+  if (!S.connected) { closeSheet(); go('watch'); toast('Conecte um relógio primeiro'); return; }
+  const R = routeOf(id), checks = ['Sinal de GPS contínuo','Checkpoint 1 · ' + Math.round(R.km*33)/100 + ' km','Checkpoint 2 · ' + Math.round(R.km*66)/100 + ' km','Ritmo humano (sem veículo)','Linha de chegada'];
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Correndo: ${esc(R.short)}</div><div class="sub">Validando o treino como um juiz faria.</div>
+  <div class="card" style="margin-top:14px;overflow:hidden;height:170px;position:relative;padding:0">${mapSvg(R, 'r'+R.id, true)}</div>
+  <div style="margin-top:12px" id="rchecks">${checks.map((c,i) => `<div class="chk2" id="ck${i}"><span class="ci"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0B1120" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>${esc(c)}</div>`).join('')}</div><div id="rres"></div>`);
+  checks.forEach((_,i) => setTimeout(() => $('#ck'+i)?.classList.add('ok'), 450 + i*420));
+  setTimeout(() => {
+    const prevBest = S.runs.filter(r => r.route === id).sort((a,b) => a.t - b.t)[0];
+    const before = routeBoard(id), king = before.find(r => !r.you);
+    const t = Math.round(prevBest ? prevBest.t * (.965 - (S.runs.length % 3) * .01) : R.base * (1.14 - (S.runs.length % 4) * .03));
+    S.runs.push({route:id, t, at:Date.now()}); S.sent++;
+    const after = routeBoard(id), pos = after.findIndex(r => r.you) + 1, isKing = pos === 1;
+    S.events.unshift({id:'e'+Date.now(), txt: isKing ? 'virou Rei do percurso ' + R.short + '!' : 'correu o percurso ' + R.short + ' e ficou em #' + pos, cat:'5k', lab:'Percurso · ' + R.short, t, at:Date.now(), k:0});
+    notify(isKing ? 'Você é o novo Rei do percurso ' + R.short + '! ' + king.name + ' perdeu a coroa.' : 'Seu tempo no ' + R.short + ': ' + fmt(t) + ' (#' + pos + ').', 'up');
+    save(); checkChallenges();
+    $('#rres').innerHTML = `<div class="me" style="margin-top:14px"><div><div style="font-size:12px;font-weight:700">${isKing ? 'Nova coroa!' : prevBest && t < prevBest.t ? 'Recorde no percurso' : 'Tempo verificado'}</div><div class="disp" style="font-size:32px;line-height:1.1">#${pos} <span style="font-size:20px">· ${fmt(t)}</span></div><div style="font-size:13px;font-weight:600">${isKing ? 'Você é o Rei do ' + esc(R.short) : 'Faltam ' + fmt(t - after[0].time) + ' para a coroa'}</div></div></div>
+    <button class="btn" data-story="route:${id}" style="margin-top:12px">Compartilhar nos Stories</button><button class="ghost" data-route="${id}">Ver ranking do percurso</button>`;
+    $('#rres').scrollIntoView({behavior:'smooth', block:'end'});
+    if (isKing || pos <= 3) confetti();
+  }, 450 + checks.length*420 + 200);
+}
+
+/* ---------- card para Stories ---------- */
+async function makeStory(kind, id){
+  let title, big, pos, sub2, km;
+  if (kind === 'route') { const R = routeOf(id), b = routeBoard(id), yi = b.findIndex(r => r.you); title = R.name; big = fmt(b[yi].time); pos = yi + 1; sub2 = yi === 0 ? 'REI DO PERCURSO' : 'GPS VERIFICADO'; km = R.km; }
+  else { const C = catOf(id), b = board(id, 'cidade'), yi = b.findIndex(r => r.you); if (yi < 0) return null; title = C.label; big = fmt(b[yi].time); pos = yi + 1; sub2 = b[yi].ver ? 'TEMPO VERIFICADO' : 'EM ANÁLISE'; km = C.km; }
+  try { await Promise.all(['italic 900 100px Archivo','600 40px Inter','700 40px Inter'].map(f => document.fonts.load(f))); } catch(_) {}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const g = x.createRadialGradient(W*.75, H*.18, 50, W*.6, H*.35, H*.9); g.addColorStop(0,'#1E2B52'); g.addColorStop(.6,'#0B1120'); g.addColorStop(1,'#070B16'); x.fillStyle = g; x.fillRect(0,0,W,H);
+  x.save(); x.strokeStyle = 'rgba(212,245,66,.06)'; x.lineWidth = 3; x.translate(W/2,H/2); x.rotate(-28*Math.PI/180); for (let i = -1600; i < 1600; i += 34) { x.beginPath(); x.moveTo(i,-1600); x.lineTo(i,1600); x.stroke(); } x.restore();
+  x.strokeStyle = 'rgba(212,245,66,.12)'; x.lineWidth = 3; for (let r = 120; r < 900; r += 110) { x.beginPath(); x.arc(W-60, 300, r, 0, Math.PI*2); x.stroke(); }
+  x.fillStyle = 'rgba(212,245,66,.18)'; for (let i = 0; i < 9; i++) { const yy = 1750 - i*120, xx = 180 + Math.sin(i*.9)*90 + (i%2?28:-28); x.save(); x.translate(xx,yy); x.rotate(.2); x.beginPath(); x.ellipse(0,-14,13,22,0,0,Math.PI*2); x.ellipse(0,22,10,12,0,0,Math.PI*2); x.fill(); x.restore(); }
+  x.textBaseline = 'alphabetic';
+  x.font = 'italic 900 76px Archivo, sans-serif'; x.fillStyle = '#F5F3EE'; x.fillText('TARGET', 90, 200); const tw = x.measureText('TARGET ').width; x.fillStyle = '#D4F542'; x.fillText('TIME', 90 + tw, 200);
+  x.fillStyle = '#B4BED6'; x.font = '600 44px Inter, sans-serif'; x.fillText(title.toUpperCase(), 90, 640);
+  x.fillStyle = '#D4F542'; x.font = 'italic 900 330px Archivo, sans-serif'; x.fillText('#' + pos, 70, 960);
+  x.fillStyle = '#F5F3EE'; x.font = 'italic 900 230px Archivo, sans-serif'; x.fillText(big, 80, 1210);
+  x.fillStyle = '#8E9AB8'; x.font = '600 42px Inter, sans-serif'; x.fillText((km ? paceOf(parseInt(big.split(':').reduce((a,b)=>a*60+ +b,0)), km) + '   ·   ' : '') + 'Natal/RN', 90, 1290);
+  x.fillStyle = '#D4F542'; const pw = 560, ph = 92; x.beginPath(); x.roundRect(90, 1360, pw, ph, 46); x.fill(); x.fillStyle = '#0B1120'; x.font = '700 40px Inter, sans-serif'; x.fillText('✓ ' + sub2, 130, 1420);
+  x.fillStyle = '#F5F3EE'; x.font = '700 48px Inter, sans-serif'; x.fillText(S.name, 90, 1640);
+  x.fillStyle = '#8E9AB8'; x.font = '600 36px Inter, sans-serif'; x.fillText('Me alcança se for capaz →  targettime.altatour.online', 90, 1710);
+  return c;
+}
+async function openStory(spec){
+  const [kind, id] = spec.split(':');
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Postar nos Stories</div><div class="sub" style="margin-bottom:14px">Arte pronta no tamanho do Instagram (1080×1920).</div><div id="st-prev" style="min-height:300px;display:flex;align-items:center;justify-content:center"><span class="spin"></span></div><div id="st-act"></div>`);
+  const c = await makeStory(kind, id); if (!c) { $('#st-prev').innerHTML = '<div class="empty">Envie um tempo primeiro.</div>'; return; }
+  const url = c.toDataURL('image/png');
+  $('#st-prev').innerHTML = `<img class="story-img" src="${url}" alt="Arte do seu tempo para os Stories">`;
+  $('#st-act').innerHTML = `<button class="btn" id="st-share" style="margin-top:16px">Compartilhar</button><a class="ghost" id="st-dl" href="${url}" download="target-time.png" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Baixar imagem</a><p class="sub" style="text-align:center;margin:4px 0 0;font-size:12px">No iPhone, você também pode tocar e segurar na imagem para salvar.</p>`;
+  $('#st-share').onclick = async () => {
+    try { const blob = await new Promise(r => c.toBlob(r, 'image/png')); const file = new File([blob], 'target-time.png', {type:'image/png'});
+      if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], text:'Meu tempo no Target Time'}); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
+    toast('Use "Baixar imagem" ou segure na imagem para salvar');
+  };
+}
+
+/* ---------- liga das assessorias ---------- */
+function drawLeague(){
+  const contrib = S.sent * 40 + S.runs.length * 25 + Object.keys(S.used).filter(k => k.startsWith('done-')).length * 100;
+  const L = LEAGUE.map(x => ({...x}));
+  if (S.box) { const f = L.find(x => x.name.toLowerCase() === S.box.toLowerCase()); if (f) { f.pts += contrib; f.me = true; } else L.push({name:S.box, pts:2650 + contrib, ath:41, me:true}); }
+  L.sort((a,b) => b.pts - a.pts); const max = L[0].pts;
+  $('#league').innerHTML = `<div class="card" style="padding:16px;margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:#F5C84226;color:#F5C842;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700">${crown} Liga das Assessorias</span><span class="sub" style="font-size:12px">Dezembro · Natal</span></div>
+  <div class="sub" style="margin:8px 0 6px">Cada tempo verificado soma pontos para a sua equipe.</div>
+  ${L.slice(0, 5).map((x,i) => `<div class="lg ${x.me?'mine':''}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px;${x.me?'color:#F5C842':''}">${esc(x.name)}</b><span class="tm" style="font-size:14px">${x.pts.toLocaleString('pt-BR')} pts</span></div><div class="b"><i style="width:${Math.round(x.pts/max*100)}%"></i></div></div></div>`).join('')}
+  ${S.box ? `<div class="sub" style="margin-top:8px;font-size:12px">Você já somou <b style="color:#F5C842">${contrib} pts</b> para ${esc(S.box)}.</div>` : `<button class="small" id="b-edit3" style="margin-top:10px;color:var(--lime);border-color:var(--lime)">Informar minha academia</button>`}</div>`;
 }
 
 /* ---------- feed ---------- */
@@ -457,7 +626,7 @@ const baseFeed = () => [
 function drawFeed(){
   const items = [...S.events.map(e => ({...e, who:S.name, you:true})), ...baseFeed()].sort((a,b) => b.at - a.at);
   $('#v-feed').innerHTML = items.map(f => { const on = !!S.kudos[f.id], n = (f.k||0) + (on?1:0);
-    return `<div class="card fi"><div class="av" ${f.you?'style="background:var(--lime);color:var(--bg)"':''}>${esc(ini(f.who))}</div><div style="flex:1"><div style="font-size:14px;line-height:1.4"><b>${esc(f.who)}</b> ${esc(f.txt)}</div><div class="sub" style="font-size:12px">${ago(f.at)} · ${catOf(f.cat).label}</div><div class="stamp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4F542" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>${fmt(f.t)}</div><div><button class="kd" data-kudo="${f.id}" aria-pressed="${on}" aria-label="Dar kudos"><svg width="16" height="16" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${n}</button></div></div></div>`; }).join('');
+    return `<div class="card fi"><div class="av" ${f.you?'style="background:var(--lime);color:var(--bg)"':''}>${esc(ini(f.who))}</div><div style="flex:1"><div style="font-size:14px;line-height:1.4"><b>${esc(f.who)}</b> ${esc(f.txt)}</div><div class="sub" style="font-size:12px">${ago(f.at)} · ${esc(f.lab || catOf(f.cat).label)}</div><div class="stamp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4F542" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>${fmt(f.t)}</div><div><button class="kd" data-kudo="${f.id}" aria-pressed="${on}" aria-label="Dar kudos"><svg width="16" height="16" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${n}</button></div></div></div>`; }).join('');
 }
 
 /* ---------- notificações ---------- */
@@ -472,16 +641,17 @@ function openNotifs(){
 /* ---------- desafios ---------- */
 function chalProgress(c){
   if (c.kind === 'beat') { const r = S.recs[c.cat]; if (!r) return {p:0, txt:'Sem tempo ainda'}; const ok = r.t <= c.target; return {p: ok ? 1 : Math.min(.96, c.target / r.t), txt: ok ? 'Concluído com ' + fmt(r.t) : 'Seu melhor: ' + fmt(r.t) + ' · faltam ' + fmt(r.t - c.target), done: ok}; }
-  if (c.kind === 'km') { const mStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime(); const km = S.workouts.filter(w => w.at >= mStart && w.km).reduce((a,w) => a + w.km, 0); return {p: Math.min(1, km / c.target), txt: km.toFixed(1).replace('.',',') + ' de ' + c.target + ' km', done: km >= c.target}; }
+  if (c.kind === 'km') { const mStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime(); const km = S.workouts.filter(w => w.at >= mStart && w.km).reduce((a,w) => a + w.km, 0) + S.runs.filter(r => r.at >= mStart).reduce((a,r) => a + routeOf(r.route).km, 0); return {p: Math.min(1, km / c.target), txt: km.toFixed(1).replace('.',',') + ' de ' + c.target + ' km', done: km >= c.target}; }
   if (c.kind === 'duel') { const r = S.recs[c.cat]; if (!r) return {p:0, txt:'Envie um tempo de ' + catOf(c.cat).short}; const ok = r.t < c.target; return {p: ok ? 1 : Math.min(.96, c.target / r.t), txt: ok ? 'Você passou ' + c.rival + '!' : 'Faltam ' + fmt(r.t - c.target) + ' para passar ' + c.rival, done: ok}; }
   return {p: S.joined[c.id] ? 1 : 0, txt: S.joined[c.id] ? 'Inscrito · 14/12, 6h · Via Costeira' : 'Inscrições abertas'};
 }
 function drawChal(){
+  drawLeague();
   const all = [...S.duels.map(d => ({...d, kind:'duel', tag:'Duelo', who:2})), ...CHAL];
   $('#chal').innerHTML = all.map((c,i) => { const j = c.kind === 'duel' || !!S.joined[c.id], pr = chalProgress(c);
-    const tagBg = c.kind==='duel' ? 'background:#FF5A5A26;color:#FF9C9C' : c.kind==='event' ? 'background:#4FC3F726;color:#8AD8FF' : 'background:#D4F54226;color:var(--lime)';
-    return `<div class="card ch ${i===0&&c.kind!=='duel'?'feat-ch':''} ${j&&pr.done?'done':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag" style="${tagBg}">${esc(c.tag)}</span><span class="sub" style="font-size:12px">${c.who.toLocaleString('pt-BR')} ${c.who===2?'atletas':'participantes'}</span></div>
-    <div class="disp" style="font-size:22px;margin-top:10px;line-height:1.15">${esc(c.title)}</div><div class="sub" style="margin-top:4px">${esc(c.desc)}</div>
+    const tagBg = c.sponsor ? 'background:#F5C84226;color:#F5C842' : c.kind==='duel' ? 'background:#FF5A5A26;color:#FF9C9C' : c.kind==='event' ? 'background:#4FC3F726;color:#8AD8FF' : 'background:#D4F54226;color:var(--lime)';
+    return `<div class="card ch ${c.sponsor?'feat-ch':''} ${j&&pr.done?'done':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag" style="${tagBg}">${esc(c.tag)}</span><span class="sub" style="font-size:12px">${c.who.toLocaleString('pt-BR')} ${c.who===2?'atletas':'participantes'}</span></div>
+    <div class="disp" style="font-size:22px;margin-top:10px;line-height:1.15">${esc(c.title)}</div><div class="sub" style="margin-top:4px">${esc(c.desc)}</div>${c.sponsor ? '<div class="sponsor"><div class="lo">SUA<br>MARCA<br>AQUI</div><div style="font-size:12px;color:var(--soft)">Exemplo de desafio patrocinado: marcas pagam para aparecer aqui e oferecer prêmios. É um dos modelos de receita do app.</div></div>' : ''}
     ${j && c.kind !== 'event' ? `<div class="bar"><i style="width:${Math.round(pr.p*100)}%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span style="color:${pr.done?'var(--ok)':'var(--soft)'};font-weight:600">${esc(pr.txt)}</span><span class="tm" style="font-size:14px">${Math.round(pr.p*100)}%</span></div>` : ''}
     ${j && c.kind === 'event' ? `<div style="margin-top:10px;font-size:13px;color:var(--ok);font-weight:600">✓ ${esc(pr.txt)}</div>` : ''}
     <div style="display:flex;gap:8px;margin-top:14px">${j ? `<button class="small" data-leave="${c.id}" style="color:var(--mut)">${c.kind==='duel'?'Encerrar duelo':'Sair'}</button>${c.cat?`<button class="small" data-gocat="${c.cat}" style="border-color:var(--lime);color:var(--lime)">Ver ranking</button>`:''}` : `<button class="btn" data-join="${c.id}" style="height:44px;font-size:15px;width:auto;padding:0 20px">${c.kind==='event'?'Inscrever-se':'Entrar no desafio'}</button>`}</div></div>`; }).join('');
@@ -700,7 +870,7 @@ $('#p-chartcat').addEventListener('change', e => { chartCat = e.target.value; dr
 $('#b-reset').addEventListener('click', () => openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Reiniciar a demonstração?</div><p class="sub">Apaga seu nome, tempos e conexões deste aparelho para mostrar o app do zero.</p><button class="btn" data-reset style="background:#FF6B6B">Reiniciar</button><button class="ghost" data-close>Cancelar</button>`));
 document.addEventListener('submit', e => { if (e.target.id !== 'f-edit') return; e.preventDefault(); const n = $('#e-name').value.trim();
   if (n.length < 2) { $('#e-err').textContent = 'Nome muito curto.'; return; }
-  S.name = n; S.box = $('#e-box').value.trim(); save(); closeSheet(); if (cur === 'prof') drawProf(); toast('Perfil atualizado'); });
+  S.name = n; S.box = $('#e-box').value.trim(); save(); closeSheet(); if (cur === 'prof') drawProf(); if (cur === 'chal') drawChal(); toast('Perfil atualizado'); });
 document.addEventListener('change', e => { const g = e.target.closest('[data-goal]'); if (!g) return; const v = parse(g.value);
   if (v > 0) { S.goals[g.dataset.goal] = v; save(); checkChallenges(); toast('Meta atualizada: ' + fmt(v)); } drawProf(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').classList.contains('on')) closeSheet(); });
@@ -713,7 +883,10 @@ document.addEventListener('click', e => {
   if (el = q('[data-view]')) { view = el.dataset.view; drawRank(); return; }
   if (el = q('[data-cat]')) { cat = el.dataset.cat; drawRank(); return; }
   if (el = q('[data-sc]')) { scope = el.dataset.sc; drawRank(); return; }
-  if (q('#b-edit2')) { editProfile(); return; }
+  if (q('#b-edit2') || q('#b-edit3')) { editProfile(); return; }
+  if (el = q('[data-story]')) { openStory(el.dataset.story); return; }
+  if (el = q('[data-runroute]')) { runRoute(el.dataset.runroute); return; }
+  if (el = q('[data-route]')) { openRoute(el.dataset.route); return; }
   if (el = q('[data-ath]')) { openAthlete(el.dataset.ath); return; }
   if (el = q('[data-wk]')) { if (!el.disabled) { pick = el.dataset.wk; drawSend(); } return; }
   if (el = q('[data-kudo]')) { const id = el.dataset.kudo; if (S.kudos[id]) delete S.kudos[id]; else S.kudos[id] = 1; save(); drawFeed(); return; }
