@@ -115,7 +115,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .wsheet .in{background:#101828;border-radius:28px 28px 0 0;padding:10px 20px max(env(safe-area-inset-bottom),24px);max-height:92%;overflow-y:auto;animation:up .35s cubic-bezier(.2,.9,.3,1);scrollbar-width:none}
 @keyframes up{from{transform:translateY(100%)}}
 .grab{width:38px;height:5px;border-radius:3px;background:#ffffff30;margin:0 auto 14px}
-nav{display:none;height:84px;padding:8px 6px max(env(safe-area-inset-bottom),18px);background:#0E1528ee;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #1C2640;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;flex:none}
+nav{display:none;height:84px;padding:8px 6px max(env(safe-area-inset-bottom),18px);background:#0E1528ee;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #1C2640;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;flex:none}
 nav.on{display:grid}
 nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut);min-width:56px;min-height:48px;justify-content:center}
 nav button[aria-current=page]{color:var(--lime)}
@@ -134,6 +134,22 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
 .splash.out{animation:outR .65s cubic-bezier(.6,0,.85,.35) forwards}
 @keyframes outR{to{transform:translateX(115%) skewX(-10deg)}}
 .loading{display:flex;justify-content:center;padding:30px}
+.rt{padding:0;overflow:hidden;width:100%;text-align:left}
+.mapw{position:relative;height:150px;background:#0E1730}
+.mapw svg{position:absolute;inset:0;width:100%;height:100%}
+.king{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:#F5C84222;color:#F5C842;font-size:12px;font-weight:700;white-space:nowrap}
+.ch{padding:16px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:4px;transition:width .8s}
+.lg{display:flex;align-items:center;gap:10px;padding:9px 0}
+.lg+.lg{border-top:1px solid #ffffff10}
+.lg .b{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.lg .b i{display:block;height:100%;background:var(--lime);border-radius:3px}
+.lg.mine .b i{background:#F5C842}
+.sharebtn{width:44px;height:44px;border-radius:12px;background:#0B112022;color:var(--bg);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;flex:none}
+.story-img{display:block;width:100%;max-width:260px;margin:0 auto;border-radius:18px;box-shadow:0 20px 50px #000a}
+.field textarea{min-height:80px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px 16px;font:inherit;font-size:16px;color:var(--ink);width:100%}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -167,7 +183,7 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
     <div class="disp brand" style="font-size:22px"><svg width="26" height="26" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="13" stroke-linecap="round"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div>
     <button class="iconbtn" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button>
   </div>
-  <div class="tabs" role="group" aria-label="Visão"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="feed" aria-pressed="false">Feed</button></div>
+  <div class="tabs" role="group" aria-label="Visão"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="routes" aria-pressed="false">Percursos</button><button data-view="feed" aria-pressed="false">Feed</button></div>
   <div id="v-rank" style="display:flex;flex-direction:column">
     <div class="chips" id="cats" role="group" aria-label="Modalidade"></div>
     <div class="seg" id="scopes" role="group" aria-label="Alcance"></div>
@@ -175,7 +191,16 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
     <div class="lbl" style="display:flex;justify-content:space-between;align-items:center;padding:16px 4px 6px"><span>Atleta</span><button id="b-trust" style="color:var(--lime);font-size:12px;font-weight:600;min-height:32px">Como validamos?</button><span>Tempo</span></div>
     <div id="list" style="display:flex;flex-direction:column;gap:6px"></div>
   </div>
+  <div id="v-routes" style="display:none;flex-direction:column;gap:12px;margin-top:14px"></div>
   <div id="v-feed" style="display:none;flex-direction:column;gap:10px;margin-top:14px"></div>
+</section>
+
+<!-- DESAFIOS + LIGA -->
+<section class="scr" id="s-chal">
+  <div class="lbl" style="font-size:13px">Competir</div>
+  <div class="disp" style="font-size:32px;line-height:1.1;margin:2px 0 4px">Desafios</div>
+  <div id="league"></div>
+  <div id="chal" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"></div>
 </section>
 
 <!-- ENVIAR TEMPO -->
@@ -209,6 +234,7 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
 
 <nav id="nav" aria-label="Menu">
   <button data-go="rank" id="n-rank"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21V11M12 21V5M16 21v-7"/></svg>Ranking</button>
+  <button data-go="chal" id="n-chal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Desafios</button>
   <button data-go="send" class="plus" id="n-send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></button>
   <button data-go="prof" id="n-prof"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
 </nav>
@@ -260,13 +286,13 @@ let cat = '5k', scope = 'city', view = 'rank', sendMode = 'run';
 function toast(msg, bad){ const t = $('#toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 3200); }
 function openSheet(html){ $('#sheet-in').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet-in').scrollTop = 0; }
 function closeSheet(){ $('#sheet').classList.remove('on'); }
-const MAIN = ['rank','prof','send'];
+const MAIN = ['rank','prof','send','chal'];
 function go(id){
   cur = id;
   $$('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
   $('#nav').classList.toggle('on', MAIN.includes(id) || id === 'panel');
-  ['rank','prof'].forEach(n => { const b = $('#n-' + n); if (n === id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  ({rank:drawRank, send:drawSend, prof:drawProf})[id]?.();
+  ['rank','prof','chal'].forEach(n => { const b = $('#n-' + n); if (n === id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  ({rank:drawRank, send:drawSend, prof:drawProf, chal:drawChal})[id]?.();
   const sc = $('#s-' + id); if (sc) sc.scrollTop = 0;
 }
 const spinner = '<div class="loading"><span class="spin" style="width:22px;height:22px"></span></div>';
@@ -349,8 +375,9 @@ document.addEventListener('submit', async e => {
 /* ---------- ranking ---------- */
 async function drawRank(){
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
-  $('#v-rank').style.display = view === 'rank' ? 'flex' : 'none'; $('#v-feed').style.display = view === 'feed' ? 'flex' : 'none';
+  $('#v-rank').style.display = view === 'rank' ? 'flex' : 'none'; $('#v-feed').style.display = view === 'feed' ? 'flex' : 'none'; $('#v-routes').style.display = view === 'routes' ? 'flex' : 'none';
   if (view === 'feed') return drawFeed();
+  if (view === 'routes') return drawRoutes();
   $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}</button>`).join('');
   const myBox = boxes.find(b => b.id === profile?.box_id);
   $('#scopes').innerHTML = [['city', profile?.city || 'Minha cidade'], ['all','Brasil'], ['box', myBox ? myBox.name : 'Minha equipe']].map(([id,l]) => `<button data-sc="${id}" aria-pressed="${id===scope}">${esc(l)}</button>`).join('');
@@ -370,7 +397,7 @@ async function drawRank(){
   if (yi >= 0) {
     const r = rows[yi], gap = yi > 0 ? r.time_s - rows[yi-1].time_s : 0;
     const sub = yi === 0 ? (rows.length > 1 ? 'Você lidera! O 2º está a ' + fmt(rows[1].time_s - r.time_s) + '.' : 'Você é o primeiro aqui.') : 'Faltam ' + fmt(gap) + ' para passar ' + esc(rows[yi-1].name) + (C.km ? ' · pace alvo ' + paceOf(rows[yi-1].time_s - 1, C.km) : '');
-    $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">Sua posição · ${C.label}</div><div class="disp" style="font-size:34px;line-height:1.1">#${yi+1} <span style="font-size:20px">· ${fmt(r.time_s)}</span></div><div style="font-size:13px;font-weight:600">${sub}</div></div><button class="go" data-go="send">Bater tempo</button></div>`;
+    $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">Sua posição · ${C.label}</div><div class="disp" style="font-size:34px;line-height:1.1">#${yi+1} <span style="font-size:20px">· ${fmt(r.time_s)}</span></div><div style="font-size:13px;font-weight:600">${sub}</div></div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;position:relative;z-index:1"><button class="go" data-go="send">Bater tempo</button><button class="sharebtn" data-story="cat:${cat}:${yi+1}:${r.time_s}:${r.level}" aria-label="Compartilhar nos Stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`;
   } else {
     $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">${C.label}</div><div class="disp" style="font-size:24px;line-height:1.15">Você ainda não<br>está aqui</div></div><button class="go" data-go="send">Enviar tempo</button></div>`;
   }
@@ -468,7 +495,7 @@ document.addEventListener('change', async e => {
     const s = res.summary || {};
     out.innerHTML = `<div class="card" style="padding:16px;margin-top:14px"><div class="lbl">${(s.distance_m/1000).toFixed(2).replace('.',',')} km · ${fmt(s.duration_s)} · ${s.start ? new Date(s.start).toLocaleDateString('pt-BR') : ''}</div>
       <div style="margin-top:8px">${res.checks.map(c => `<div class="chk2">${okIcon(c.ok)}${esc(c.name)}</div>`).join('')}</div>
-      ${res.approved ? `<div class="lbl" style="margin-top:10px">Entraram no ranking</div>${res.results.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10"><b>${catOf(r.category).label}</b><span class="tm">${fmt(r.time_s)}</span></div>`).join('')}<button class="btn" data-gocat="${res.results[0].category}" style="margin-top:14px">Ver minha posição</button>`
+      ${res.approved ? `${res.results.length ? `<div class="lbl" style="margin-top:10px">Entraram no ranking</div>${res.results.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10"><b>${catOf(r.category).label}</b><span class="tm">${fmt(r.time_s)}</span></div>`).join('')}` : ''}${(res.routes||[]).length ? `<div class="lbl" style="margin-top:10px">Percursos oficiais</div>${res.routes.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10"><b>${esc(r.name)} ${r.king ? '<span class="king" style="height:22px">'+crown+' Rei</span>' : '#' + r.position}</b><span class="tm">${fmt(r.time_s)}</span></div>`).join('')}` : ''}<button class="btn" ${res.results.length ? `data-gocat="${res.results[0].category}"` : 'data-goroutes="1"'} style="margin-top:14px">Ver minha posição</button>`
       : '<div class="err">Esse treino não passou na validação, então não entrou no ranking.</div>'}</div>`;
     if (res.approved) { toast('Corrida validada! Você está no ranking.'); refreshBell(); }
   } catch (err) { out.innerHTML = `<div class="err">Não foi possível enviar: ${esc(err.message)}</div>`; }
@@ -479,6 +506,148 @@ async function insertResult(row, okMsg){
   if (error) { $('#send-err').textContent = 'Não foi possível enviar: ' + error.message; return false; }
   toast(okMsg); return true;
 }
+
+/* ---------- percursos ---------- */
+const crown = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>';
+let routes = [];
+function routePath(pts){
+  if (!pts || pts.length < 2) return '';
+  const lat0 = pts.reduce((a,p) => a + p[0], 0) / pts.length, k = Math.cos(lat0 * Math.PI / 180);
+  const xs = pts.map(p => p[1] * k), ys = pts.map(p => -p[0]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const sc = Math.min(280 / ((maxX - minX) || 1e-9), 140 / ((maxY - minY) || 1e-9));
+  const ox = 160 - (minX + maxX) / 2 * sc, oy = 90 - (minY + maxY) / 2 * sc;
+  return pts.map((p,i) => (i ? 'L' : 'M') + (xs[i] * sc + ox).toFixed(1) + ' ' + (ys[i] * sc + oy).toFixed(1)).join(' ');
+}
+const mapSvg = (r, uid) => { const d = routePath(r.ref_points); return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trajeto do percurso ${esc(r.name)}"><defs><pattern id="g${uid}" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff0d"/></pattern></defs><rect width="320" height="180" fill="url(#g${uid})"/>
+  <path d="${d}" fill="none" stroke="#D4F542" stroke-opacity=".25" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="p${uid}" d="${d}" fill="none" stroke="#D4F542" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle r="7" fill="#3DDC97" stroke="#0B1120" stroke-width="2"><animateMotion dur="0.01s" fill="freeze" keyPoints="0;0" keyTimes="0;1" calcMode="linear"><mpath href="#p${uid}"/></animateMotion></circle>
+  <circle r="7" fill="#FF6B6B" stroke="#0B1120" stroke-width="2"><animateMotion dur="0.01s" fill="freeze" keyPoints="1;1" keyTimes="0;1" calcMode="linear"><mpath href="#p${uid}"/></animateMotion></circle>
+  <g><circle r="9" fill="#D4F542" opacity=".25"/><circle r="5" fill="#D4F542"/><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#p${uid}"/></animateMotion></g></svg>`; };
+async function drawRoutes(){
+  const box = $('#v-routes'); box.innerHTML = spinner;
+  const [{ data: rs }, { data: lb }] = await Promise.all([sb.from('routes').select('*').eq('active', true).order('created_at'), sb.from('route_leaderboard').select('*')]);
+  if (cur !== 'rank' || view !== 'routes') return;
+  routes = rs || [];
+  if (!routes.length) { box.innerHTML = '<div class="card empty">Os percursos oficiais de ' + esc(profile?.city || 'Natal') + ' estão sendo definidos. Em breve aparecem aqui.</div>'; return; }
+  box.innerHTML = `<p class="sub" style="margin:0">Corra o trajeto com o relógio e envie o GPX. Só entra tempo com largada, checkpoints e chegada.</p>` + routes.map(r => {
+    const b = (lb||[]).filter(x => x.route_id === r.id).sort((a,c) => a.time_s - c.time_s), k = b[0], yi = b.findIndex(x => x.user_id === me.id);
+    return `<button class="card rt" data-route="${r.id}"><div class="mapw">${mapSvg(r, 'l' + r.id.slice(0,8))}</div><div style="padding:14px 16px"><div class="disp" style="font-size:19px;line-height:1.15">${esc(r.name)}</div>
+    <div class="sub" style="margin-top:4px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km · ${r.elevation_m} m de subida · ${b.length} atleta${b.length === 1 ? '' : 's'}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px">${k ? `<span class="king">${crown} ${k.user_id === me.id ? 'Você é o Rei' : esc(k.name)} · ${fmt(k.time_s)}</span>` : '<span class="king">Coroa livre</span>'}${yi >= 0 ? `<span class="tm" style="font-size:14px">Você: #${yi+1}</span>` : '<span class="sub" style="font-size:12px">Você ainda não correu</span>'}</div></div></button>`; }).join('');
+}
+async function openRoute(id){
+  const r = routes.find(x => x.id === id); if (!r) return;
+  openSheet('<div class="grab"></div>' + spinner);
+  const { data: b } = await sb.from('route_leaderboard').select('*').eq('route_id', id).order('time_s').limit(50);
+  const yi = (b||[]).findIndex(x => x.user_id === me.id), medal = ['#F5C842','#C9D3E6','#E0A96D'];
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;line-height:1.1">${esc(r.name)}</div>${r.description ? `<div class="sub" style="margin-top:4px">${esc(r.description)}</div>` : ''}
+  <div class="card mapw" style="margin-top:14px;height:200px;padding:0;overflow:hidden">${mapSvg(r, 'b' + r.id.slice(0,8))}</div>
+  <div class="sub" style="margin-top:10px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km · ${r.elevation_m} m de subida · ${esc(r.city)}</div>
+  <div class="grp"><h4>Ranking do percurso</h4><div class="list">${(b||[]).length ? b.slice(0, 10).map((x,i) => `<div class="li" style="${x.user_id === me.id ? 'background:#24321A' : ''}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1;font-weight:600">${esc(x.name)}${i === 0 ? ' <span style="color:#F5C842">' + crown + '</span>' : ''}${x.user_id === me.id ? ' <span class="lime" style="font-size:12px">(você)</span>' : ''}</div><div class="tm">${fmt(x.time_s)}</div></div>`).join('') : '<div class="li sub">Ninguém correu ainda. A coroa está livre.</div>'}</div></div>
+  <button class="btn" data-go="send" style="margin-top:16px">Enviar meu GPX</button>
+  ${yi >= 0 ? `<button class="ghost" data-story="route:${encodeURIComponent(r.name)}:${yi+1}:${b[yi].time_s}:${r.distance_m}" style="color:var(--lime)">Compartilhar nos Stories</button>` : ''}<button class="ghost" data-close>Fechar</button>`);
+}
+
+/* ---------- desafios + liga ---------- */
+async function drawChal(){
+  $('#league').innerHTML = spinner; $('#chal').innerHTML = '';
+  const today = new Date().toISOString().slice(0,10);
+  const [{ data: lg }, { data: ch }, { data: mem }] = await Promise.all([
+    sb.from('league_month').select('*').order('points', { ascending: false }).limit(20),
+    sb.from('challenges').select('*').eq('active', true).gte('ends_at', today).order('ends_at'),
+    sb.from('challenge_members').select('challenge_id, user_id, completed_at')]);
+  if (cur !== 'chal') return;
+  const L = (lg||[]).filter(x => x.points > 0 || x.box_id === profile.box_id).slice(0, 6), max = Math.max(1, ...L.map(x => x.points)), medal = ['#F5C842','#C9D3E6','#E0A96D'];
+  const month = new Date().toLocaleDateString('pt-BR', { month: 'long' });
+  $('#league').innerHTML = `<div class="card" style="padding:16px;margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:#F5C84226;color:#F5C842">${crown} Liga das equipes</span><span class="sub" style="font-size:12px;text-transform:capitalize">${esc(month)}</span></div>
+  <div class="sub" style="margin:8px 0 6px">10 pontos por tempo validado no ranking e 5 por percurso corrido, para a equipe do atleta.</div>
+  ${L.length ? L.map((x,i) => `<div class="lg ${x.box_id === profile.box_id ? 'mine' : ''}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px;${x.box_id === profile.box_id ? 'color:#F5C842' : ''}">${esc(x.name)}</b><span class="tm" style="font-size:14px">${x.points} pts</span></div><div class="b"><i style="width:${Math.round(x.points/max*100)}%"></i></div></div></div>`).join('') : '<div class="sub">Nenhuma equipe pontuou este mês ainda.</div>'}
+  ${profile.box_id ? '' : '<button class="small" id="b-edit3" style="margin-top:10px;color:var(--lime);border-color:var(--lime)">Escolher minha equipe</button>'}</div>`;
+  const list = ch || [];
+  if (!list.length) { $('#chal').innerHTML = '<div class="card empty">Nenhum desafio aberto agora. Fique de olho: novos desafios chegam toda semana.</div>'; return; }
+  const mine = new Set((mem||[]).filter(m => m.user_id === me.id).map(m => m.challenge_id));
+  const progs = await Promise.all(list.map(c => mine.has(c.id) ? sb.rpc('challenge_progress', { cid: c.id }).then(r => r.data) : Promise.resolve(null)));
+  if (cur !== 'chal') return;
+  $('#chal').innerHTML = list.map((c,i) => {
+    const joined = mine.has(c.id), n = (mem||[]).filter(m => m.challenge_id === c.id).length, done = (mem||[]).some(m => m.challenge_id === c.id && m.user_id === me.id && m.completed_at);
+    let pct = 0, txt = '';
+    if (joined) { const p = +progs[i] || 0;
+      if (c.kind === 'km') { pct = Math.min(1, p / c.target); txt = p.toFixed(1).replace('.',',') + ' de ' + (+c.target) + ' km'; }
+      else { pct = p ? Math.min(1, c.target / p) : 0; txt = p ? 'Seu melhor: ' + fmt(p) + (p <= c.target ? '' : ' · faltam ' + fmt(p - c.target)) : 'Sem tempo no período ainda'; } }
+    const goal = c.kind === 'km' ? (+c.target) + ' km até ' + new Date(c.ends_at + 'T12:00').toLocaleDateString('pt-BR') : catOf(c.category).label + ' abaixo de ' + fmt(+c.target) + ' até ' + new Date(c.ends_at + 'T12:00').toLocaleDateString('pt-BR');
+    return `<div class="card ch" style="${done ? 'outline:2px solid var(--ok)' : ''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag" style="${c.sponsor ? 'background:#F5C84226;color:#F5C842' : 'background:#D4F54226;color:var(--lime)'}">${c.sponsor ? 'Patrocinado · ' + esc(c.sponsor) : c.kind === 'km' ? 'Volume' : 'Tempo'}</span><span class="sub" style="font-size:12px">${n} participante${n === 1 ? '' : 's'}</span></div>
+    <div class="disp" style="font-size:22px;margin-top:10px;line-height:1.15">${esc(c.title)}</div><div class="sub" style="margin-top:4px">${esc(c.description || goal)}</div>${c.description ? `<div class="sub" style="margin-top:2px;font-size:12px">${esc(goal)}</div>` : ''}
+    ${joined ? `<div class="bar"><i style="width:${Math.round(pct*100)}%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span style="color:${done ? 'var(--ok)' : 'var(--soft)'};font-weight:600">${done ? 'Concluído!' : esc(txt)}</span><span class="tm" style="font-size:14px">${Math.round(pct*100)}%</span></div>` : ''}
+    <div style="display:flex;gap:8px;margin-top:14px">${joined ? `<button class="small" data-leave="${c.id}" style="color:var(--mut)">Sair</button>` : `<button class="btn" data-join="${c.id}" style="height:44px;font-size:15px;width:auto;padding:0 20px">Entrar no desafio</button>`}</div></div>`; }).join('');
+}
+
+/* ---------- Stories ---------- */
+async function openStory(spec){
+  const [kind, a, pos, t, extra] = spec.split(':');
+  const title = kind === 'route' ? decodeURIComponent(a) : catOf(a).label, km = kind === 'route' ? +extra / 1000 : catOf(a).km;
+  const badge = kind === 'route' ? (+pos === 1 ? 'REI DO PERCURSO' : 'GPS VERIFICADO') : (extra === 'oficial' ? 'TEMPO OFICIAL' : 'TEMPO VALIDADO');
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Postar nos Stories</div><div class="sub" style="margin-bottom:14px">Arte no tamanho do Instagram (1080×1920).</div><div id="st-prev" style="min-height:300px;display:flex;align-items:center;justify-content:center"><span class="spin"></span></div><div id="st-act"></div>`);
+  try { await Promise.all(['italic 900 100px Archivo','600 40px Inter','700 40px Inter'].map(f => document.fonts.load(f))); } catch(_) {}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const g = x.createRadialGradient(W*.75, H*.18, 50, W*.6, H*.35, H*.9); g.addColorStop(0,'#1E2B52'); g.addColorStop(.6,'#0B1120'); g.addColorStop(1,'#070B16'); x.fillStyle = g; x.fillRect(0,0,W,H);
+  x.save(); x.strokeStyle = 'rgba(212,245,66,.06)'; x.lineWidth = 3; x.translate(W/2,H/2); x.rotate(-28*Math.PI/180); for (let i = -1600; i < 1600; i += 34) { x.beginPath(); x.moveTo(i,-1600); x.lineTo(i,1600); x.stroke(); } x.restore();
+  x.strokeStyle = 'rgba(212,245,66,.12)'; x.lineWidth = 3; for (let r = 120; r < 900; r += 110) { x.beginPath(); x.arc(W-60, 300, r, 0, Math.PI*2); x.stroke(); }
+  x.fillStyle = 'rgba(212,245,66,.18)'; for (let i = 0; i < 9; i++) { const yy = 1750 - i*120, xx = 180 + Math.sin(i*.9)*90 + (i%2?28:-28); x.save(); x.translate(xx,yy); x.rotate(.2); x.beginPath(); x.ellipse(0,-14,13,22,0,0,Math.PI*2); x.ellipse(0,22,10,12,0,0,Math.PI*2); x.fill(); x.restore(); }
+  x.font = 'italic 900 76px Archivo, sans-serif'; x.fillStyle = '#F5F3EE'; x.fillText('TARGET', 90, 200); const tw = x.measureText('TARGET ').width; x.fillStyle = '#D4F542'; x.fillText('TIME', 90 + tw, 200);
+  x.fillStyle = '#B4BED6'; x.font = '600 44px Inter, sans-serif'; x.fillText(title.toUpperCase().slice(0, 34), 90, 640);
+  x.fillStyle = '#D4F542'; x.font = 'italic 900 330px Archivo, sans-serif'; x.fillText('#' + pos, 70, 960);
+  x.fillStyle = '#F5F3EE'; x.font = 'italic 900 230px Archivo, sans-serif'; x.fillText(fmt(+t), 80, 1210);
+  x.fillStyle = '#8E9AB8'; x.font = '600 42px Inter, sans-serif'; x.fillText((km ? paceOf(+t, km) + '   ·   ' : '') + (profile.city || ''), 90, 1290);
+  x.fillStyle = '#D4F542'; x.beginPath(); x.roundRect ? x.roundRect(90, 1360, 600, 92, 46) : x.rect(90, 1360, 600, 92); x.fill(); x.fillStyle = '#0B1120'; x.font = '700 40px Inter, sans-serif'; x.fillText('✓ ' + badge, 130, 1420);
+  x.fillStyle = '#F5F3EE'; x.font = '700 48px Inter, sans-serif'; x.fillText(profile.name.slice(0, 30), 90, 1640);
+  x.fillStyle = '#8E9AB8'; x.font = '600 36px Inter, sans-serif'; x.fillText('Me alcança se for capaz →  targettime.altatour.online', 90, 1710);
+  const url = c.toDataURL('image/png');
+  $('#st-prev').innerHTML = `<img class="story-img" src="${url}" alt="Arte do seu tempo para os Stories">`;
+  $('#st-act').innerHTML = `<button class="btn" id="st-share" style="margin-top:16px">Compartilhar</button><a class="ghost" href="${url}" download="target-time.png" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Baixar imagem</a><p class="sub" style="text-align:center;margin:4px 0 0;font-size:12px">No iPhone, você também pode tocar e segurar na imagem para salvar.</p>`;
+  $('#st-share').onclick = async () => { try { const blob = await new Promise(r => c.toBlob(r, 'image/png')); const file = new File([blob], 'target-time.png', { type:'image/png' });
+    if (navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], text:'Meu tempo no Target Time' }); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
+    toast('Use "Baixar imagem" ou segure na imagem para salvar'); };
+}
+
+/* ---------- admin: percursos e desafios ---------- */
+function parseGpxPoints(txt){
+  const out = [], re = /<(?:trkpt|rtept)[^>]*?lat="([-\d.]+)"[^>]*?lon="([-\d.]+)"[^>]*>([\s\S]*?)<\/(?:trkpt|rtept)>/g, re2 = /<(?:trkpt|rtept)[^>]*?lon="([-\d.]+)"[^>]*?lat="([-\d.]+)"[^>]*>([\s\S]*?)<\/(?:trkpt|rtept)>/g; let m;
+  while ((m = re.exec(txt))) { const e = /<ele>([^<]+)<\/ele>/.exec(m[3]); out.push([+m[1], +m[2], e ? +e[1] : null]); }
+  if (!out.length) while ((m = re2.exec(txt))) { const e = /<ele>([^<]+)<\/ele>/.exec(m[3]); out.push([+m[2], +m[1], e ? +e[1] : null]); }
+  return out.filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]));
+}
+const havM = (a, b) => { const R = 6371000, r = Math.PI/180, dLa = (b[0]-a[0])*r, dLo = (b[1]-a[1])*r, h = Math.sin(dLa/2)**2 + Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+let newRoute = null;
+function adminForms(){
+  return `<div class="grp"><h4>Novo percurso oficial</h4><div class="card" style="padding:14px"><div class="sub">Envie um GPX do trajeto (corra uma vez com o relógio ou desenhe no Strava/Garmin e exporte).</div>
+    <div class="field"><label class="lbl" for="nr-name">Nome</label><input id="nr-name" maxlength="80" placeholder="Ex.: Via Costeira 5K"></div>
+    <div class="field"><label class="lbl" for="nr-desc">Descrição (opcional)</label><input id="nr-desc" maxlength="140"></div>
+    <div class="field"><label class="lbl" for="nr-gpx">Arquivo GPX do trajeto</label><input id="nr-gpx" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" style="padding:13px 16px;height:auto"></div>
+    <div id="nr-prev"></div><div class="err" id="nr-err" role="alert"></div><button class="btn" id="b-nr" style="margin-top:8px">Criar percurso</button></div></div>
+  <div class="grp"><h4>Novo desafio</h4><div class="card" style="padding:14px">
+    <div class="field"><label class="lbl" for="nc-title">Título</label><input id="nc-title" maxlength="80" placeholder="Ex.: Sub-25 no 5K"></div>
+    <div class="field"><label class="lbl" for="nc-desc">Descrição (opcional)</label><input id="nc-desc" maxlength="160"></div>
+    <div class="field"><label class="lbl" for="nc-kind">Tipo</label><select id="nc-kind"><option value="beat">Bater um tempo</option><option value="km">Somar quilômetros</option></select></div>
+    <div class="field" id="fld-nc-cat"><label class="lbl" for="nc-cat">Modalidade</label><select id="nc-cat">${CATS.filter(c => !c.soon).map(c => `<option value="${c.id}">${c.label}</option>`).join('')}</select></div>
+    <div class="field"><label class="lbl" for="nc-target" id="nc-target-l">Tempo alvo (mm:ss ou h:mm:ss)</label><input id="nc-target" inputmode="numeric" placeholder="25:00"></div>
+    <div class="field"><label class="lbl" for="nc-end">Termina em</label><input id="nc-end" type="date"></div>
+    <div class="field"><label class="lbl" for="nc-sponsor">Patrocinador (opcional)</label><input id="nc-sponsor" maxlength="60"></div>
+    <div class="err" id="nc-err" role="alert"></div><button class="btn" id="b-nc" style="margin-top:8px">Criar desafio</button></div></div>`;
+}
+document.addEventListener('change', async e => {
+  if (e.target.id === 'nc-kind') { const km = e.target.value === 'km'; $('#fld-nc-cat').hidden = km; $('#nc-target-l').textContent = km ? 'Quilômetros' : 'Tempo alvo (mm:ss ou h:mm:ss)'; $('#nc-target').placeholder = km ? '50' : '25:00'; }
+  if (e.target.id === 'nr-gpx' && e.target.files.length) {
+    const pts = parseGpxPoints(await e.target.files[0].text());
+    if (pts.length < 5) { $('#nr-err').textContent = 'Não encontrei o trajeto nesse arquivo.'; newRoute = null; return; }
+    let dist = 0, up = 0; const simp = [[pts[0][0], pts[0][1]]]; let acc = 0;
+    for (let i = 1; i < pts.length; i++) { const d = havM(pts[i-1], pts[i]); dist += d; acc += d; if (pts[i][2] != null && pts[i-1][2] != null && pts[i][2] > pts[i-1][2]) up += pts[i][2] - pts[i-1][2]; if (acc >= 25) { simp.push([+pts[i][0].toFixed(6), +pts[i][1].toFixed(6)]); acc = 0; } }
+    const last = pts[pts.length - 1]; simp.push([+last[0].toFixed(6), +last[1].toFixed(6)]);
+    newRoute = { ref_points: simp, distance_m: Math.round(dist), elevation_m: Math.round(up) };
+    $('#nr-err').textContent = '';
+    $('#nr-prev').innerHTML = `<div class="card mapw" style="margin-top:10px;height:150px;padding:0;overflow:hidden">${mapSvg({ name:'novo', ref_points: simp }, 'new')}</div><div class="sub" style="margin-top:6px">${(dist/1000).toFixed(2).replace('.',',')} km · ${Math.round(up)} m de subida · ${simp.length} pontos de referência</div>`;
+  }
+});
 
 /* ---------- perfil ---------- */
 async function drawProf(){
@@ -511,6 +680,10 @@ async function openPanel(kind){
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-review="${r.id}" data-ok="1" style="height:44px;font-size:15px">Aprovar</button><button class="small" data-review="${r.id}" data-ok="0" style="color:#FF8A8A;border-color:#FF8A8A55;flex:none">Recusar</button></div></div>`).join('') : '<div class="card empty">Nada pendente. Tudo em dia.</div>') + '</div>';
   if (kind === 'admin') {
     const { data: coaches } = await sb.from('box_coaches').select('box_id, user_id, profiles(name)');
+    const [{ data: allR }, { data: allC }] = await Promise.all([sb.from('routes').select('id, name, distance_m, active').order('created_at'), sb.from('challenges').select('id, title, ends_at, active').order('created_at', { ascending:false })]);
+    html += adminForms();
+    html += `<div class="grp"><h4>Percursos</h4><div class="list">${(allR||[]).map(r => `<div class="li"><div style="flex:1"><b>${esc(r.name)}</b><div class="sub" style="font-size:12px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km</div></div><button class="small" data-ract="${r.id}" data-v="${r.active ? 0 : 1}" style="${r.active ? 'color:var(--ok);border-color:var(--ok)' : ''}">${r.active ? '✓ Ativo' : 'Ativar'}</button></div>`).join('') || '<div class="li sub">Nenhum percurso ainda.</div>'}</div></div>`;
+    html += `<div class="grp"><h4>Desafios</h4><div class="list">${(allC||[]).map(c => `<div class="li"><div style="flex:1"><b>${esc(c.title)}</b><div class="sub" style="font-size:12px">até ${new Date(c.ends_at + 'T12:00').toLocaleDateString('pt-BR')}</div></div><button class="small" data-cact="${c.id}" data-v="${c.active ? 0 : 1}" style="${c.active ? 'color:var(--ok);border-color:var(--ok)' : ''}">${c.active ? '✓ Ativo' : 'Ativar'}</button></div>`).join('') || '<div class="li sub">Nenhum desafio ainda.</div>'}</div></div>`;
     html += `<div class="grp"><h4>Equipes</h4><div class="list">${boxes.map(b => `<div class="li" style="flex-wrap:wrap"><div style="flex:1;min-width:150px"><div style="font-weight:600">${esc(b.name)}</div><div class="sub" style="font-size:12px">${esc(b.city)} · coaches: ${esc((coaches||[]).filter(c => c.box_id === b.id).map(c => c.profiles?.name).join(', ') || 'nenhum')}</div></div><button class="small" data-partner="${b.id}" data-v="${b.partner ? 0 : 1}" style="${b.partner ? 'color:var(--ok);border-color:var(--ok)' : ''}">${b.partner ? '✓ Parceira' : 'Tornar parceira'}</button><button class="small" data-addcoach="${b.id}">+ Coach</button></div>`).join('') || '<div class="li sub">Nenhuma equipe ainda.</div>'}</div></div>`;
   }
   body.innerHTML = html;
@@ -535,6 +708,27 @@ document.addEventListener('click', async e => {
   if (el = q('[data-gocat]')) { cat = el.dataset.gocat; scope = 'city'; view = 'rank'; closeSheet(); go('rank'); return; }
   if (el = q('[data-ath]')) { openAthlete(el.dataset.ath); return; }
   if (q('#b-trust')) { openTrust(); return; }
+  if (q('#b-edit3')) { editProfile(); return; }
+  if (el = q('[data-goroutes]')) { view = 'routes'; closeSheet(); go('rank'); return; }
+  if (el = q('[data-route]')) { openRoute(el.dataset.route); return; }
+  if (el = q('[data-story]')) { openStory(el.dataset.story); return; }
+  if (el = q('[data-join]')) { el.disabled = true; const { error } = await sb.from('challenge_members').insert({ challenge_id: el.dataset.join, user_id: me.id }); if (error) toast(error.message, true); else toast('Você está no desafio!'); drawChal(); refreshBell(); return; }
+  if (el = q('[data-leave]')) { const { error } = await sb.from('challenge_members').delete().eq('challenge_id', el.dataset.leave).eq('user_id', me.id); if (error) toast(error.message, true); drawChal(); return; }
+  if (el = q('[data-ract]')) { const { error } = await sb.from('routes').update({ active: el.dataset.v === '1' }).eq('id', el.dataset.ract); if (error) toast(error.message, true); openPanel('admin'); return; }
+  if (el = q('[data-cact]')) { const { error } = await sb.from('challenges').update({ active: el.dataset.v === '1' }).eq('id', el.dataset.cact); if (error) toast(error.message, true); openPanel('admin'); return; }
+  if (q('#b-nr')) { const name = $('#nr-name').value.trim();
+    if (name.length < 3) { $('#nr-err').textContent = 'Dê um nome ao percurso.'; return; }
+    if (!newRoute) { $('#nr-err').textContent = 'Escolha o arquivo GPX do trajeto.'; return; }
+    if (newRoute.distance_m < 300) { $('#nr-err').textContent = 'O trajeto precisa ter pelo menos 300 m.'; return; }
+    const { error } = await sb.from('routes').insert({ name, description: $('#nr-desc').value.trim() || null, city: profile.city, created_by: me.id, ...newRoute });
+    if (error) { $('#nr-err').textContent = error.message; return; } newRoute = null; toast('Percurso criado'); openPanel('admin'); return; }
+  if (q('#b-nc')) { const title = $('#nc-title').value.trim(), kind = $('#nc-kind').value, end = $('#nc-end').value, raw = $('#nc-target').value.trim();
+    if (title.length < 3) { $('#nc-err').textContent = 'Dê um título ao desafio.'; return; }
+    const target = kind === 'km' ? parseFloat(raw.replace(',', '.')) : parse(raw);
+    if (!target || target <= 0) { $('#nc-err').textContent = kind === 'km' ? 'Digite os quilômetros.' : 'Digite o tempo alvo, ex.: 25:00.'; return; }
+    if (!end || end < new Date().toISOString().slice(0,10)) { $('#nc-err').textContent = 'Escolha uma data de término futura.'; return; }
+    const { error } = await sb.from('challenges').insert({ title, description: $('#nc-desc').value.trim() || null, kind, category: kind === 'km' ? null : $('#nc-cat').value, target, ends_at: end, sponsor: $('#nc-sponsor').value.trim() || null });
+    if (error) { $('#nc-err').textContent = error.message; return; } toast('Desafio criado'); openPanel('admin'); return; }
   if (q('#b-bell')) { openNotifs(); return; }
   if (q('#b-edit') || q('#b-edit2')) { editProfile(); return; }
   if (q('#b-logout')) { await sb.auth.signOut(); me = profile = null; go('auth'); return; }
