@@ -228,7 +228,7 @@ const ini = n => String(n||'?').trim().split(/\s+/).slice(0,2).map(w => w[0] || 
 const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000); if (m < 1) return 'agora mesmo'; if (m < 60) return 'há ' + m + ' min'; const h = Math.round(m/60); if (h < 24) return 'há ' + h + ' h'; const d = Math.round(h/24); return d === 1 ? 'ontem' : 'há ' + d + ' dias'; };
 const paceOf = (t, km) => { const p = t / km; return Math.floor(p/60) + ':' + String(Math.round(p%60)).padStart(2,'0') + '/km'; };
 
-if (!window.supabase) { document.body.innerHTML = '<p style="color:#fff;padding:30px;font-family:sans-serif">Não foi possível carregar o app. Verifique sua internet e recarregue a página.</p>'; return; }
+if (!window.supabase) { document.body.innerHTML = '<p style="color:#fff;padding:30px;font-family:sans-serif">Não foi possível carregar o app. Verifique sua internet e recarregue a página.</p>'; throw new Error('supabase-js não carregou'); }
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
 
 /* pegadas */
