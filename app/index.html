@@ -280,10 +280,67 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 /* barra de notificação */
 .badge{background:var(--lime);color:#000}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== primeiro contato ===== */
+#s-welcome{padding:0;background:#000;overflow:hidden}
+#s-welcome > *{margin:0}
+.wl-logo{position:absolute;top:max(env(safe-area-inset-top),26px);left:0;right:0;z-index:3;display:flex;justify-content:center;pointer-events:none}
+.wl-logo .brand{font-size:34px;color:#fff;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+.wl-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.wl-track::-webkit-scrollbar{display:none}
+.wl-slide{flex:0 0 100%;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;min-height:0}
+.wl-photo{position:absolute;left:0;right:0;top:0;height:68%;background:#1a1a1a center/cover no-repeat}
+.wl-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 70%,#000 100%)}
+.wl-phone{position:relative;z-index:2;margin:calc(max(env(safe-area-inset-top),26px) + 64px) auto 0;width:min(66%,250px);aspect-ratio:9/13.2;border-radius:30px;background:#E9E7E1;padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.wl-scr{width:100%;height:100%;border-radius:24px;background:#000;overflow:hidden;display:flex;flex-direction:column;font-size:9px;color:#fff;position:relative}
+.wl-scr .mh{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 8px;border-bottom:1px solid #1E1E1E}
+.wl-scr .mh i{width:20px;height:20px;border-radius:50%;background:#161616;box-shadow:inset 0 0 0 1px #2A2A2A}
+.wl-scr .mh b{font-size:11px}
+.wl-scr .mb{flex:1;padding:8px 9px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.wl-scr .mn{display:flex;justify-content:space-around;padding:6px 4px 8px;border-top:1px solid #1E1E1E;font-size:7px;color:#bbb}
+.wl-scr .mn span{display:flex;flex-direction:column;align-items:center;gap:2px}.wl-scr .mn span::before{content:"";width:11px;height:11px;border-radius:3px;border:1.5px solid currentColor}
+.wl-scr .mn .on{color:var(--lime)}
+.mrow{display:flex;align-items:center;gap:6px;background:#161616;border-radius:8px;padding:6px 7px}
+.mrow .p{width:12px;font-weight:800;color:#9A9A9A}.mrow .a{width:18px;height:18px;border-radius:50%;background:#2A2A2A;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800}
+.mrow .n{flex:1;font-weight:700}.mrow .t{font-weight:800;font-variant-numeric:tabular-nums}
+.mrow.you{box-shadow:inset 0 0 0 1px var(--lime)}.mrow.you .a{background:var(--lime);color:#000}
+.mcard{background:#161616;border-radius:10px;padding:8px}
+.msr{display:flex;gap:10px;margin-top:5px}.msr span{display:block;color:#9A9A9A;font-size:7px}.msr b{font-size:11px}
+.mchk{display:flex;align-items:center;gap:5px;font-size:8px;margin-top:4px}.mchk::before{content:"✓";width:12px;height:12px;border-radius:50%;background:var(--lime);color:#000;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:8px}
+.wl-copy{position:relative;z-index:2;margin-top:auto;padding:22px 26px 0;text-align:center;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-.3px;color:#fff}
+.wl-bottom{flex:none;padding:16px 18px max(env(safe-area-inset-bottom),18px);background:#000;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wl-dots{display:flex;gap:10px;margin-bottom:14px}.wl-dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9;transition:background .2s}.wl-dots i.on{background:var(--lime)}
+.wl-bottom .btn{height:60px;font-size:18px}
+.wl-bottom .lnk{font-size:18px;height:54px;display:flex;align-items:center}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
+<!-- PRIMEIRO CONTATO -->
+<section class="scr" id="s-welcome">
+  <div class="wl-logo"><div class="disp brand" style="font-size:30px"><svg width="48" height="48" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><rect x="56" y="16" width="8" height="10" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="12" stroke-linecap="round"/><line class="hand" x1="60" y1="70" x2="60" y2="44" stroke="#D4F542" stroke-width="5" stroke-linecap="round" opacity=".6"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div></div>
+  <div class="wl-track" id="wl-track"><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1760315972424-1637530daead?w=900&q=70&auto=format&fit=crop')"></div>
+      <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Início</b><i></i></div><div class="mb"><div style="font-size:12px;font-weight:800">Corrida 5K · Natal</div>
+  <div class="mrow"><span class="p" style="color:#F5C842">1</span><span class="a">AL</span><span class="n">Ana Lima</span><span class="t">19:42</span></div>
+  <div class="mrow"><span class="p" style="color:#C9D3E6">2</span><span class="a">RS</span><span class="n">Rafael Souza</span><span class="t">20:15</span></div>
+  <div class="mrow"><span class="p" style="color:#E0A96D">3</span><span class="a">BM</span><span class="n">Bia Melo</span><span class="t">20:51</span></div>
+  <div class="mrow you"><span class="p">4</span><span class="a">VC</span><span class="n">Você</span><span class="t">21:08</span></div>
+  <div class="mcard" style="margin-top:2px"><div style="color:#9A9A9A;font-size:7px">Próximo alvo</div><b style="font-size:10px">Faltam 0:17 para o 3º lugar</b></div></div><div class="mn"><span class="on">Início</span><span class="">Percursos</span><span class="">Enviar</span><span class="">Desafios</span><span class="">Você</span></div></div></div><div class="wl-copy">Seu tempo vira ranking<br>na sua cidade.</div></div><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=900&q=70&auto=format&fit=crop')"></div>
+      <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Percursos</b><i></i></div><div class="mb"><div class="mcard" style="padding:0;overflow:hidden"><svg viewBox="0 0 200 110" style="display:block;width:100%;background:#141414"><path d="M20 95 C 50 80, 60 40, 95 45 S 150 70, 180 15" fill="none" stroke="#D4F542" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="95" r="5" fill="#3DDC97"/><circle cx="180" cy="15" r="5" fill="#FF6B6B"/></svg>
+  <div style="padding:7px 8px"><b style="font-size:11px">Via Costeira 5K</b><div style="color:#9A9A9A;font-size:7px;margin-top:2px">5,02 km · 38 m de subida · 214 atletas</div><div style="display:inline-block;margin-top:5px;background:#F5C84226;color:#F5C842;border-radius:99px;padding:3px 7px;font-weight:800;font-size:7px">♛ Rei · 18:51</div></div></div>
+  <div class="mrow"><span class="p">12</span><span class="a" style="background:var(--lime);color:#000">VC</span><span class="n">Seu tempo</span><span class="t">22:40</span></div></div><div class="mn"><span class="">Início</span><span class="on">Percursos</span><span class="">Enviar</span><span class="">Desafios</span><span class="">Você</span></div></div></div><div class="wl-copy">Dispute a coroa dos<br>percursos oficiais.</div></div><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1758683658297-d7c2512dcb0a?w=900&q=70&auto=format&fit=crop')"></div>
+      <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Desafios</b><i></i></div><div class="mb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+  <div class="mcard"><div style="width:34px;height:34px;border-radius:9px;background:var(--lime);color:#0B1120;font:italic 900 9px Archivo,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;line-height:.95;transform:rotate(-6deg)">SUB<br>25</div><b style="display:block;font-size:9px;margin-top:5px">Sub-25 no 5K</b><div style="color:#9A9A9A;font-size:7px;margin-top:2px">até 31 de dez</div><div style="margin-top:6px;background:var(--lime);color:#000;border-radius:99px;text-align:center;padding:4px;font-weight:800;font-size:8px">Participar</div></div>
+  <div class="mcard"><div style="width:34px;height:34px;border-radius:9px;background:var(--lime);color:#0B1120;font:italic 900 9px Archivo,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;line-height:.95;transform:rotate(-6deg)">50<br>KM</div><b style="display:block;font-size:9px;margin-top:5px">50 km no mês</b><div style="height:4px;border-radius:2px;background:#333;margin-top:6px"><div style="width:64%;height:100%;border-radius:2px;background:var(--lime)"></div></div><div style="font-size:7px;margin-top:4px;font-weight:700">32 de 50 km</div></div></div>
+  <div class="mcard"><b style="font-size:10px">Liga das equipes</b><div class="mrow" style="padding:4px 0;background:none"><span class="p" style="color:#F5C842">1</span><span class="n">Assessoria Run+</span><span class="t">340</span></div><div class="mrow" style="padding:4px 0;background:none"><span class="p" style="color:#C9D3E6">2</span><span class="n" style="color:var(--lime)">Sua equipe</span><span class="t">295</span></div></div></div><div class="mn"><span class="">Início</span><span class="">Percursos</span><span class="">Enviar</span><span class="on">Desafios</span><span class="">Você</span></div></div></div><div class="wl-copy">Desafios e liga<br>com a sua equipe.</div></div><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1590333748338-d629e4564ad9?w=900&q=70&auto=format&fit=crop')"></div>
+      <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Enviar</b><i></i></div><div class="mb"><div class="mcard"><b style="font-size:12px">Corrida 5K validada</b><div class="msr"><div><span>Distância</span><b>5,00 km</b></div><div><span>Ritmo</span><b>4:14 /km</b></div><div><span>Tempo</span><b>21:08</b></div></div></div>
+  <div class="mcard"><div style="color:#9A9A9A;font-size:7px">Conferido pelo GPS</div><div class="mchk">GPS contínuo, sem saltos</div><div class="mchk">Velocidade humana</div><div class="mchk">Treino recente</div><div class="mchk">Arquivo inédito</div></div>
+  <div style="margin-top:auto;background:var(--lime);color:#000;border-radius:99px;text-align:center;padding:6px;font-weight:800;font-size:9px">Ver minha posição</div></div><div class="mn"><span class="">Início</span><span class="">Percursos</span><span class="on">Enviar</span><span class="">Desafios</span><span class="">Você</span></div></div></div><div class="wl-copy">Cada segundo conferido<br>pelo GPS do relógio.</div></div></div>
+  <div class="wl-bottom"><div class="wl-dots" id="wl-dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <button class="btn" data-wl="signup">Criar conta grátis</button><button class="lnk" data-wl="login">Entrar</button></div>
+</section>
+
 <section class="scr" id="s-auth">
+  <div class="hdr"><div class="l"><button class="rb" data-go="welcome" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div class="t"></div><div class="r"></div></div>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
     <div class="disp brand" style="font-size:30px"><svg width="48" height="48" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><rect x="56" y="16" width="8" height="10" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="12" stroke-linecap="round"/><line class="hand" x1="60" y1="70" x2="60" y2="44" stroke="#D4F542" stroke-width="5" stroke-linecap="round" opacity=".6"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div>
     <h1 class="disp" style="font-size:36px;line-height:1.05;margin:24px 0 8px">Seu tempo.<br>Sua posição.<br><span class="lime">Seu próximo alvo.</span></h1>
@@ -477,7 +534,7 @@ $('#b-forgot').addEventListener('click', async () => { const email = $('#a-email
 
 async function loadMe(){
   const { data: { user } } = await sb.auth.getUser(); me = user;
-  if (!me) { go('auth'); return; }
+  if (!me) { go('welcome'); return; }
   const [{ data: p }, { data: bx }, { data: co }] = await Promise.all([
     sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
     sb.from('boxes').select('*').order('name'),
@@ -604,6 +661,14 @@ async function drawStart(){
   if (n === items.length) { host.innerHTML = ''; return; }
   host.innerHTML = `<div class="block" style="background:#0E0E0E;margin-bottom:6px"><div class="h1" style="font-size:27px">Continue nesse ritmo!</div><div class="prog">${items.map(x => `<i class="${x.done?'on':''}"></i>`).join('')}<em>${n}/${items.length}</em></div>
   ${items.map(x => `<button class="ck ${x.done?'done':''}" ${x.done ? 'disabled' : x.act}><span class="ckd">${x.done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>' : ''}</span><span class="box">${x.done ? '' : '<span class="ico">' + x.ico + '</span>'}<span style="flex:1"><b>${x.t}</b>${x.done ? '' : '<small>' + x.d + '</small>'}</span>${x.done ? '' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}</span></button>`).join('')}</div>`;
+}
+
+/* ---------- primeiro contato: carrossel ---------- */
+{ const tr = $('#wl-track'), dots = $$('#wl-dots i'); let idx = 0, t;
+  const mark = () => { idx = Math.round(tr.scrollLeft / tr.clientWidth); dots.forEach((d,k) => d.classList.toggle('on', k === idx)); };
+  tr.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(() => { if (reduce || cur !== 'welcome' || document.hidden) return; tr.scrollTo({ left: ((idx + 1) % 4) * tr.clientWidth, behavior: 'smooth' }); }, 4500);
 }
 
 /* ---------- notificações ---------- */
@@ -911,6 +976,7 @@ document.addEventListener('click', async e => {
   const t = e.target, q = s => t.closest(s); let el;
   if (t.id === 'sheet' || q('[data-close]')) { closeSheet(); return; }
   if (el = q('[data-auth]')) { setAuthMode(el.dataset.auth); return; }
+  if (el = q('[data-wl]')) { setAuthMode(el.dataset.wl); go('auth'); setTimeout(() => (el.dataset.wl === 'signup' ? $('#a-name') : $('#a-email'))?.focus(), 250); return; }
   if (el = q('[data-go]')) { closeSheet(); go(el.dataset.go); return; }
   if (el = q('[data-view]')) { view = el.dataset.view; drawRank(); return; }
   if (el = q('[data-cat]')) { cat = el.dataset.cat; drawRank(); return; }
@@ -957,7 +1023,7 @@ document.addEventListener('click', async e => {
     if (error) { $('#nc-err').textContent = error.message; return; } toast('Desafio criado'); openPanel('admin'); return; }
   if (q('#b-bell')) { openNotifs(); return; }
   if (q('#b-edit') || q('#b-edit2')) { editProfile(); return; }
-  if (q('#b-logout')) { await sb.auth.signOut(); me = profile = null; go('auth'); return; }
+  if (q('#b-logout')) { await sb.auth.signOut(); me = profile = null; go('welcome'); return; }
   if (el = q('[data-smode]')) { sendMode = el.dataset.smode; drawSend(); return; }
   if (el = q('[data-hxmode]')) { hxMode = el.dataset.hxmode; drawSend(); return; }
   if (el = q('[data-kudo]')) { if (el.disabled) return; const id = el.dataset.kudo, on = el.getAttribute('aria-pressed') === 'true';
