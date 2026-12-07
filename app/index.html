@@ -162,63 +162,121 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
 .story-img{display:block;width:100%;max-width:260px;margin:0 auto;border-radius:18px;box-shadow:0 20px 50px #000a}
 .field textarea{min-height:80px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px 16px;font:inherit;font-size:16px;color:var(--ink);width:100%}
 
-/* ===== camada premium ===== */
-:root{--bg:#070B16;--card:#0F1629;--card2:#131C33;--line:#1E2A47;--hair:rgba(255,255,255,.07);--gold:#F5C842}
-.phone{background:radial-gradient(120% 60% at 85% -10%,#16234A 0%,rgba(7,11,22,0) 55%),radial-gradient(80% 40% at -10% 110%,#0F1E3A 0%,rgba(7,11,22,0) 60%),var(--bg)}
-.scr{padding-left:22px;padding-right:22px}
-.card,.list,.lvcard,.iconbtn{background:linear-gradient(180deg,#121A30 0%,#0E1528 100%);box-shadow:inset 0 1px 0 var(--hair),0 0 0 1px rgba(255,255,255,.035)}
-.card,.list{border-radius:22px}
-.lvcard{border-radius:18px}
-.iconbtn{border-radius:14px}
-.list .li+.li{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.li{min-height:60px;padding:13px 16px}
-.tm{font-size:18px;letter-spacing:-.2px}
-.pos{font-size:19px}
-.sub{color:#8A95B2;line-height:1.45}
-.greet{margin-top:18px;font-size:15px;color:var(--soft);font-weight:500}
-.greet b{color:var(--ink);font-weight:700}
-/* abas e filtros */
-.tabs{gap:26px;border-bottom:1px solid var(--hair);margin-top:12px}
-.tabs button{font-size:15px}
-.tabs button[aria-pressed=true]::after{height:2px;box-shadow:0 0 12px #D4F54299}
-.chip{height:38px;border-color:var(--hair);background:rgba(255,255,255,.025);color:var(--soft);font-weight:600}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--hair);border-radius:14px}
-.seg button{border-radius:10px}
-.seg button[aria-pressed=true]{background:linear-gradient(180deg,#1F2B4A,#18223D);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 8px rgba(0,0,0,.35)}
-/* cartão principal: mostrador de cronômetro */
-.me{margin-top:16px;padding:20px 18px;border-radius:26px;color:var(--ink);min-height:118px;
-  background:radial-gradient(140% 120% at 100% 0%,rgba(212,245,66,.14) 0%,rgba(212,245,66,0) 45%),linear-gradient(160deg,#16203B 0%,#0C1326 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(212,245,66,.22),0 20px 40px -18px rgba(0,0,0,.8)}
-.me::after{right:-56px;top:-56px;width:190px;height:190px;border:0;border-radius:0;opacity:.9;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='100' cy='100' r='78' stroke='%23ffffff' stroke-opacity='.06' stroke-width='10'/%3E%3Cpath d='M100 22a78 78 0 0 1 74 54' stroke='%23D4F542' stroke-width='10'/%3E%3Cg stroke='%23ffffff' stroke-opacity='.16' stroke-width='2'%3E%3Cpath d='M100 6v8M194 100h-8M100 194v-8M6 100h8M166 34l-6 6M166 166l-6-6M34 166l6-6M34 34l6 6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-.me > div:first-child > div:first-child{color:var(--lime);letter-spacing:.2px}
-.me .disp{color:var(--ink)}
-.me .go,.go{background:var(--lime);color:#0B1120;border-radius:999px;padding:12px 18px;box-shadow:0 8px 22px -8px rgba(212,245,66,.6)}
-.sharebtn{background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair)}
+
+/* ===== formato app esportivo ===== */
+:root{--bg:#000;--card:#161616;--card2:#1E1E1E;--line:#2A2A2A;--hair:#262626;--mut:#A3A3A3;--soft:#D4D4D4;--ink:#FFFFFF;--gold:#F5C842}
+.phone{background:#000}
+body{font-family:Inter,system-ui,-apple-system,sans-serif}
+.disp{font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:800;letter-spacing:-.6px}
+.brand,.brand *,.splash .disp,.splash .disp *{font-family:Archivo,sans-serif;font-style:italic;font-weight:900;letter-spacing:-.5px}
+.scr{padding:max(env(safe-area-inset-top),14px) 0 24px}
+.scr > *{margin-left:18px;margin-right:18px}
+.scr > .bleed{margin-left:0;margin-right:0}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px 0 14px;flex:none}
+.hdr .l,.hdr .r{display:flex;gap:10px}.hdr .r{justify-content:flex-end}
+.hdr .t{font-size:19px;font-weight:700;text-align:center;white-space:nowrap}
+.rb{width:50px;height:50px;border-radius:50%;background:#141414;box-shadow:inset 0 0 0 1px #2A2A2A;display:flex;align-items:center;justify-content:center;color:var(--ink);position:relative;flex:none}
+.rb:active{background:#1F1F1F}
+.sep{height:1px;background:#1C1C1C;margin:0 0 0 0;flex:none}
+.block{background:#111;padding:18px 18px 20px;flex:none}
+.h1{font-size:30px;font-weight:800;letter-spacing:-.7px;line-height:1.12}
+.h2{font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.h3{font-size:17px;font-weight:700}
+.secrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lnk{color:var(--lime);font-weight:700;font-size:15px}
+.card,.list,.lvcard{background:var(--card);box-shadow:none;border-radius:20px}
+.iconbtn{background:#141414;box-shadow:inset 0 0 0 1px #2A2A2A;border-radius:50%;width:46px;height:46px}
+.list .li+.li{box-shadow:inset 0 1px 0 #232323}
+.li{min-height:64px;padding:14px 18px}
+.sub{color:var(--mut);line-height:1.45}
+.lbl{color:var(--mut)}
+.tm{font-family:Inter,sans-serif;font-weight:700;font-size:18px}
+.pos{font-family:Inter,sans-serif;font-style:normal;font-weight:800;font-size:17px}
+/* abas com sublinhado */
+.tabs{display:flex;gap:0;border-bottom:1px solid #262626;margin:0}
+.tabs button{flex:1;height:50px;font-size:17px;font-weight:700;color:#8C8C8C}
+.tabs button[aria-pressed=true]{color:var(--ink)}
+.tabs button[aria-pressed=true]::after{left:12%;right:12%;height:3px;border-radius:2px;background:var(--lime);box-shadow:none}
+/* filtros em pílula contornada */
+.chips{margin:14px 0 0;padding:0 18px}
+.chip{height:42px;padding:0 18px;border-radius:999px;border:1.5px solid #3A3A3A;background:transparent;color:var(--ink);font-size:15px;font-weight:600}
+.chip[aria-pressed=true]{background:transparent;color:var(--lime);border-color:var(--lime)}
+.seg{background:#141414;box-shadow:inset 0 0 0 1px #262626;border-radius:14px;margin-top:12px}
+.seg button{border-radius:10px;font-size:14px;color:#9A9A9A}
+.seg button[aria-pressed=true]{background:#262626;color:var(--ink);box-shadow:none}
 /* botões */
-.btn{border-radius:999px;background:linear-gradient(180deg,#DDF85E 0%,#C9EC2E 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px -10px rgba(212,245,66,.65);letter-spacing:-.1px}
-.btn:active,.go:active{transform:scale(.98)}
-.small{border-radius:999px;border-color:var(--hair);background:rgba(255,255,255,.03)}
-/* títulos de seção sem caixa alta */
-.grp h4{text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;color:var(--ink);margin:26px 0 10px 2px}
-/* estados vazios */
-.empty{padding:30px 20px 26px;color:#8A95B2;line-height:1.5}
-.empty::before{content:"";display:block;width:44px;height:44px;margin:0 auto 12px;border-radius:50%;
-  background:rgba(212,245,66,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4F542' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='13' r='7'/%3E%3Cpath d='M12 10v3l2 1M10 3h4'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:inset 0 0 0 1px rgba(212,245,66,.18)}
-.list .empty::before,.li.sub::before{display:none}
-/* menu inferior flutuante */
-nav{margin:0 14px max(env(safe-area-inset-bottom),12px);height:70px;padding:6px 6px;border-radius:26px;border:0;
-  background:rgba(16,23,42,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.05),0 18px 40px -12px rgba(0,0,0,.85)}
-nav button[aria-current=page],nav button[aria-pressed=true],nav button.on{color:var(--ink)}
-.plus{border-radius:22px;margin-top:-26px;background:linear-gradient(180deg,#DDF85E,#C6EA28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 28px -8px rgba(212,245,66,.7),0 0 0 6px var(--bg)}
+.btn{border-radius:999px;background:var(--lime);box-shadow:none;color:#000;font-weight:800;font-size:17px;height:54px}
+.go,.me .go{background:var(--lime);color:#000;border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px;box-shadow:none}
+.small{border-radius:999px;border:1.5px solid #3A3A3A;background:transparent;color:var(--ink);font-weight:700}
+.pill2{flex:1;height:46px;border-radius:999px;background:#000;box-shadow:inset 0 0 0 1.5px #3A3A3A;font-weight:700;font-size:15px}
+/* cartão de destaque (meta / posição) */
+.me{margin-top:16px;padding:18px;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:none;min-height:0;gap:14px;justify-content:flex-start}
+.me::after{display:none}
+.me > div:first-child{flex:1;min-width:0}
+.me > div:first-child > div:first-child{color:var(--mut);font-size:13px;font-weight:600;letter-spacing:0}
+.me .disp{color:var(--ink)}
+.ringic{width:58px;height:58px;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.ringic svg.r{position:absolute;inset:0}
+.sharebtn{background:#262626;color:var(--ink);border-radius:50%;box-shadow:none;width:42px;height:42px}
+/* linha de números (Distância · Ritmo · Tempo) */
+.sr{display:flex;gap:26px;margin-top:14px}
+.sr div span{display:block;font-size:14px;color:var(--mut);font-weight:500}
+.sr div b{display:block;font-size:24px;font-weight:800;letter-spacing:-.4px;margin-top:2px;font-variant-numeric:tabular-nums}
+/* checklist "continue nesse ritmo" */
+.prog{display:flex;align-items:center;gap:6px;margin:14px 0 16px}
+.prog i{flex:1;height:6px;border-radius:3px;background:#3A3A3A}
+.prog i.on{background:var(--lime)}
+.prog em{font-style:normal;font-size:15px;color:var(--soft);margin-left:8px}
+.ck{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+.ck+.ck{margin-top:12px}
+.ck .dot{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #4A4A4A;flex:none;display:flex;align-items:center;justify-content:center}
+.ck.done .dot{background:var(--lime);box-shadow:none;color:#000}
+.ck .box{flex:1;display:flex;align-items:center;gap:14px;background:#1C1C1C;border-radius:16px;padding:16px}
+.ck .box .ico{width:44px;height:44px;border-radius:12px;background:rgba(212,245,66,.12);color:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
+.ck .box b{display:block;font-size:16px}.ck .box small{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.ck.done .box{background:#151515}.ck.done .box b{color:#6E6E6E}
+/* feed */
+.post{background:var(--card);border-radius:0;padding:18px 18px 8px;margin:0}
+.post+.post{border-top:8px solid #000}
+.post .who{display:flex;align-items:center;gap:12px}
+.post .who .av{width:46px;height:46px;border-radius:14px;font-size:15px}
+.post .act{display:flex;justify-content:space-around;border-top:1px solid #232323;margin-top:14px;padding:4px 0}
+.post .act button{height:46px;min-width:70px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);font-weight:600}
+.post .act button[aria-pressed=true]{color:var(--lime)}
+.lvtag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;background:#262626;font-size:12px;font-weight:700;margin-top:12px}
+/* desafios em grade */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cc{background:var(--card);border-radius:20px;padding:16px 14px;display:flex;flex-direction:column;min-width:0}
+.cc .h3{margin-top:12px;line-height:1.25}
+.cc .sub{font-size:13px;margin-top:6px;flex:1}
+.cc .btn{height:44px;font-size:15px;margin-top:14px}
+.medal{width:74px;height:74px;position:relative;display:flex;align-items:center;justify-content:center}
+.medal svg{position:absolute;inset:0}
+.medal b{position:relative;font-family:Archivo,sans-serif;font-style:italic;font-weight:900;font-size:17px;color:#0B1120;letter-spacing:-.5px;text-align:center;line-height:.95}
 /* perfil */
-.p-hero{position:relative;padding:22px 18px 18px;border-radius:26px;margin-top:4px;
-  background:radial-gradient(120% 120% at 0% 0%,rgba(212,245,66,.12),rgba(212,245,66,0) 50%),linear-gradient(160deg,#16203B,#0C1326);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.05)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.stat{padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--hair);text-align:left}
-.stat b{display:block;font-family:Archivo,sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:6px;font-size:12px;color:#8A95B2;font-weight:600}
+.pf{display:flex;align-items:center;gap:16px}
+.pf .av{width:84px;height:84px;font-size:28px;border-radius:50%;background:#1E1E1E;box-shadow:inset 0 0 0 2px var(--lime)}
+.recrow{display:flex;align-items:center;gap:14px;padding:12px 0}
+.recrow+.recrow{border-top:1px solid #232323}
+.recmed{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none;font-family:Archivo,sans-serif;font-style:italic}
+.chart{width:100%;height:150px;display:block;margin-top:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tile{background:var(--card);border-radius:18px;padding:14px}
+.tile b{display:block;font-size:26px;font-weight:800}.tile span{font-size:13px;color:var(--mut);font-weight:600}
+/* estados vazios */
+.empty{padding:28px 20px 24px;color:var(--mut)}
+.empty::before{content:"";display:block;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:#1E1E1E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4F542' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='13' r='7'/%3E%3Cpath d='M12 10v3l2 1M10 3h4'/%3E%3C/svg%3E") center/22px no-repeat}
+.list .empty::before,.li.sub::before{display:none}
+/* menu inferior em pílula */
+nav{margin:0 12px max(env(safe-area-inset-bottom),10px);height:76px;padding:6px;border-radius:32px;border:0;background:#0C0C0C;box-shadow:inset 0 0 0 1.5px #262626;grid-template-columns:repeat(5,minmax(0,1fr));backdrop-filter:none;-webkit-backdrop-filter:none}
+nav button{border-radius:26px;gap:4px;font-size:13px;font-weight:700;color:var(--ink);min-width:0;height:100%}
+nav button svg{width:26px;height:26px}
+nav button[aria-current=page]{background:#1C1C1C;color:var(--lime)}
+nav .navav{width:28px;height:28px;border-radius:50%;background:#262626;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--ink)}
+nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
+.plus{all:unset}
+/* barra de notificação */
+.badge{background:var(--lime);color:#000}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -249,51 +307,63 @@ nav button[aria-current=page],nav button[aria-pressed=true],nav button.on{color:
 
 <!-- RANKING + FEED -->
 <section class="scr" id="s-rank">
-  <div class="top">
-    <div class="disp brand" style="font-size:22px"><svg width="26" height="26" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="13" stroke-linecap="round"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div>
-    <button class="iconbtn" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button>
-  </div>
-  <div class="greet" id="greet"></div>
-  <div class="tabs" role="group" aria-label="Visão"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="routes" aria-pressed="false">Percursos</button><button data-view="feed" aria-pressed="false">Feed</button></div>
-  <div id="v-rank" style="display:flex;flex-direction:column">
+  <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="disp brand" style="font-size:22px"><svg width="26" height="26" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="13" stroke-linecap="round"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div><div class="r"><button class="rb" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button></div></div>
+  <div class="sep bleed"></div>
+  <div id="start" class="bleed"></div>
+  <div class="tabs bleed" role="group" aria-label="Visão" style="margin-top:6px"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="feed" aria-pressed="false">Feed</button></div>
+  <div id="v-rank" class="bleed" style="display:flex;flex-direction:column">
     <div class="chips" id="cats" role="group" aria-label="Modalidade"></div>
-    <div class="seg" id="scopes" role="group" aria-label="Alcance"></div>
-    <div id="mecard"></div>
-    <div class="lbl" style="display:flex;justify-content:space-between;align-items:center;padding:16px 4px 6px"><span>Atleta</span><button id="b-trust" style="color:var(--lime);font-size:12px;font-weight:600;min-height:32px">Como validamos?</button><span>Tempo</span></div>
-    <div id="list" style="display:flex;flex-direction:column;gap:6px"></div>
+    <div class="seg" id="scopes" role="group" aria-label="Alcance" style="margin-left:18px;margin-right:18px"></div>
+    <div id="mecard" style="margin:0 18px"></div>
+    <div class="secrow" style="padding:22px 18px 10px"><span class="h3">Classificação</span><button id="b-trust" class="lnk" style="font-size:14px;min-height:32px">Como validamos?</button></div>
+    <div id="list" style="display:flex;flex-direction:column;gap:2px;margin:0 18px"></div>
   </div>
-  <div id="v-routes" style="display:none;flex-direction:column;gap:12px;margin-top:14px"></div>
-  <div id="v-feed" style="display:none;flex-direction:column;gap:10px;margin-top:14px"></div>
+  <div id="v-feed" class="bleed" style="display:none;flex-direction:column;margin-top:10px"></div>
+</section>
+
+<!-- PERCURSOS -->
+<section class="scr" id="s-routes">
+  <div class="hdr"><div class="l"></div><div class="t">Percursos</div><div class="r"></div></div>
+  <div class="sep bleed"></div>
+  <div style="margin-top:18px"><div class="h1">Percursos oficiais</div><div class="sub" style="font-size:16px;margin-top:6px">Corra o trajeto com o relógio e dispute a coroa de cada percurso.</div></div>
+  <div id="v-routes" style="display:flex;flex-direction:column;gap:14px;margin-top:18px"></div>
 </section>
 
 <!-- DESAFIOS + LIGA -->
 <section class="scr" id="s-chal">
-  <div class="lbl" style="font-size:13px">Competir</div>
-  <div class="disp" style="font-size:32px;line-height:1.1;margin:2px 0 4px">Desafios</div>
-  <div id="league"></div>
-  <div id="chal" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"></div>
+  <div class="hdr"><div class="l"></div><div class="t">Desafios</div><div class="r"></div></div>
+  <div class="tabs bleed" role="group" aria-label="Seção"><button data-ctab="chal" aria-pressed="true">Desafios</button><button data-ctab="league" aria-pressed="false">Liga das equipes</button></div>
+  <div id="chal-intro" style="margin-top:20px"><div class="h2">Abertos agora</div><div class="sub" style="font-size:15px;margin-top:4px">Entre, corra e acompanhe seu progresso até o fim do prazo.</div></div>
+  <div id="chal" class="cgrid" style="margin-top:16px"></div>
+  <div id="league" style="display:none;margin-top:18px"></div>
 </section>
 
 <!-- ENVIAR TEMPO -->
 <section class="scr" id="s-send">
-  <div class="disp" style="font-size:28px">Enviar tempo</div>
+  <div class="hdr"><div class="l"></div><div class="t">Enviar tempo</div><div class="r"></div></div>
   <div class="seg" id="send-seg" role="group" aria-label="Modalidade"><button data-smode="run" aria-pressed="true">Corrida</button><button data-smode="hyrox" aria-pressed="false">Hyrox</button><button data-smode="fran" aria-pressed="false">CrossFit</button></div>
-  <div id="send-body" style="display:flex;flex-direction:column;flex:1"></div>
+  <div id="send-body" style="display:flex;flex-direction:column;flex:1;margin-top:4px"></div>
 </section>
 
 <!-- PERFIL -->
 <section class="scr" id="s-prof">
-  <div class="p-hero" style="flex:none"><div style="display:flex;align-items:center;gap:14px">
-    <div class="av" id="p-av" style="width:64px;height:64px;font-size:22px;background:#0B1120;box-shadow:0 0 0 2px var(--lime),0 0 0 6px rgba(212,245,66,.12)"></div>
-    <div style="flex:1;min-width:0"><div class="disp" style="font-size:24px;line-height:1.1" id="p-name"></div><div class="sub" id="p-box"></div></div>
-    <button class="iconbtn" id="b-edit" aria-label="Editar perfil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
+  <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="t"></div><div class="r"><button class="rb" id="b-edit" aria-label="Editar perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></div>
+  <div class="pf"><div class="av" id="p-av"></div><div style="flex:1;min-width:0"><div class="h2" id="p-name" style="font-size:25px"></div><div class="sub" id="p-box" style="font-size:16px;margin-top:2px"></div></div></div>
+  <div style="display:flex;gap:10px;margin-top:18px"><button class="pill2" id="b-edit3b" data-editp="1">Editar perfil</button><button class="pill2" id="b-shareprof">Compartilhar perfil</button></div>
+  <div class="tabs bleed" role="group" aria-label="Seção" style="margin-top:20px"><button data-ptab="prog" aria-pressed="true">Progresso</button><button data-ptab="ativ" aria-pressed="false">Atividades</button><button data-ptab="mais" aria-pressed="false">Mais</button></div>
+  <div id="pt-prog" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
+    <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Este mês</span><span class="sub" style="font-size:14px">Corrida</span></div><div class="sr" id="p-month"><div><span>Distância</span><b>–</b></div><div><span>Corridas</span><b>–</b></div><div><span>Tempo</span><b>–</b></div></div><div class="sub" style="font-size:13px;margin-top:18px">Últimas 12 semanas</div><div id="p-chart"></div></div>
+    <div class="card" style="padding:18px 18px 8px"><div class="h3" style="font-size:20px">Melhores marcas</div><div id="p-best" style="margin-top:6px"></div></div>
+    <div class="tiles" id="p-stats"><div class="tile"><b>–</b><span>Recordes</span></div><div class="tile"><b>–</b><span>Percursos</span></div><div class="tile"><b>–</b><span>Desafios</span></div></div>
   </div>
-  <div class="stats" id="p-stats"><div class="stat"><b>–</b><span>Recordes</span></div><div class="stat"><b>–</b><span>Percursos</span></div><div class="stat"><b>–</b><span>Desafios</span></div></div></div>
-  <div id="p-panels"></div>
-  <div class="grp"><h4>Meus recordes</h4><div class="list" id="p-best"></div></div>
-  <div class="grp"><h4>Aguardando validação</h4><div class="list" id="p-pend"></div></div>
-  <div class="grp"><h4>Histórico</h4><div class="list" id="p-hist"></div></div>
-  <button class="ghost" id="b-logout" style="margin-top:16px;color:#FF8A8A">Sair da conta</button>
+  <div id="pt-ativ" style="display:none;flex-direction:column">
+    <div class="grp"><h4>Aguardando validação</h4><div class="list" id="p-pend"></div></div>
+    <div class="grp"><h4>Histórico</h4><div class="list" id="p-hist"></div></div>
+  </div>
+  <div id="pt-mais" style="display:none;flex-direction:column">
+    <div id="p-panels"></div>
+    <button class="ghost" id="b-logout" style="margin-top:22px;color:#FF8A8A">Sair da conta</button>
+  </div>
 </section>
 
 <!-- PAINEL COACH / ADMIN -->
@@ -305,10 +375,11 @@ nav button[aria-current=page],nav button[aria-pressed=true],nav button.on{color:
 <div class="wsheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheet-in"></div></div>
 
 <nav id="nav" aria-label="Menu">
-  <button data-go="rank" id="n-rank"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21V11M12 21V5M16 21v-7"/></svg>Ranking</button>
-  <button data-go="chal" id="n-chal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Desafios</button>
-  <button data-go="send" class="plus" id="n-send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></button>
-  <button data-go="prof" id="n-prof"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Perfil</button>
+  <button data-go="rank" id="n-rank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-go="routes" id="n-routes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg>Percursos</button>
+  <button data-go="send" id="n-send"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Enviar</button>
+  <button data-go="chal" id="n-chal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Desafios</button>
+  <button data-go="prof" id="n-prof"><span class="navav" id="nav-av">·</span>Você</button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 <div class="splash" id="splash" aria-label="Target Time"></div>
@@ -358,13 +429,14 @@ let cat = '5k', scope = 'city', view = 'rank', sendMode = 'run';
 function toast(msg, bad){ const t = $('#toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 3200); }
 function openSheet(html){ $('#sheet-in').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet-in').scrollTop = 0; }
 function closeSheet(){ $('#sheet').classList.remove('on'); }
-const MAIN = ['rank','prof','send','chal'];
+const MAIN = ['rank','prof','send','chal','routes'];
 function go(id){
   cur = id;
   $$('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
   $('#nav').classList.toggle('on', MAIN.includes(id) || id === 'panel');
-  ['rank','prof','chal'].forEach(n => { const b = $('#n-' + n); if (n === id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  ({rank:drawRank, send:drawSend, prof:drawProf, chal:drawChal})[id]?.();
+  ['rank','prof','chal','routes','send'].forEach(n => { const b = $('#n-' + n); if (n === id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  ({rank:drawRank, send:drawSend, prof:drawProf, chal:drawChal, routes:drawRoutes})[id]?.();
+  if (profile) $('#nav-av').textContent = ini(profile.name);
   const sc = $('#s-' + id); if (sc) sc.scrollTop = 0;
 }
 const spinner = '<div class="loading"><span class="spin" style="width:22px;height:22px"></span></div>';
@@ -447,13 +519,13 @@ document.addEventListener('submit', async e => {
 /* ---------- ranking ---------- */
 async function drawRank(){
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
-  $('#v-rank').style.display = view === 'rank' ? 'flex' : 'none'; $('#v-feed').style.display = view === 'feed' ? 'flex' : 'none'; $('#v-routes').style.display = view === 'routes' ? 'flex' : 'none';
+  if (view === 'routes') view = 'rank';
+  $('#v-rank').style.display = view === 'rank' ? 'flex' : 'none'; $('#v-feed').style.display = view === 'feed' ? 'flex' : 'none';
+  drawStart();
   if (view === 'feed') return drawFeed();
-  if (view === 'routes') return drawRoutes();
   $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}${c.soon ? ' <span style="font-size:10px;opacity:.7;font-weight:700">EM BREVE</span>' : ''}</button>`).join('');
   const myBox = boxes.find(b => b.id === profile?.box_id);
   $('#scopes').innerHTML = [['city', profile?.city || 'Minha cidade'], ['all','Brasil'], ['box', myBox ? myBox.name : 'Minha equipe']].map(([id,l]) => `<button data-sc="${id}" aria-pressed="${id===scope}">${esc(l)}</button>`).join('');
-  if (profile) { const h = new Date().getHours(); $('#greet').innerHTML = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', <b>' + esc(profile.name.split(' ')[0]) + '</b>. Qual tempo vamos bater hoje?'; }
   const C = catOf(cat);
   if (C.soon) {
     const hx = C.id === 'hyrox';
@@ -471,9 +543,9 @@ async function drawRank(){
   if (yi >= 0) {
     const r = rows[yi], gap = yi > 0 ? r.time_s - rows[yi-1].time_s : 0;
     const sub = yi === 0 ? (rows.length > 1 ? 'Você lidera! O 2º está a ' + fmt(rows[1].time_s - r.time_s) + '.' : 'Você é o primeiro aqui.') : 'Faltam ' + fmt(gap) + ' para passar ' + esc(rows[yi-1].name) + (C.km ? ' · pace alvo ' + paceOf(rows[yi-1].time_s - 1, C.km) : '');
-    $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">Sua posição · ${C.label}</div><div class="disp" style="font-size:34px;line-height:1.1">#${yi+1} <span style="font-size:20px">· ${fmt(r.time_s)}</span></div><div style="font-size:13px;font-weight:600">${sub}</div></div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;position:relative;z-index:1"><button class="go" data-go="send">Bater tempo</button><button class="sharebtn" data-story="cat:${cat}:${yi+1}:${r.time_s}:${r.level}" aria-label="Compartilhar nos Stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`;
+    $('#mecard').innerHTML = `<div class="me"><div class="ringic"><svg class="r" viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="none" stroke="#333" stroke-width="5"/><circle cx="29" cy="29" r="25" fill="none" stroke="#D4F542" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(8, Math.round(100 - yi / Math.max(1, rows.length) * 100))} 100" transform="rotate(-90 29 29)"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c0-2 1-3 3-3l4-6 3 2c1 .7 2 1 3 1h2c1.5 0 3 1.5 3 3v3H3z"/><path d="M3 19h18"/></svg></div><div><div>Sua posição · ${C.label}</div><div class="disp" style="font-size:28px;line-height:1.15">#${yi+1} · ${fmt(r.time_s)}</div><div class="sub" style="font-size:14px">${sub}</div></div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;position:relative;z-index:1"><button class="go" data-go="send">Bater tempo</button><button class="sharebtn" data-story="cat:${cat}:${yi+1}:${r.time_s}:${r.level}" aria-label="Compartilhar nos Stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`;
   } else {
-    $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">${C.label}</div><div class="disp" style="font-size:24px;line-height:1.15">Você ainda não<br>está aqui</div></div><button class="go" data-go="send">Enviar tempo</button></div>`;
+    $('#mecard').innerHTML = `<div class="me"><div class="ringic"><svg class="r" viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="none" stroke="#333" stroke-width="5"/><circle cx="29" cy="29" r="25" fill="none" stroke="#D4F542" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 29 29)"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c0-2 1-3 3-3l4-6 3 2c1 .7 2 1 3 1h2c1.5 0 3 1.5 3 3v3H3z"/><path d="M3 19h18"/></svg></div><div><div>${C.label}</div><div class="disp" style="font-size:22px;line-height:1.2">Fora do ranking</div><div class="sub" style="font-size:14px">Envie uma corrida para entrar</div></div><button class="go" data-go="send">Enviar</button></div>`;
   }
   const medal = ['#D4F542','#C9D3E6','#E0A96D'];
   $('#list').innerHTML = rows.length ? rows.map((r,i) => { const you = r.user_id === me.id;
@@ -500,14 +572,36 @@ function openTrust(){
 /* ---------- feed ---------- */
 async function drawFeed(){
   const box = $('#v-feed'); box.innerHTML = spinner;
-  const { data: rs, error } = await sb.from('results').select('id, user_id, category, time_s, level, source, event, created_at, profiles!results_user_id_fkey(name)').eq('status','aprovado').neq('level','pessoal').order('created_at', { ascending: false }).limit(40);
+  const { data: rs, error } = await sb.from('results').select('id, user_id, category, time_s, level, source, event, created_at, profiles!results_user_id_fkey(name, city)').eq('status','aprovado').neq('level','pessoal').order('created_at', { ascending: false }).limit(40);
   if (error) { box.innerHTML = `<div class="card empty">Não foi possível carregar o feed.</div>`; return; }
   const ids = rs.map(r => r.id); let kud = [];
   if (ids.length) { const { data } = await sb.from('kudos').select('result_id, user_id').in('result_id', ids); kud = data || []; }
   if (cur !== 'rank' || view !== 'feed') return;
-  box.innerHTML = rs.length ? rs.map(r => { const n = kud.filter(k => k.result_id === r.id).length, on = kud.some(k => k.result_id === r.id && k.user_id === me.id), you = r.user_id === me.id;
-    return `<div class="card fi"><div class="av" ${you?'style="background:var(--lime);color:var(--bg)"':''}>${esc(ini(r.profiles?.name))}</div><div style="flex:1"><div style="font-size:14px;line-height:1.4"><b>${esc(r.profiles?.name)}</b> ${r.level === 'oficial' ? 'confirmou um tempo oficial' : 'teve um tempo validado'} no ${catOf(r.category).label}</div><div class="sub" style="font-size:12px">${ago(r.created_at)} · ${esc(srcLabel(r))}</div><div class="stamp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4F542" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>${fmt(r.time_s)}</div><div><button class="kd" data-kudo="${r.id}" aria-pressed="${on}" ${you?'disabled':''} aria-label="Dar kudos"><svg width="16" height="16" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${n}</button></div></div></div>`; }).join('')
-    : '<div class="card empty">Ainda não há tempos validados. Os primeiros aparecem aqui.</div>';
+  box.innerHTML = rs.length ? rs.map(r => { const n = kud.filter(k => k.result_id === r.id).length, on = kud.some(k => k.result_id === r.id && k.user_id === me.id), you = r.user_id === me.id, C = catOf(r.category);
+    const d = new Date(r.created_at), when = ago(r.created_at), city = r.profiles?.city ? ' · ' + esc(r.profiles.city) : '';
+    return `<article class="post"><button class="who" data-ath="${r.user_id}" style="width:100%;text-align:left"><div class="av" ${you?'style="background:var(--lime);color:#000"':''}>${esc(ini(r.profiles?.name))}</div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.profiles?.name)}</b><div class="sub" style="font-size:14px">${when}${city}</div></div></button>
+    <div class="h2" style="margin-top:14px">${r.level === 'oficial' ? 'Prova oficial · ' + C.label : C.label + ' validada'}</div>
+    <div class="sr">${C.km ? `<div><span>Distância</span><b>${String(C.km.toFixed(C.km % 1 ? 2 : 0)).replace('.', ',')} km</b></div><div><span>Ritmo</span><b>${paceOf(r.time_s, C.km)}</b></div>` : ''}<div><span>Tempo</span><b>${fmt(r.time_s)}</b></div></div>
+    <div class="lvtag">${lvBadge(r.level)}</div>
+    <div class="sub" style="font-size:14px;margin-top:12px">${n ? n + (n === 1 ? ' deu kudos' : ' deram kudos') : 'Seja o primeiro a dar kudos'}</div>
+    <div class="act"><button data-kudo="${r.id}" aria-pressed="${on}" ${you?'disabled style="opacity:.4"':''} aria-label="Dar kudos"><svg width="24" height="24" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${n || ''}</button><button data-ath="${r.user_id}" aria-label="Ver atleta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21V11M12 21V5M16 21v-7"/></svg></button></div></article>`; }).join('')
+    : '<div class="card empty" style="margin:0 18px">Ainda não há tempos validados. Os primeiros aparecem aqui.</div>';
+}
+
+/* ---------- início: continue nesse ritmo ---------- */
+let startCache = null;
+async function drawStart(){
+  const host = $('#start'); if (!profile) return;
+  const [{ count: nres }, { count: nch }] = await Promise.all([sb.from('results').select('id', { count:'exact', head:true }).eq('user_id', me.id), sb.from('challenge_members').select('challenge_id', { count:'exact', head:true }).eq('user_id', me.id)]);
+  const items = [
+    { done: true, ico: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>', t: 'Criar sua conta', d: 'Você já faz parte do Target Time.' },
+    { done: !!profile.box_id, ico: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>', t: 'Escolha sua equipe', d: 'Seus tempos somam pontos na Liga.', act: 'data-editp="1"' },
+    { done: (nres||0) > 0, ico: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c0-2 1-3 3-3l4-6 3 2c1 .7 2 1 3 1h2c1.5 0 3 1.5 3 3v3H3z"/><path d="M3 19h18"/></svg>', t: 'Envie sua primeira corrida', d: 'Mande o GPX do relógio e entre no ranking.', act: 'data-go="send"' },
+    { done: (nch||0) > 0, ico: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>', t: 'Entre em um desafio', d: 'Escolha um desafio aberto do mês.', act: 'data-go="chal"' }];
+  const n = items.filter(x => x.done).length;
+  if (n === items.length) { host.innerHTML = ''; return; }
+  host.innerHTML = `<div class="block" style="background:#0E0E0E;margin-bottom:6px"><div class="h1" style="font-size:27px">Continue nesse ritmo!</div><div class="prog">${items.map(x => `<i class="${x.done?'on':''}"></i>`).join('')}<em>${n}/${items.length}</em></div>
+  ${items.map(x => `<button class="ck ${x.done?'done':''}" ${x.done ? 'disabled' : x.act}><span class="dot">${x.done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>' : ''}</span><span class="box">${x.done ? '' : '<span class="ico">' + x.ico + '</span>'}<span style="flex:1"><b>${x.t}</b>${x.done ? '' : '<small>' + x.d + '</small>'}</span>${x.done ? '' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}</span></button>`).join('')}</div>`;
 }
 
 /* ---------- notificações ---------- */
@@ -603,7 +697,7 @@ const mapSvg = (r, uid) => { const d = routePath(r.ref_points); return `<svg vie
 async function drawRoutes(){
   const box = $('#v-routes'); box.innerHTML = spinner;
   const [{ data: rs }, { data: lb }] = await Promise.all([sb.from('routes').select('*').eq('active', true).order('created_at'), sb.from('route_leaderboard').select('*')]);
-  if (cur !== 'rank' || view !== 'routes') return;
+  if (cur !== 'routes') return;
   routes = rs || [];
   if (!routes.length) { box.innerHTML = '<div class="card empty">Os percursos oficiais de ' + esc(profile?.city || 'Natal') + ' estão sendo definidos. Em breve aparecem aqui.</div>'; return; }
   box.innerHTML = `<p class="sub" style="margin:0">Corra o trajeto com o relógio e envie o GPX. Só entra tempo com largada, checkpoints e chegada.</p>` + routes.map(r => {
@@ -626,22 +720,31 @@ async function openRoute(id){
 }
 
 /* ---------- desafios + liga ---------- */
+let ctab = 'chal';
+const medalSvg = (txt, c1 = '#D4F542', c2 = '#A9CC1E') => `<div class="medal"><svg viewBox="0 0 74 74"><polygon points="37,2 49,8 62,8 66,21 72,32 66,45 66,58 53,62 43,71 31,67 18,69 11,57 3,46 6,33 4,20 15,12 25,4" fill="${c1}" stroke="${c2}" stroke-width="3" stroke-linejoin="round"/><circle cx="37" cy="37" r="24" fill="none" stroke="#0B1120" stroke-opacity=".18" stroke-width="2"/></svg><b>${txt}</b></div>`;
+const dBR = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day:'numeric', month:'short' }).replace('.', '');
 async function drawChal(){
-  $('#league').innerHTML = spinner; $('#chal').innerHTML = '';
+  $$('[data-ctab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ctab === ctab));
+  $('#chal').style.display = ctab === 'chal' ? 'grid' : 'none'; $('#chal-intro').style.display = ctab === 'chal' ? 'block' : 'none'; $('#league').style.display = ctab === 'league' ? 'block' : 'none';
   const today = new Date().toISOString().slice(0,10);
-  const [{ data: lg }, { data: ch }, { data: mem }] = await Promise.all([
-    sb.from('league_month').select('*').order('points', { ascending: false }).limit(20),
+  if (ctab === 'league') {
+    $('#league').innerHTML = spinner;
+    const { data: lg } = await sb.from('league_month').select('*').order('points', { ascending: false }).limit(20);
+    if (cur !== 'chal' || ctab !== 'league') return;
+    const L = (lg||[]).filter(x => x.points > 0 || x.box_id === profile.box_id).slice(0, 10), max = Math.max(1, ...L.map(x => x.points)), medal = ['#F5C842','#C9D3E6','#E0A96D'];
+    const month = new Date().toLocaleDateString('pt-BR', { month: 'long' });
+    $('#league').innerHTML = `<div class="h2" style="text-transform:capitalize">Liga de ${esc(month)}</div><div class="sub" style="font-size:15px;margin-top:4px">Cada tempo validado no ranking vale 10 pontos para a equipe do atleta, e cada percurso corrido vale 5.</div>
+    <div class="card" style="padding:6px 16px;margin-top:16px">${L.length ? L.map((x,i) => `<div class="lg ${x.box_id === profile.box_id ? 'mine' : ''}" style="padding:12px 0"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px;${x.box_id === profile.box_id ? 'color:var(--lime)' : ''}">${esc(x.name)}</b><span class="tm" style="font-size:15px">${x.points} pts</span></div><div class="b"><i style="width:${Math.round(x.points/max*100)}%"></i></div></div></div>`).join('') : '<div class="empty" style="padding:24px 8px">Nenhuma equipe pontuou este mês ainda. O primeiro tempo validado já coloca a sua equipe na frente.</div>'}</div>
+    ${profile.box_id ? '' : '<button class="btn" data-editp="1" style="margin-top:16px">Escolher minha equipe</button>'}`;
+    return;
+  }
+  $('#chal').innerHTML = spinner;
+  const [{ data: ch }, { data: mem }] = await Promise.all([
     sb.from('challenges').select('*').eq('active', true).gte('ends_at', today).order('ends_at'),
     sb.from('challenge_members').select('challenge_id, user_id, completed_at')]);
-  if (cur !== 'chal') return;
-  const L = (lg||[]).filter(x => x.points > 0 || x.box_id === profile.box_id).slice(0, 6), max = Math.max(1, ...L.map(x => x.points)), medal = ['#F5C842','#C9D3E6','#E0A96D'];
-  const month = new Date().toLocaleDateString('pt-BR', { month: 'long' });
-  $('#league').innerHTML = `<div class="card" style="padding:16px;margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:#F5C84226;color:#F5C842">${crown} Liga das equipes</span><span class="sub" style="font-size:12px;text-transform:capitalize">${esc(month)}</span></div>
-  <div class="sub" style="margin:8px 0 6px">10 pontos por tempo validado no ranking e 5 por percurso corrido, para a equipe do atleta.</div>
-  ${L.length ? L.map((x,i) => `<div class="lg ${x.box_id === profile.box_id ? 'mine' : ''}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px;${x.box_id === profile.box_id ? 'color:#F5C842' : ''}">${esc(x.name)}</b><span class="tm" style="font-size:14px">${x.points} pts</span></div><div class="b"><i style="width:${Math.round(x.points/max*100)}%"></i></div></div></div>`).join('') : '<div class="sub">Nenhuma equipe pontuou este mês ainda.</div>'}
-  ${profile.box_id ? '' : '<button class="small" id="b-edit3" style="margin-top:10px;color:var(--lime);border-color:var(--lime)">Escolher minha equipe</button>'}</div>`;
+  if (cur !== 'chal' || ctab !== 'chal') return;
   const list = ch || [];
-  if (!list.length) { $('#chal').innerHTML = '<div class="card empty">Nenhum desafio aberto agora. Fique de olho: novos desafios chegam toda semana.</div>'; return; }
+  if (!list.length) { $('#chal').innerHTML = '<div class="card empty" style="grid-column:1/-1">Nenhum desafio aberto agora. Novos desafios chegam toda semana.</div>'; return; }
   const mine = new Set((mem||[]).filter(m => m.user_id === me.id).map(m => m.challenge_id));
   const progs = await Promise.all(list.map(c => mine.has(c.id) ? sb.rpc('challenge_progress', { cid: c.id }).then(r => r.data) : Promise.resolve(null)));
   if (cur !== 'chal') return;
@@ -650,12 +753,13 @@ async function drawChal(){
     let pct = 0, txt = '';
     if (joined) { const p = +progs[i] || 0;
       if (c.kind === 'km') { pct = Math.min(1, p / c.target); txt = p.toFixed(1).replace('.',',') + ' de ' + (+c.target) + ' km'; }
-      else { pct = p ? Math.min(1, c.target / p) : 0; txt = p ? 'Seu melhor: ' + fmt(p) + (p <= c.target ? '' : ' · faltam ' + fmt(p - c.target)) : 'Sem tempo no período ainda'; } }
-    const goal = c.kind === 'km' ? (+c.target) + ' km até ' + new Date(c.ends_at + 'T12:00').toLocaleDateString('pt-BR') : catOf(c.category).label + ' abaixo de ' + fmt(+c.target) + ' até ' + new Date(c.ends_at + 'T12:00').toLocaleDateString('pt-BR');
-    return `<div class="card ch" style="${done ? 'outline:2px solid var(--ok)' : ''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag" style="${c.sponsor ? 'background:#F5C84226;color:#F5C842' : 'background:#D4F54226;color:var(--lime)'}">${c.sponsor ? 'Patrocinado · ' + esc(c.sponsor) : c.kind === 'km' ? 'Volume' : 'Tempo'}</span><span class="sub" style="font-size:12px">${n} participante${n === 1 ? '' : 's'}</span></div>
-    <div class="disp" style="font-size:22px;margin-top:10px;line-height:1.15">${esc(c.title)}</div><div class="sub" style="margin-top:4px">${esc(c.description || goal)}</div>${c.description ? `<div class="sub" style="margin-top:2px;font-size:12px">${esc(goal)}</div>` : ''}
-    ${joined ? `<div class="bar"><i style="width:${Math.round(pct*100)}%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span style="color:${done ? 'var(--ok)' : 'var(--soft)'};font-weight:600">${done ? 'Concluído!' : esc(txt)}</span><span class="tm" style="font-size:14px">${Math.round(pct*100)}%</span></div>` : ''}
-    <div style="display:flex;gap:8px;margin-top:14px">${joined ? `<button class="small" data-leave="${c.id}" style="color:var(--mut)">Sair</button>` : `<button class="btn" data-join="${c.id}" style="height:44px;font-size:15px;width:auto;padding:0 20px">Entrar no desafio</button>`}</div></div>`; }).join('');
+      else { pct = p ? Math.min(1, c.target / p) : 0; txt = p ? 'Melhor: ' + fmt(p) : 'Sem tempo ainda'; } }
+    const badge = c.kind === 'km' ? (+c.target) + '<br>KM' : 'SUB<br>' + Math.round(c.target / 60);
+    const goal = c.kind === 'km' ? 'Some ' + (+c.target) + ' km de corrida com GPS.' : catOf(c.category).label + ' abaixo de ' + fmt(+c.target) + '.';
+    return `<div class="cc" style="${done ? 'box-shadow:inset 0 0 0 2px var(--lime)' : ''}">${medalSvg(badge, c.sponsor ? '#F5C842' : '#D4F542', c.sponsor ? '#D9A92A' : '#A9CC1E')}
+    <div class="h3">${esc(c.title)}</div>
+    <div class="sub">${esc(c.description || goal)}<br>${dBR(c.starts_at || today)} a ${dBR(c.ends_at)} · ${n} participante${n === 1 ? '' : 's'}${c.sponsor ? '<br><span style="color:var(--gold);font-weight:700">Patrocínio ' + esc(c.sponsor) + '</span>' : ''}</div>
+    ${joined ? `<div class="bar"><i style="width:${Math.round(pct*100)}%"></i></div><div style="font-size:13px;margin-top:8px;font-weight:700;color:${done ? 'var(--lime)' : 'var(--soft)'}">${done ? 'Concluído!' : esc(txt)}</div><button class="small" data-leave="${c.id}" style="margin-top:12px;height:40px;color:var(--mut)">Sair</button>` : `<button class="btn" data-join="${c.id}">Participar</button>`}</div>`; }).join('');
 }
 
 /* ---------- Stories ---------- */
@@ -726,25 +830,44 @@ document.addEventListener('change', async e => {
 });
 
 /* ---------- perfil ---------- */
+let ptab = 'prog';
 async function drawProf(){
   if (!profile) return;
   const bx = boxes.find(b => b.id === profile.box_id);
   $('#p-av').textContent = ini(profile.name); $('#p-name').textContent = profile.name; $('#p-box').textContent = profile.city + (bx ? ' · ' + bx.name : '');
-  $('#p-panels').innerHTML = (coachOf.length ? `<button class="small" data-panel="coach" style="margin-top:16px;width:100%;color:var(--lime);border-color:var(--lime)">Painel do coach</button>` : '') + (profile.is_admin ? `<button class="small" data-panel="admin" style="margin-top:10px;width:100%;color:#F5C842;border-color:#F5C842">Painel admin · oficiais e equipes</button>` : '');
+  $$('[data-ptab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ptab === ptab));
+  ['prog','ativ','mais'].forEach(t => $('#pt-' + t).style.display = t === ptab ? 'flex' : 'none');
+  $('#p-panels').innerHTML = (coachOf.length ? `<button class="btn" data-panel="coach" style="margin-top:4px">Painel do coach</button>` : '') + (profile.is_admin ? `<button class="small" data-panel="admin" style="margin-top:12px;width:100%;height:50px;color:var(--gold);border-color:var(--gold)">Painel admin</button>` : '');
   if (profile.box_id && !coachOf.includes(profile.box_id)) sb.from('coach_requests').select('id').eq('user_id', me.id).eq('box_id', profile.box_id).eq('status', 'pendente').then(({ data }) => {
     if (cur !== 'prof') return; const d = document.createElement('div');
-    d.innerHTML = data?.length ? `<div class="sub" style="margin-top:14px;text-align:center">Pedido de treinador da ${esc(bx?.name || 'equipe')} em análise. <button class="small" data-cancelcr="${data[0].id}" style="margin-left:6px">Cancelar</button></div>` : `<button class="small" data-coachreq="1" style="margin-top:12px;width:100%">Sou treinador da ${esc(bx?.name || 'minha equipe')}</button>`;
+    d.innerHTML = data?.length ? `<div class="sub" style="margin-top:14px;text-align:center">Pedido de treinador da ${esc(bx?.name || 'equipe')} em análise. <button class="small" data-cancelcr="${data[0].id}" style="margin-left:6px">Cancelar</button></div>` : `<button class="small" data-coachreq="1" style="margin-top:12px;width:100%;height:50px">Sou treinador da ${esc(bx?.name || 'minha equipe')}</button>`;
     $('#p-panels').appendChild(d); });
   ['#p-best','#p-pend','#p-hist'].forEach(s => $(s).innerHTML = spinner);
-  const [{ data: best }, { data: all }] = await Promise.all([sb.from('leaderboard').select('*').eq('user_id', me.id), sb.from('results').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(50)]);
+  const [{ data: best }, { data: all }] = await Promise.all([sb.from('leaderboard').select('*').eq('user_id', me.id), sb.from('results').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(300)]);
   if (cur !== 'prof') return;
   Promise.all([sb.from('route_results').select('route_id').eq('user_id', me.id), sb.from('challenge_members').select('challenge_id').eq('user_id', me.id)]).then(([{ data: rr }, { data: cm }]) => {
     const n = [(best||[]).length, new Set((rr||[]).map(x => x.route_id)).size, (cm||[]).length];
     $$('#p-stats b').forEach((b, i) => b.textContent = n[i]); });
-  $('#p-best').innerHTML = (best||[]).length ? best.map(r => `<button class="li" data-gocat="${r.category}"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label}</div><div class="ver">${lvBadge(r.level)} · ${esc(srcLabel(r))}</div></div><div class="tm">${fmt(r.time_s)}</div></button>`).join('') : '<div class="li sub">Envie seu primeiro tempo para entrar no ranking.</div>';
+  // corridas por GPS: uma por arquivo (o mesmo GPX gera 5K, 10K...)
+  const runs = new Map(); (all||[]).filter(r => r.source === 'gps' && r.status === 'aprovado').forEach(r => { const k = r.evidence?.hash || r.id; if (!runs.has(k)) runs.set(k, { at: new Date(r.evidence?.start || r.created_at), km: (r.distance_m || 0) / 1000, dur: r.evidence?.duration_s || 0 }); });
+  const R = [...runs.values()], now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1);
+  const mo = R.filter(x => x.at >= m0), km = mo.reduce((a,x) => a + x.km, 0), dur = mo.reduce((a,x) => a + x.dur, 0);
+  $('#p-month').innerHTML = `<div><span>Distância</span><b>${km.toFixed(1).replace('.',',')} km</b></div><div><span>Corridas</span><b>${mo.length}</b></div><div><span>Tempo</span><b>${Math.floor(dur/3600)}h ${Math.round(dur%3600/60)}m</b></div>`;
+  const wk = Array(12).fill(0), w0 = new Date(now); w0.setHours(0,0,0,0); w0.setDate(w0.getDate() - ((w0.getDay() + 6) % 7));
+  R.forEach(x => { const i = Math.floor((w0 - x.at) / 6048e5) + 1; const idx = x.at >= w0 ? 11 : 11 - i; if (idx >= 0 && idx < 12) wk[idx] += x.km; });
+  const mx = Math.max(3, ...wk), W = 320, H = 130, px = i => 14 + i * (W - 50) / 11, py = v => 104 - v / mx * 88;
+  const months = []; for (let i = 0; i < 12; i++) { const d = new Date(w0); d.setDate(d.getDate() - (11 - i) * 7); const m = d.toLocaleDateString('pt-BR', { month:'short' }).replace('.','').toUpperCase(); if (!months.length || months[months.length-1].m !== m) months.push({ m, i }); }
+  $('#p-chart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Quilômetros por semana nas últimas 12 semanas"><g stroke="#2A2A2A"><line x1="10" x2="${W-40}" y1="16" y2="16"/><line x1="10" x2="${W-40}" y1="60" y2="60"/></g>
+    <text x="${W-34}" y="20" fill="#A3A3A3" font-size="11">${Math.round(mx)} km</text><text x="${W-34}" y="64" fill="#A3A3A3" font-size="11">${Math.round(mx/2)} km</text><text x="${W-34}" y="108" fill="#A3A3A3" font-size="11">0 km</text>
+    <polyline fill="none" stroke="#D4F542" stroke-width="3" stroke-linejoin="round" points="${wk.map((v,i) => px(i) + ',' + py(v)).join(' ')}"/>
+    ${wk.map((v,i) => `<circle cx="${px(i)}" cy="${py(v)}" r="${i === 11 ? 7 : 5}" fill="${i === 11 ? '#D4F542' : '#000'}" stroke="#D4F542" stroke-width="2.5"/>`).join('')}
+    ${months.map(o => `<text x="${px(o.i)}" y="126" fill="#A3A3A3" font-size="11" text-anchor="start">${o.m}</text>`).join('')}</svg>`;
+  const med = ['#F5C842','#C9D3E6','#E0A96D'];
+  $('#p-best').innerHTML = (best||[]).length ? best.sort((a,b) => (catOf(a.category).km||99) - (catOf(b.category).km||99)).map((r,i) => `<button class="recrow" data-gocat="${r.category}" style="width:100%;text-align:left"><span class="recmed" style="background:${med[i] || '#2A2A2A'};color:#0B1120">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">Recorde de ${catOf(r.category).short}</b><span class="sub" style="display:block;font-size:14px">${new Date(r.created_at).toLocaleDateString('pt-BR', { day:'numeric', month:'short', year:'numeric' })}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`).join('') : '<div class="sub" style="padding:10px 0 14px">Seus recordes aparecem aqui depois da primeira corrida validada.</div>';
   const pend = (all||[]).filter(r => r.status === 'pendente');
   $('#p-pend').innerHTML = pend.length ? pend.map(r => `<div class="li"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label} · ${fmt(r.time_s)}</div><div class="sub" style="font-size:12px">${r.level === 'oficial' ? 'Conferência oficial · ' + esc(r.event || '') : 'Com o coach do box'} · ${ago(r.created_at)}</div></div><button class="small" data-delres="${r.id}" style="color:var(--mut)">Cancelar</button></div>`).join('') : '<div class="li sub">Nada aguardando.</div>';
-  $('#p-hist').innerHTML = (all||[]).filter(r => r.status !== 'pendente').length ? all.filter(r => r.status !== 'pendente').map(r => `<div class="li"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label}</div><div class="ver">${r.status === 'rejeitado' ? '<span class="lv" style="color:#FF8A8A">✕ Recusado</span>' + (r.reject_reason ? ' · ' + esc(r.reject_reason) : '') : lvBadge(r.level) + ' · ' + esc(srcLabel(r))} · ${ago(r.created_at)}</div></div><div class="tm" style="${r.status==='rejeitado'?'opacity:.5':''}">${fmt(r.time_s)}</div></div>`).join('') : '<div class="li sub">Sem histórico ainda.</div>';
+  const hist = (all||[]).filter(r => r.status !== 'pendente').slice(0, 50);
+  $('#p-hist').innerHTML = hist.length ? hist.map(r => `<div class="li"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label}</div><div class="ver">${r.status === 'rejeitado' ? '<span class="lv" style="color:#FF8A8A">✕ Recusado</span>' + (r.reject_reason ? ' · ' + esc(r.reject_reason) : '') : lvBadge(r.level) + ' · ' + esc(srcLabel(r))} · ${ago(r.created_at)}</div></div><div class="tm" style="${r.status==='rejeitado'?'opacity:.5':''}">${fmt(r.time_s)}</div></div>`).join('') : '<div class="li sub">Sem atividades ainda.</div>';
 }
 function editProfile(){ openSheet(`<div class="grab"></div><div class="disp" style="font-size:26px">Editar perfil</div><div id="edit-host"></div><button class="ghost" data-close>Cancelar</button>`); profileForm($('#edit-host')); }
 
@@ -793,7 +916,13 @@ document.addEventListener('click', async e => {
   if (el = q('[data-gocat]')) { cat = el.dataset.gocat; scope = 'city'; view = 'rank'; closeSheet(); go('rank'); return; }
   if (el = q('[data-ath]')) { openAthlete(el.dataset.ath); return; }
   if (q('#b-trust')) { openTrust(); return; }
-  if (q('#b-edit3')) { editProfile(); return; }
+  if (q('#b-edit3') || q('[data-editp]')) { editProfile(); return; }
+  if (el = q('[data-ctab]')) { ctab = el.dataset.ctab; drawChal(); return; }
+  if (el = q('[data-ptab]')) { ptab = el.dataset.ptab; drawProf(); return; }
+  if (q('#b-shareprof')) { const { data: b } = await sb.from('leaderboard').select('*').eq('user_id', me.id).eq('category', '5k').maybeSingle();
+    if (b) { const { count } = await sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category','5k').eq('city', profile.city).lt('time_s', b.time_s); openStory('cat:5k:' + ((count||0) + 1) + ':' + b.time_s + ':' + b.level); }
+    else { const url = location.origin + '/'; try { if (navigator.share) await navigator.share({ title:'Target Time', text:'Vem bater tempo comigo no Target Time', url }); else { await navigator.clipboard.writeText(url); toast('Link copiado'); } } catch(_) {} }
+    return; }
   if (q('[data-coachreq]')) { const bx = boxes.find(b => b.id === profile.box_id);
     openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Sou treinador</div><div class="sub" style="margin:4px 0 6px">Você vai representar no Target Time a equipe <b style="color:var(--ink)">${esc(bx?.name || '')}</b>. A equipe Target Time confere e aprova.</div>
     <div class="field"><label class="lbl" for="cr-note">Como confirmamos? (CREF, Instagram da equipe, telefone)</label><input id="cr-note" maxlength="200" placeholder="Ex.: CREF 012345-G/RN · @minhaequipe"></div><div class="err" id="cr-err" role="alert"></div><button class="btn" id="b-cr" style="margin-top:8px">Enviar pedido</button><button class="ghost" data-close>Cancelar</button>`); return; }
@@ -804,7 +933,7 @@ document.addEventListener('click', async e => {
   if (el = q('[data-cancelcr]')) { await sb.from('coach_requests').delete().eq('id', el.dataset.cancelcr); drawProf(); return; }
   if (el = q('[data-crok],[data-crno]')) { el.disabled = true; const ok = 'crok' in el.dataset; const { error } = await sb.rpc('review_coach_request', { rid: el.dataset.crok || el.dataset.crno, approve: ok });
     if (error) toast(error.message, true); else toast(ok ? 'Treinador aprovado' : 'Pedido recusado'); await loadMe(); openPanel('admin'); return; }
-  if (el = q('[data-goroutes]')) { view = 'routes'; closeSheet(); go('rank'); return; }
+  if (el = q('[data-goroutes]')) { closeSheet(); go('routes'); return; }
   if (el = q('[data-route]')) { openRoute(el.dataset.route); return; }
   if (el = q('[data-story]')) { openStory(el.dataset.story); return; }
   if (el = q('[data-join]')) { el.disabled = true; const { error } = await sb.from('challenge_members').insert({ challenge_id: el.dataset.join, user_id: me.id }); if (error) toast(error.message, true); else toast('Você está no desafio!'); drawChal(); refreshBell(); return; }
