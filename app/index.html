@@ -131,7 +131,11 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
 .toast.on{transform:none;opacity:1;visibility:visible}
 .toast.bad{background:#FF8A8A}
 .splash{position:absolute;inset:0;z-index:60;background:radial-gradient(90% 60% at 50% 42%,#18244A 0%,#0B1120 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;cursor:pointer}
-.splash .w{animation:fromL 1s cubic-bezier(.2,.9,.25,1.12) both}
+.splash .w{animation:fromL 1s cubic-bezier(.2,.9,.25,1.12) both;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.garc{animation:garc 1.5s .55s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes garc{to{stroke-dasharray:96 100}}
+.gdot{animation:gblink .8s .6s 3 both}
+@keyframes gblink{50%{opacity:.15}}
 .splash .nm{font-size:44px;display:flex;gap:12px;animation:fromL 1s .3s cubic-bezier(.2,.9,.25,1.12) both}
 .splash .tg{color:var(--soft);font-size:15px;animation:fade .6s 1.1s both}
 @keyframes fromL{0%{transform:translateX(-130vw) skewX(-28deg);opacity:0}65%{transform:translateX(14px) skewX(8deg);opacity:1}82%{transform:translateX(-4px) skewX(-2deg)}100%{transform:none}}
@@ -157,6 +161,65 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
 .sharebtn{width:44px;height:44px;border-radius:12px;background:#0B112022;color:var(--bg);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;flex:none}
 .story-img{display:block;width:100%;max-width:260px;margin:0 auto;border-radius:18px;box-shadow:0 20px 50px #000a}
 .field textarea{min-height:80px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px 16px;font:inherit;font-size:16px;color:var(--ink);width:100%}
+
+/* ===== camada premium ===== */
+:root{--bg:#070B16;--card:#0F1629;--card2:#131C33;--line:#1E2A47;--hair:rgba(255,255,255,.07);--gold:#F5C842}
+.phone{background:radial-gradient(120% 60% at 85% -10%,#16234A 0%,rgba(7,11,22,0) 55%),radial-gradient(80% 40% at -10% 110%,#0F1E3A 0%,rgba(7,11,22,0) 60%),var(--bg)}
+.scr{padding-left:22px;padding-right:22px}
+.card,.list,.lvcard,.iconbtn{background:linear-gradient(180deg,#121A30 0%,#0E1528 100%);box-shadow:inset 0 1px 0 var(--hair),0 0 0 1px rgba(255,255,255,.035)}
+.card,.list{border-radius:22px}
+.lvcard{border-radius:18px}
+.iconbtn{border-radius:14px}
+.list .li+.li{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.li{min-height:60px;padding:13px 16px}
+.tm{font-size:18px;letter-spacing:-.2px}
+.pos{font-size:19px}
+.sub{color:#8A95B2;line-height:1.45}
+.greet{margin-top:18px;font-size:15px;color:var(--soft);font-weight:500}
+.greet b{color:var(--ink);font-weight:700}
+/* abas e filtros */
+.tabs{gap:26px;border-bottom:1px solid var(--hair);margin-top:12px}
+.tabs button{font-size:15px}
+.tabs button[aria-pressed=true]::after{height:2px;box-shadow:0 0 12px #D4F54299}
+.chip{height:38px;border-color:var(--hair);background:rgba(255,255,255,.025);color:var(--soft);font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--hair);border-radius:14px}
+.seg button{border-radius:10px}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#1F2B4A,#18223D);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 8px rgba(0,0,0,.35)}
+/* cartão principal: mostrador de cronômetro */
+.me{margin-top:16px;padding:20px 18px;border-radius:26px;color:var(--ink);min-height:118px;
+  background:radial-gradient(140% 120% at 100% 0%,rgba(212,245,66,.14) 0%,rgba(212,245,66,0) 45%),linear-gradient(160deg,#16203B 0%,#0C1326 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(212,245,66,.22),0 20px 40px -18px rgba(0,0,0,.8)}
+.me::after{right:-56px;top:-56px;width:190px;height:190px;border:0;border-radius:0;opacity:.9;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Ccircle cx='100' cy='100' r='78' stroke='%23ffffff' stroke-opacity='.06' stroke-width='10'/%3E%3Cpath d='M100 22a78 78 0 0 1 74 54' stroke='%23D4F542' stroke-width='10'/%3E%3Cg stroke='%23ffffff' stroke-opacity='.16' stroke-width='2'%3E%3Cpath d='M100 6v8M194 100h-8M100 194v-8M6 100h8M166 34l-6 6M166 166l-6-6M34 166l6-6M34 34l6 6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.me > div:first-child > div:first-child{color:var(--lime);letter-spacing:.2px}
+.me .disp{color:var(--ink)}
+.me .go,.go{background:var(--lime);color:#0B1120;border-radius:999px;padding:12px 18px;box-shadow:0 8px 22px -8px rgba(212,245,66,.6)}
+.sharebtn{background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair)}
+/* botões */
+.btn{border-radius:999px;background:linear-gradient(180deg,#DDF85E 0%,#C9EC2E 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 26px -10px rgba(212,245,66,.65);letter-spacing:-.1px}
+.btn:active,.go:active{transform:scale(.98)}
+.small{border-radius:999px;border-color:var(--hair);background:rgba(255,255,255,.03)}
+/* títulos de seção sem caixa alta */
+.grp h4{text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;color:var(--ink);margin:26px 0 10px 2px}
+/* estados vazios */
+.empty{padding:30px 20px 26px;color:#8A95B2;line-height:1.5}
+.empty::before{content:"";display:block;width:44px;height:44px;margin:0 auto 12px;border-radius:50%;
+  background:rgba(212,245,66,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4F542' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='13' r='7'/%3E%3Cpath d='M12 10v3l2 1M10 3h4'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:inset 0 0 0 1px rgba(212,245,66,.18)}
+.list .empty::before,.li.sub::before{display:none}
+/* menu inferior flutuante */
+nav{margin:0 14px max(env(safe-area-inset-bottom),12px);height:70px;padding:6px 6px;border-radius:26px;border:0;
+  background:rgba(16,23,42,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.05),0 18px 40px -12px rgba(0,0,0,.85)}
+nav button[aria-current=page],nav button[aria-pressed=true],nav button.on{color:var(--ink)}
+.plus{border-radius:22px;margin-top:-26px;background:linear-gradient(180deg,#DDF85E,#C6EA28);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 28px -8px rgba(212,245,66,.7),0 0 0 6px var(--bg)}
+/* perfil */
+.p-hero{position:relative;padding:22px 18px 18px;border-radius:26px;margin-top:4px;
+  background:radial-gradient(120% 120% at 0% 0%,rgba(212,245,66,.12),rgba(212,245,66,0) 50%),linear-gradient(160deg,#16203B,#0C1326);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.05)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stat{padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--hair);text-align:left}
+.stat b{display:block;font-family:Archivo,sans-serif;font-style:italic;font-weight:900;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;font-size:12px;color:#8A95B2;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -190,6 +253,7 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
     <div class="disp brand" style="font-size:22px"><svg width="26" height="26" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="13" stroke-linecap="round"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div>
     <button class="iconbtn" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button>
   </div>
+  <div class="greet" id="greet"></div>
   <div class="tabs" role="group" aria-label="Visão"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="routes" aria-pressed="false">Percursos</button><button data-view="feed" aria-pressed="false">Feed</button></div>
   <div id="v-rank" style="display:flex;flex-direction:column">
     <div class="chips" id="cats" role="group" aria-label="Modalidade"></div>
@@ -219,11 +283,12 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
 
 <!-- PERFIL -->
 <section class="scr" id="s-prof">
-  <div style="display:flex;align-items:center;gap:14px;flex:none">
-    <div class="av" id="p-av" style="width:64px;height:64px;font-size:22px;border:2px solid var(--lime)"></div>
-    <div style="flex:1"><div style="font-weight:700;font-size:20px" id="p-name"></div><div class="sub" id="p-box"></div></div>
+  <div class="p-hero" style="flex:none"><div style="display:flex;align-items:center;gap:14px">
+    <div class="av" id="p-av" style="width:64px;height:64px;font-size:22px;background:#0B1120;box-shadow:0 0 0 2px var(--lime),0 0 0 6px rgba(212,245,66,.12)"></div>
+    <div style="flex:1;min-width:0"><div class="disp" style="font-size:24px;line-height:1.1" id="p-name"></div><div class="sub" id="p-box"></div></div>
     <button class="iconbtn" id="b-edit" aria-label="Editar perfil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
   </div>
+  <div class="stats" id="p-stats"><div class="stat"><b>–</b><span>Recordes</span></div><div class="stat"><b>–</b><span>Percursos</span></div><div class="stat"><b>–</b><span>Desafios</span></div></div></div>
   <div id="p-panels"></div>
   <div class="grp"><h4>Meus recordes</h4><div class="list" id="p-best"></div></div>
   <div class="grp"><h4>Aguardando validação</h4><div class="list" id="p-pend"></div></div>
@@ -388,6 +453,7 @@ async function drawRank(){
   $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}${c.soon ? ' <span style="font-size:10px;opacity:.7;font-weight:700">EM BREVE</span>' : ''}</button>`).join('');
   const myBox = boxes.find(b => b.id === profile?.box_id);
   $('#scopes').innerHTML = [['city', profile?.city || 'Minha cidade'], ['all','Brasil'], ['box', myBox ? myBox.name : 'Minha equipe']].map(([id,l]) => `<button data-sc="${id}" aria-pressed="${id===scope}">${esc(l)}</button>`).join('');
+  if (profile) { const h = new Date().getHours(); $('#greet').innerHTML = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', <b>' + esc(profile.name.split(' ')[0]) + '</b>. Qual tempo vamos bater hoje?'; }
   const C = catOf(cat);
   if (C.soon) {
     const hx = C.id === 'hyrox';
@@ -672,6 +738,9 @@ async function drawProf(){
   ['#p-best','#p-pend','#p-hist'].forEach(s => $(s).innerHTML = spinner);
   const [{ data: best }, { data: all }] = await Promise.all([sb.from('leaderboard').select('*').eq('user_id', me.id), sb.from('results').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(50)]);
   if (cur !== 'prof') return;
+  Promise.all([sb.from('route_results').select('route_id').eq('user_id', me.id), sb.from('challenge_members').select('challenge_id').eq('user_id', me.id)]).then(([{ data: rr }, { data: cm }]) => {
+    const n = [(best||[]).length, new Set((rr||[]).map(x => x.route_id)).size, (cm||[]).length];
+    $$('#p-stats b').forEach((b, i) => b.textContent = n[i]); });
   $('#p-best').innerHTML = (best||[]).length ? best.map(r => `<button class="li" data-gocat="${r.category}"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label}</div><div class="ver">${lvBadge(r.level)} · ${esc(srcLabel(r))}</div></div><div class="tm">${fmt(r.time_s)}</div></button>`).join('') : '<div class="li sub">Envie seu primeiro tempo para entrar no ranking.</div>';
   const pend = (all||[]).filter(r => r.status === 'pendente');
   $('#p-pend').innerHTML = pend.length ? pend.map(r => `<div class="li"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label} · ${fmt(r.time_s)}</div><div class="sub" style="font-size:12px">${r.level === 'oficial' ? 'Conferência oficial · ' + esc(r.event || '') : 'Com o coach do box'} · ${ago(r.created_at)}</div></div><button class="small" data-delres="${r.id}" style="color:var(--mut)">Cancelar</button></div>`).join('') : '<div class="li sub">Nada aguardando.</div>';
@@ -795,7 +864,8 @@ loadMe();
 /* abertura */
 { const sp = $('#splash');
   const lines = [[22,8,.05],[34,14,.12],[48,10,0],[60,16,.18],[72,9,.08],[30,12,.25],[66,7,.3]].map(([top,w,d]) => `<span class="sl" style="top:${top}%;width:${w*6}%;animation-delay:${d}s"></span>`).join('');
-  sp.innerHTML = lines + `<div class="w"><svg width="130" height="188" viewBox="0 0 100 145" aria-hidden="true"><defs><linearGradient id="bdw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4462"/><stop offset="1" stop-color="#151c30"/></linearGradient></defs><rect x="28" y="0" width="44" height="34" rx="8" fill="#1d263f"/><rect x="28" y="111" width="44" height="34" rx="8" fill="#1d263f"/><rect x="12" y="22" width="76" height="101" rx="24" fill="url(#bdw)"/><rect x="18" y="28" width="64" height="89" rx="19" fill="#05070d"/><rect x="89" y="56" width="5" height="16" rx="2.5" fill="#3a4462"/><circle cx="50" cy="72.5" r="22" fill="none" stroke="#ffffff14" stroke-width="5"/><circle cx="50" cy="72.5" r="22" fill="none" stroke="#D4F542" stroke-width="5" stroke-linecap="round" stroke-dasharray="110 139" transform="rotate(-90 50 72.5)" class="arc"/><g class="orb" style="transform-origin:50px 72.5px"><circle cx="50" cy="33" r="2.2" fill="#D4F542"/></g><text x="50" y="77" text-anchor="middle" font-family="Archivo,sans-serif" font-style="italic" font-weight="900" font-size="13" fill="#F5F3EE">GO</text></svg></div><div class="nm disp"><span>TARGET</span><span class="tt">TIME</span></div><div class="tg">Seu tempo. Sua posição. Seu próximo alvo.</div>`;
+  sp.innerHTML = lines + `<div class="w"><svg width="176" height="242" viewBox="0 0 160 220" aria-hidden="true"><defs><linearGradient id="gst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6680"/><stop offset=".45" stop-color="#262f47"/><stop offset="1" stop-color="#4a5470"/></linearGradient><linearGradient id="gsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2338"/><stop offset="1" stop-color="#10172a"/></linearGradient><radialGradient id="gsc" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#101829"/><stop offset="1" stop-color="#03050a"/></radialGradient></defs><path d="M52 0h56l-4 52H56z" fill="url(#gsp)"/><path d="M56 168h48l4 52H52z" fill="url(#gsp)"/><g fill="#0c1222" opacity=".8"><rect x="66" y="8" width="28" height="4" rx="2"/><rect x="66" y="20" width="28" height="4" rx="2"/><rect x="66" y="196" width="28" height="4" rx="2"/><rect x="66" y="208" width="28" height="4" rx="2"/></g><rect x="7" y="78" width="9" height="16" rx="3" fill="#39435e"/><rect x="5" y="102" width="11" height="16" rx="3" fill="#39435e"/><rect x="7" y="126" width="9" height="16" rx="3" fill="#39435e"/><rect x="144" y="84" width="10" height="18" rx="3" fill="#D4F542"/><rect x="144" y="118" width="9" height="16" rx="3" fill="#39435e"/><circle cx="80" cy="110" r="70" fill="url(#gst)"/><circle cx="80" cy="110" r="66" fill="#121a2c"/><g stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"><path d="M80 44v7" transform="rotate(0 80 110)"/><path d="M80 44v3" transform="rotate(6 80 110)"/><path d="M80 44v3" transform="rotate(12 80 110)"/><path d="M80 44v3" transform="rotate(18 80 110)"/><path d="M80 44v3" transform="rotate(24 80 110)"/><path d="M80 44v7" transform="rotate(30 80 110)"/><path d="M80 44v3" transform="rotate(36 80 110)"/><path d="M80 44v3" transform="rotate(42 80 110)"/><path d="M80 44v3" transform="rotate(48 80 110)"/><path d="M80 44v3" transform="rotate(54 80 110)"/><path d="M80 44v7" transform="rotate(60 80 110)"/><path d="M80 44v3" transform="rotate(66 80 110)"/><path d="M80 44v3" transform="rotate(72 80 110)"/><path d="M80 44v3" transform="rotate(78 80 110)"/><path d="M80 44v3" transform="rotate(84 80 110)"/><path d="M80 44v7" transform="rotate(90 80 110)"/><path d="M80 44v3" transform="rotate(96 80 110)"/><path d="M80 44v3" transform="rotate(102 80 110)"/><path d="M80 44v3" transform="rotate(108 80 110)"/><path d="M80 44v3" transform="rotate(114 80 110)"/><path d="M80 44v7" transform="rotate(120 80 110)"/><path d="M80 44v3" transform="rotate(126 80 110)"/><path d="M80 44v3" transform="rotate(132 80 110)"/><path d="M80 44v3" transform="rotate(138 80 110)"/><path d="M80 44v3" transform="rotate(144 80 110)"/><path d="M80 44v7" transform="rotate(150 80 110)"/><path d="M80 44v3" transform="rotate(156 80 110)"/><path d="M80 44v3" transform="rotate(162 80 110)"/><path d="M80 44v3" transform="rotate(168 80 110)"/><path d="M80 44v3" transform="rotate(174 80 110)"/><path d="M80 44v7" transform="rotate(180 80 110)"/><path d="M80 44v3" transform="rotate(186 80 110)"/><path d="M80 44v3" transform="rotate(192 80 110)"/><path d="M80 44v3" transform="rotate(198 80 110)"/><path d="M80 44v3" transform="rotate(204 80 110)"/><path d="M80 44v7" transform="rotate(210 80 110)"/><path d="M80 44v3" transform="rotate(216 80 110)"/><path d="M80 44v3" transform="rotate(222 80 110)"/><path d="M80 44v3" transform="rotate(228 80 110)"/><path d="M80 44v3" transform="rotate(234 80 110)"/><path d="M80 44v7" transform="rotate(240 80 110)"/><path d="M80 44v3" transform="rotate(246 80 110)"/><path d="M80 44v3" transform="rotate(252 80 110)"/><path d="M80 44v3" transform="rotate(258 80 110)"/><path d="M80 44v3" transform="rotate(264 80 110)"/><path d="M80 44v7" transform="rotate(270 80 110)"/><path d="M80 44v3" transform="rotate(276 80 110)"/><path d="M80 44v3" transform="rotate(282 80 110)"/><path d="M80 44v3" transform="rotate(288 80 110)"/><path d="M80 44v3" transform="rotate(294 80 110)"/><path d="M80 44v7" transform="rotate(300 80 110)"/><path d="M80 44v3" transform="rotate(306 80 110)"/><path d="M80 44v3" transform="rotate(312 80 110)"/><path d="M80 44v3" transform="rotate(318 80 110)"/><path d="M80 44v3" transform="rotate(324 80 110)"/><path d="M80 44v7" transform="rotate(330 80 110)"/><path d="M80 44v3" transform="rotate(336 80 110)"/><path d="M80 44v3" transform="rotate(342 80 110)"/><path d="M80 44v3" transform="rotate(348 80 110)"/><path d="M80 44v3" transform="rotate(354 80 110)"/></g><circle cx="80" cy="110" r="54" fill="url(#gsc)" stroke="#000" stroke-width="2"/><circle cx="80" cy="110" r="50" fill="none" stroke="#ffffff10" stroke-width="4"/><circle cx="80" cy="110" r="50" fill="none" stroke="#D4F542" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 80 110)" class="garc"/><text x="80" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7.5" letter-spacing=".8" fill="#8E9AB8">CORRIDA 5K</text><text x="80" y="119" text-anchor="middle" font-family="Archivo,sans-serif" font-style="italic" font-weight="900" font-size="27" fill="#F5F3EE" id="gtime">23:40</text><line x1="54" y1="127" x2="106" y2="127" stroke="#ffffff1f"/><text x="64" y="140" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="9" fill="#D4F542">4:51</text><text x="64" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.5" fill="#8E9AB8">/km</text><text x="96" y="140" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="9" fill="#FF7A7A">168</text><text x="96" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.5" fill="#8E9AB8">bpm</text><circle cx="80" cy="76" r="2" fill="#D4F542" class="gdot"/></svg></div><div class="nm disp"><span>TARGET</span><span class="tt">TIME</span></div><div class="tg">Seu tempo. Sua posição. Seu próximo alvo.</div>`;
+  { const el = sp.querySelector('#gtime'); let v = 1420; const end = 1454; const t0 = setTimeout(function tick(){ if (!el.isConnected) return; v++; el.textContent = Math.floor(v/60) + ':' + String(v%60).padStart(2,'0'); if (v < end) setTimeout(tick, 1300/(end-1420)); }, 600); }
   let gone = false; const leave = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 700); };
   sp.addEventListener('click', leave); setTimeout(leave, 2600); }
 }
