@@ -312,6 +312,37 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 .wl-dots{display:flex;gap:10px;margin-bottom:14px}.wl-dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9;transition:background .2s}.wl-dots i.on{background:var(--lime)}
 .wl-bottom .btn{height:60px;font-size:18px}
 .wl-bottom .lnk{font-size:18px;height:54px;display:flex;align-items:center}
+
+/* ===== cadastro em etapas ===== */
+#s-onb{padding:0;background:#121212}
+#s-onb > *{margin:0}
+.ob-top{display:flex;align-items:center;gap:12px;padding:max(env(safe-area-inset-top),14px) 18px 6px;flex:none}
+.ob-top .rb{width:44px;height:44px}
+.ob-bar{flex:1;display:flex;gap:5px}.ob-bar i{flex:1;height:5px;border-radius:3px;background:#333}.ob-bar i.on{background:var(--lime)}
+.ob-body{flex:1;overflow-y:auto;padding:18px 22px 20px;scrollbar-width:none;min-height:0}
+.ob-body h2{font-size:31px;line-height:1.15;font-weight:800;letter-spacing:-.7px;margin:10px 0 10px}
+.ob-body .lead{font-size:17px;color:#D0D0D0;line-height:1.45;margin:0 0 22px}
+.ob-foot{flex:none;padding:12px 18px max(env(safe-area-inset-bottom),18px);background:linear-gradient(180deg,rgba(18,18,18,0),#121212 30%)}
+.ob-foot .btn{height:60px;font-size:18px}
+.ob-foot .btn:disabled{background:#3A3A3A;color:#8A8A8A}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.oc{background:#2A2A2A;border-radius:18px;padding:18px;text-align:left;color:#fff;width:100%;transition:background .15s,color .15s;position:relative}
+.oc b{display:block;font-size:18px;font-weight:700}.oc small{display:block;font-size:15px;margin-top:6px;color:#CFCFCF;line-height:1.35}
+.oc.big{min-height:124px;display:flex;flex-direction:column;justify-content:space-between}
+.oc.big svg{width:32px;height:32px}
+.oc[aria-pressed=true]{background:#fff;color:#000}.oc[aria-pressed=true] small{color:#333}
+.oc .soon{position:absolute;top:14px;right:14px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#3A3A3A;color:#CFCFCF}
+.oc[aria-pressed=true] .soon{background:#E5E5E5;color:#333}
+.ol{display:flex;flex-direction:column;gap:12px}.ol .oc{padding:22px 24px}
+.ob-note{font-size:14px;color:#9A9A9A;margin-top:16px}
+#onb-body #f-prof .btn{display:none}
+#onb-body #f-prof .field input,#onb-body #f-prof .field select{background:#2A2A2A;border-color:#2A2A2A;height:56px;border-radius:16px}
+.ob-center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.ob-hello{position:absolute;inset:0;background:#000 center/cover no-repeat}
+.ob-hello::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 62%,#000 88%)}
+.ob-hello-t{position:absolute;left:0;right:0;bottom:110px;z-index:2;text-align:center;padding:0 24px}
+.ob-hello-t h2{font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-1px;margin:0 0 14px}
+.ob-hello-t p{font-size:18px;line-height:1.45;color:#EDEDED;margin:0}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -359,9 +390,9 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 
 <!-- PERFIL INICIAL -->
 <section class="scr" id="s-onb">
-  <div class="disp" style="font-size:30px;margin-top:20px">Quase lá</div>
-  <p class="sub">Complete seu perfil para entrar no ranking.</p>
-  <div id="onb-host"></div>
+  <div class="ob-top" id="ob-top"><button class="rb" id="ob-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ob-bar" id="ob-bar"></div></div>
+  <div class="ob-body" id="onb-body"></div>
+  <div class="ob-foot"><button class="btn" id="ob-next">Continuar</button></div>
 </section>
 
 <!-- RANKING + FEED -->
@@ -373,6 +404,7 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
   <div id="v-rank" class="bleed" style="display:flex;flex-direction:column">
     <div class="chips" id="cats" role="group" aria-label="Modalidade"></div>
     <div class="seg" id="scopes" role="group" aria-label="Alcance" style="margin-left:18px;margin-right:18px"></div>
+    <div class="chips" id="sexes" role="group" aria-label="Categoria" style="margin-top:10px"></div>
     <div id="mecard" style="margin:0 18px"></div>
     <div class="secrow" style="padding:22px 18px 10px"><span class="h3">Classificação</span><button id="b-trust" class="lnk" style="font-size:14px;min-height:32px">Como validamos?</button></div>
     <div id="list" style="display:flex;flex-direction:column;gap:2px;margin:0 18px"></div>
@@ -482,7 +514,7 @@ const lvBadge = l => `<span class="lv ${l}">${l === 'pendente' ? '●' : check}$
 const srcLabel = r => r.source === 'gps' ? 'GPS do relógio' : r.source === 'chip' ? 'Chip · ' + (r.event || 'prova oficial') : r.source === 'coach' ? 'Coach do box' : r.source === 'video' ? 'Vídeo revisado' : 'Lançado pelo atleta';
 
 let me = null, profile = null, boxes = [], coachOf = [], cur = 'auth', authMode = 'login';
-let cat = '5k', scope = 'city', view = 'rank', sendMode = 'run';
+let cat = '5k', scope = 'city', view = 'rank', sendMode = 'run', sexf = 'all';
 
 /* ---------- interface ---------- */
 function toast(msg, bad){ const t = $('#toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 3200); }
@@ -540,7 +572,7 @@ async function loadMe(){
     sb.from('boxes').select('*').order('name'),
     sb.from('box_coaches').select('box_id').eq('user_id', me.id)]);
   profile = p; boxes = bx || []; coachOf = (co || []).map(x => x.box_id);
-  if (!profile) { profileForm($('#onb-host')); go('onb'); return; }
+  if (!profile) { obStart(); return; }
   if (profile.city && profile.city !== 'Natal' && !CITIES.includes(profile.city)) CITIES.splice(CITIES.length - 1, 0, profile.city);
   go(cur === 'auth' || cur === 'onb' ? 'rank' : cur); refreshBell();
 }
@@ -568,11 +600,55 @@ document.addEventListener('submit', async e => {
     if (box === 'new') { const nb = $('#o-newbox').value.trim(); if (nb.length < 3) { err.textContent = 'Digite o nome da sua equipe.'; return; }
       const ex = boxes.find(b => b.name.toLowerCase() === nb.toLowerCase());
       if (ex) box = ex.id; else { const { data, error } = await sb.from('boxes').insert({ name: nb, city }).select().single(); if (error) throw error; box = data.id; } }
-    const row = { name, city, box_id: box || null }, had = !!profile;
+    const row = { name, city, box_id: box || null, ...(profile ? {} : { sports: ob.sports, sex: ob.sex, goals: ob.goals, level: ob.level }) }, had = !!profile;
     const { error } = had ? await sb.from('profiles').update(row).eq('id', me.id) : await sb.from('profiles').insert({ id: me.id, ...row });
     if (error) throw error;
-    closeSheet(); await loadMe(); toast(had ? 'Perfil salvo' : 'Bem-vindo ao Target Time!');
+    if (!had) { ob.city = city; obGo(ob.i + 1); return; }
+    closeSheet(); await loadMe(); toast('Perfil salvo');
   } catch (er) { err.textContent = 'Não foi possível salvar: ' + er.message; }
+});
+
+/* ---------- cadastro em etapas ---------- */
+const OB_SPORTS = [{"id": "corrida", "t": "Corrida de rua", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 16c0-2 1-3 3-3l4-6 3 2c1 .7 2 1 3 1h2c1.5 0 3 1.5 3 3v3H3z\"/><path d=\"M3 19h18\"/></svg>", "soon": false},{"id": "trail", "t": "Trail run", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 20l7-11 4 6 3-4 6 9z\"/><path d=\"M9 9l1.5 2.5\"/></svg>", "soon": false},{"id": "hyrox", "t": "Hyrox", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12\"/></svg>", "soon": true},{"id": "crossfit", "t": "CrossFit", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 8a4 4 0 1 1 8 0\"/><path d=\"M6 10h12l-1 10H7z\"/></svg>", "soon": true},{"id": "triathlon", "t": "Triathlon", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5\"/><circle cx=\"15\" cy=\"6\" r=\"2\"/><path d=\"M8 12l3-4 3 2\"/></svg>", "soon": true},{"id": "outros", "t": "Outros", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h3l2-6 4 12 3-9 2 3h4\"/></svg>", "soon": false}];
+const OB_STEPS = ['sports','sex','goals','level','perfil','priv','hello'];
+const ob = { i: 0, sports: ['corrida'], sex: null, goals: [], level: null, city: '' };
+function obStart(){ ob.i = 0; go('onb'); obGo(0); }
+window.ttPreview = { onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome') };
+function obGo(i){
+  ob.i = Math.max(0, Math.min(OB_STEPS.length - 1, i)); const st = OB_STEPS[ob.i], body = $('#onb-body'), nx = $('#ob-next');
+  const saved = ob.i > OB_STEPS.indexOf('perfil');
+  $('#ob-back').style.visibility = ob.i === 0 || saved ? 'hidden' : 'visible';
+  $('#ob-top').style.display = st === 'hello' ? 'none' : 'flex';
+  $('#ob-bar').innerHTML = OB_STEPS.slice(0, 5).map((x,k) => `<i class="${k <= Math.min(ob.i, 4) ? 'on' : ''}"></i>`).join('');
+  $('#s-onb').style.position = 'relative'; body.style.padding = st === 'hello' ? '0' : '';
+  const card = (attr, on, inner, cls = '') => `<button class="oc ${cls}" ${attr} aria-pressed="${on}">${inner}</button>`;
+  nx.textContent = 'Continuar';
+  if (st === 'sports') body.innerHTML = `<h2>O que você quer disputar?</h2><p class="lead">Começamos pela corrida. As outras modalidades entram no ranking em breve, e já te avisamos quando abrirem.</p><div class="og">${OB_SPORTS.map(x => card(`data-obsport="${x.id}"`, ob.sports.includes(x.id), `${x.ic}<b>${x.t}</b>${x.soon ? '<span class="soon">Em breve</span>' : ''}`, 'big')).join('')}</div>`;
+  if (st === 'sex') body.innerHTML = `<h2>Qual é o seu sexo?</h2><p class="lead">Usamos isso para separar os rankings masculino e feminino.</p><div class="ol">${[['homem','Homem'],['mulher','Mulher'],['nao_binario','Pessoa não binária'],['nao_informar','Prefiro não responder']].map(([v,t]) => card(`data-obsex="${v}"`, ob.sex === v, `<b>${t}</b>`)).join('')}</div><p class="ob-note">Quem escolhe "Prefiro não responder" ou "Pessoa não binária" aparece no ranking geral.</p>`;
+  if (st === 'goals') body.innerHTML = `<h2>O que te traz ao Target Time?</h2><p class="lead">Escolha todas as opções que combinam com você.</p><div class="ol">${[['recordes','Bater meus próprios recordes'],['ranking','Brigar pelo topo do ranking da cidade'],['prova','Treinar para uma prova'],['equipe','Representar a minha equipe'],['habito','Criar o hábito de correr']].map(([v,t]) => card(`data-obgoal="${v}"`, ob.goals.includes(v), `<b>${t}</b>`)).join('')}</div>`;
+  if (st === 'level') body.innerHTML = `<h2>Em que fase você está na corrida?</h2><p class="lead">Do primeiro 5K ao pódio, todo mundo tem um próximo alvo aqui.</p><div class="ol">${[['iniciante','Iniciante','Estou começando ou voltando a correr.'],['intermediario','Intermediário','Corro com frequência e quero baixar meus tempos.'],['avancado','Avançado','Treino forte e corro provas com regularidade.'],['profissional','Profissional','Sou atleta profissional ou de elite.']].map(([v,t,d]) => card(`data-oblevel="${v}"`, ob.level === v, `<b>${t}</b><small>${d}</small>`)).join('')}</div>`;
+  if (st === 'perfil') { body.innerHTML = `<h2>Onde você corre?</h2><p class="lead">Seu nome e sua cidade definem em qual ranking você aparece. A equipe soma pontos na Liga.</p><div id="onb-host"></div>`; profileForm($('#onb-host')); nx.textContent = 'Salvar e continuar'; }
+  if (st === 'priv') body.innerHTML = `<div class="ob-center" style="padding-top:30px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h2 style="margin-top:18px">Seu trajeto fica com você</h2><p class="lead">Usamos o GPS do relógio só para conferir o seu tempo. Ninguém vê por onde você correu, onde começou ou onde terminou.</p>
+    <svg viewBox="0 0 340 200" style="width:100%;border-radius:16px;background:#1C2433" role="img" aria-label="Mapa com o trajeto oculto"><g stroke="#3A4558" stroke-width="7">${[40,95,150,205,260,305].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="200"/>`).join('')}${[45,100,155].map(y => `<line x1="0" y1="${y}" x2="340" y2="${y}"/>`).join('')}</g><rect x="98" y="52" width="48" height="96" fill="#1F5A4E"/><path d="M0 30 L30 18 H110 V60 L120 70 V110 L140 125 L150 140 H215" fill="none" stroke="#D4F542" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 0"/><path d="M215 140 H290" stroke="#6B6B6B" stroke-width="9" stroke-linecap="round"/><circle cx="215" cy="140" r="10" fill="#D4F542"/><circle cx="290" cy="140" r="10" fill="#6B6B6B"/><rect x="232" y="88" width="40" height="34" rx="7" fill="#E6E6E6"/><path d="M243 105c4-6 14-6 18 0-4 6-14 6-18 0zM242 113l20-16" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+    <p class="ob-note" style="text-align:center">No ranking aparecem só o seu nome, a sua cidade, a sua equipe e o seu tempo.</p></div>`;
+  if (st === 'hello') { body.innerHTML = `<div class="ob-hello" style="background-image:url('https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?w=900&q=70&auto=format&fit=crop')"></div><div class="ob-hello-t"><h2>Bem-vindo ao time</h2><p>Agora você faz parte do ranking de ${esc(ob.city || 'sua cidade')}. Cada corrida validada te deixa mais perto do topo.</p></div>`; nx.textContent = 'Vamos lá'; }
+  obCheck();
+}
+function obCheck(){ const st = OB_STEPS[ob.i]; $('#ob-next').disabled = (st === 'sports' && !ob.sports.length) || (st === 'sex' && !ob.sex) || (st === 'level' && !ob.level); }
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-obsport],[data-obsex],[data-obgoal],[data-oblevel],#ob-next,#ob-back'); if (!t) return;
+  if (t.id === 'ob-back') { obGo(ob.i - 1); return; }
+  if (t.id === 'ob-next') { const st = OB_STEPS[ob.i];
+    if (st === 'perfil') { $('#f-prof').requestSubmit(); return; }
+    if (st === 'hello') { t.disabled = true; await loadMe(); toast('Bem-vindo ao Target Time!'); t.disabled = false; return; }
+    obGo(ob.i + 1); return; }
+  if (t.dataset.obsport) { const v = t.dataset.obsport; ob.sports = ob.sports.includes(v) ? ob.sports.filter(x => x !== v) : [...ob.sports, v]; }
+  if (t.dataset.obsex) ob.sex = t.dataset.obsex;
+  if (t.dataset.obgoal) { const v = t.dataset.obgoal; ob.goals = ob.goals.includes(v) ? ob.goals.filter(x => x !== v) : [...ob.goals, v]; }
+  if (t.dataset.oblevel) ob.level = t.dataset.oblevel;
+  if (t.dataset.obsex || t.dataset.oblevel) $$(t.dataset.obsex ? '[data-obsex]' : '[data-oblevel]').forEach(b => b.setAttribute('aria-pressed', b === t));
+  else t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true');
+  obCheck();
 });
 
 /* ---------- ranking ---------- */
@@ -585,6 +661,7 @@ async function drawRank(){
   $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}${c.soon ? ' <span style="font-size:10px;opacity:.7;font-weight:700">EM BREVE</span>' : ''}</button>`).join('');
   const myBox = boxes.find(b => b.id === profile?.box_id);
   $('#scopes').innerHTML = [['city', profile?.city || 'Minha cidade'], ['all','Brasil'], ['box', myBox ? myBox.name : 'Minha equipe']].map(([id,l]) => `<button data-sc="${id}" aria-pressed="${id===scope}">${esc(l)}</button>`).join('');
+  $('#sexes').innerHTML = [['all','Geral'],['homem','Masculino'],['mulher','Feminino']].map(([v,t]) => `<button class="chip" data-sx="${v}" aria-pressed="${v===sexf}" style="height:34px;font-size:13px;padding:0 14px">${t}</button>`).join('');
   const C = catOf(cat);
   if (C.soon) {
     const hx = C.id === 'hyrox';
@@ -595,6 +672,7 @@ async function drawRank(){
   $('#list').innerHTML = spinner; $('#mecard').innerHTML = '';
   let q = sb.from('leaderboard').select('*').eq('category', cat).order('time_s', { ascending: true }).limit(100);
   if (scope === 'city') q = q.eq('city', profile.city); else if (scope === 'box') q = q.eq('box_id', myBox.id);
+  if (sexf !== 'all') q = q.eq('sex', sexf);
   const { data: rows, error } = await q;
   if (cur !== 'rank' || view !== 'rank') return;
   if (error) { $('#list').innerHTML = `<div class="card empty">Não foi possível carregar o ranking. ${esc(error.message)}</div>`; return; }
@@ -979,6 +1057,7 @@ document.addEventListener('click', async e => {
   if (el = q('[data-wl]')) { setAuthMode(el.dataset.wl); go('auth'); setTimeout(() => (el.dataset.wl === 'signup' ? $('#a-name') : $('#a-email'))?.focus(), 250); return; }
   if (el = q('[data-go]')) { closeSheet(); go(el.dataset.go); return; }
   if (el = q('[data-view]')) { view = el.dataset.view; drawRank(); return; }
+  if (el = q('[data-sx]')) { sexf = el.dataset.sx; drawRank(); return; }
   if (el = q('[data-cat]')) { cat = el.dataset.cat; drawRank(); return; }
   if (el = q('[data-sc]')) { scope = el.dataset.sc; drawRank(); return; }
   if (el = q('[data-gocat]')) { cat = el.dataset.gocat; scope = 'city'; view = 'rank'; closeSheet(); go('rank'); return; }
