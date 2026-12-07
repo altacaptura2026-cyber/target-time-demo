@@ -213,7 +213,7 @@ nav .plus{width:58px;height:58px;min-width:58px;border-radius:20px;background:va
 <!-- ENVIAR TEMPO -->
 <section class="scr" id="s-send">
   <div class="disp" style="font-size:28px">Enviar tempo</div>
-  <div class="seg" id="send-seg" role="group" aria-label="Modalidade"><button data-smode="run" aria-pressed="true">Corrida</button><button data-smode="hyrox" aria-pressed="false">Hyrox</button></div>
+  <div class="seg" id="send-seg" role="group" aria-label="Modalidade"><button data-smode="run" aria-pressed="true">Corrida</button><button data-smode="hyrox" aria-pressed="false">Hyrox</button><button data-smode="fran" aria-pressed="false">CrossFit</button></div>
   <div id="send-body" style="display:flex;flex-direction:column;flex:1"></div>
 </section>
 
@@ -275,7 +275,7 @@ const CATS = [
   {id:'5k', label:'Corrida 5K', short:'5K', km:5},
   {id:'10k', label:'Corrida 10K', short:'10K', km:10},
   {id:'21k', label:'Meia maratona', short:'21K', km:21.0975},
-  {id:'hyrox', label:'Hyrox', short:'Hyrox'},
+  {id:'hyrox', label:'Hyrox', short:'Hyrox', soon:true},
   {id:'fran', label:'CrossFit', short:'CrossFit', soon:true}
 ];
 const catOf = id => CATS.find(c => c.id === id) || CATS[0];
@@ -385,13 +385,14 @@ async function drawRank(){
   $('#v-rank').style.display = view === 'rank' ? 'flex' : 'none'; $('#v-feed').style.display = view === 'feed' ? 'flex' : 'none'; $('#v-routes').style.display = view === 'routes' ? 'flex' : 'none';
   if (view === 'feed') return drawFeed();
   if (view === 'routes') return drawRoutes();
-  $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}</button>`).join('');
+  $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}${c.soon ? ' <span style="font-size:10px;opacity:.7;font-weight:700">EM BREVE</span>' : ''}</button>`).join('');
   const myBox = boxes.find(b => b.id === profile?.box_id);
   $('#scopes').innerHTML = [['city', profile?.city || 'Minha cidade'], ['all','Brasil'], ['box', myBox ? myBox.name : 'Minha equipe']].map(([id,l]) => `<button data-sc="${id}" aria-pressed="${id===scope}">${esc(l)}</button>`).join('');
   const C = catOf(cat);
   if (C.soon) {
-    $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">CrossFit · em breve</div><div class="disp" style="font-size:24px;line-height:1.15">WODs com juiz<br>chegam em breve</div><div style="font-size:13px;font-weight:600;margin-top:4px">Fran, Grace e Murph validados pelo box</div></div></div>`;
-    $('#list').innerHTML = '<div class="card empty">O ranking de CrossFit abre quando os primeiros boxes parceiros estiverem validando.</div>'; return;
+    const hx = C.id === 'hyrox';
+    $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">${C.label} · em breve</div><div class="disp" style="font-size:24px;line-height:1.15">${hx ? 'Ranking de Hyrox<br>chega em breve' : 'WODs de CrossFit<br>chegam em breve'}</div><div style="font-size:13px;font-weight:600;margin-top:4px">${hx ? 'Tempos de prova oficial e simulados no box' : 'Fran, Grace, Murph e outros benchmarks'}</div></div></div>`;
+    $('#list').innerHTML = `<div class="card empty">Estamos preparando a forma de validar os tempos de ${C.label} com a mesma confiança da corrida. Por enquanto, o ranking é de corrida.</div>`; return;
   }
   if (scope === 'box' && !myBox) { $('#mecard').innerHTML = `<div class="me"><div><div style="font-size:12px;font-weight:700">Minha equipe</div><div class="disp" style="font-size:22px;line-height:1.15">Escolha sua equipe<br>no perfil</div></div><button class="go" id="b-edit2">Editar</button></div>`; $('#list').innerHTML = ''; return; }
   $('#list').innerHTML = spinner; $('#mecard').innerHTML = '';
@@ -458,6 +459,8 @@ let hxMode = 'oficial';
 function drawSend(){
   $$('[data-smode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.smode === sendMode));
   const body = $('#send-body');
+  if (sendMode !== 'run') { const C = catOf(sendMode);
+    body.innerHTML = `<div class="card empty" style="padding:22px 18px"><div class="disp" style="font-size:22px;color:var(--ink)">${C.label} em breve</div><div class="sub" style="margin-top:6px">Ainda não dá para enviar tempos de ${C.label}. Estamos preparando a validação para que o ranking seja tão confiável quanto o da corrida.</div><button class="btn" data-smode="run" style="margin-top:16px">Enviar uma corrida</button></div>`; return; }
   if (sendMode === 'run') {
     body.innerHTML = `<div class="lvcard"><span class="lvdot" style="background:#D4F542">2</span><div><b>Corrida validada pelo GPS</b><div class="sub">Envie o arquivo GPX do treino. Checamos distância, ritmo humano e GPS contínuo, e seus melhores 5K, 10K e 21K entram no ranking na hora.</div></div></div>
     <label class="drop" for="gpx"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D4F542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><div style="font-weight:700;margin-top:8px">Escolher arquivo GPX</div><div class="sub">do Garmin, Strava, Coros, Polar, Amazfit…</div></label>
@@ -661,7 +664,7 @@ async function drawProf(){
   if (!profile) return;
   const bx = boxes.find(b => b.id === profile.box_id);
   $('#p-av').textContent = ini(profile.name); $('#p-name').textContent = profile.name; $('#p-box').textContent = profile.city + (bx ? ' · ' + bx.name : '');
-  $('#p-panels').innerHTML = (coachOf.length ? `<button class="small" data-panel="coach" style="margin-top:16px;width:100%;color:var(--lime);border-color:var(--lime)">Painel do coach · validar simulados</button>` : '') + (profile.is_admin ? `<button class="small" data-panel="admin" style="margin-top:10px;width:100%;color:#F5C842;border-color:#F5C842">Painel admin · oficiais e equipes</button>` : '');
+  $('#p-panels').innerHTML = (coachOf.length ? `<button class="small" data-panel="coach" style="margin-top:16px;width:100%;color:var(--lime);border-color:var(--lime)">Painel do coach</button>` : '') + (profile.is_admin ? `<button class="small" data-panel="admin" style="margin-top:10px;width:100%;color:#F5C842;border-color:#F5C842">Painel admin · oficiais e equipes</button>` : '');
   if (profile.box_id && !coachOf.includes(profile.box_id)) sb.from('coach_requests').select('id').eq('user_id', me.id).eq('box_id', profile.box_id).eq('status', 'pendente').then(({ data }) => {
     if (cur !== 'prof') return; const d = document.createElement('div');
     d.innerHTML = data?.length ? `<div class="sub" style="margin-top:14px;text-align:center">Pedido de treinador da ${esc(bx?.name || 'equipe')} em análise. <button class="small" data-cancelcr="${data[0].id}" style="margin-left:6px">Cancelar</button></div>` : `<button class="small" data-coachreq="1" style="margin-top:12px;width:100%">Sou treinador da ${esc(bx?.name || 'minha equipe')}</button>`;
@@ -723,7 +726,7 @@ document.addEventListener('click', async e => {
   if (q('#b-trust')) { openTrust(); return; }
   if (q('#b-edit3')) { editProfile(); return; }
   if (q('[data-coachreq]')) { const bx = boxes.find(b => b.id === profile.box_id);
-    openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Sou treinador</div><div class="sub" style="margin:4px 0 6px">Você vai validar os simulados de Hyrox e os treinos dos atletas da <b style="color:var(--ink)">${esc(bx?.name || '')}</b>. A equipe Target Time confere e aprova.</div>
+    openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Sou treinador</div><div class="sub" style="margin:4px 0 6px">Você vai representar no Target Time a equipe <b style="color:var(--ink)">${esc(bx?.name || '')}</b>. A equipe Target Time confere e aprova.</div>
     <div class="field"><label class="lbl" for="cr-note">Como confirmamos? (CREF, Instagram da equipe, telefone)</label><input id="cr-note" maxlength="200" placeholder="Ex.: CREF 012345-G/RN · @minhaequipe"></div><div class="err" id="cr-err" role="alert"></div><button class="btn" id="b-cr" style="margin-top:8px">Enviar pedido</button><button class="ghost" data-close>Cancelar</button>`); return; }
   if (q('#b-cr')) { const note = $('#cr-note').value.trim(); if (note.length < 4) { $('#cr-err').textContent = 'Conte como confirmamos que você é treinador.'; return; }
     const { error } = await sb.from('coach_requests').insert({ user_id: me.id, box_id: profile.box_id, note });
