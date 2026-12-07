@@ -480,6 +480,7 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
     <div class="grp"><h4>Histórico</h4><div class="list" id="p-hist"></div></div>
   </div>
   <div id="pt-mais" style="display:none;flex-direction:column">
+    <div class="card" style="padding:16px 18px;display:flex;align-items:center;gap:14px"><div style="flex:1"><b style="font-size:16px">Notificações no celular</b><div class="sub" id="push-st" style="font-size:13px;margin-top:2px">Quando passarem o seu tempo, quando você virar Rei e quando sair desafio novo.</div></div><button class="small" id="b-push" style="height:42px">Ativar</button></div>
     <div id="p-panels"></div>
     <button class="ghost" id="b-logout" style="margin-top:22px;color:#FF8A8A">Sair da conta</button>
   </div>
@@ -595,6 +596,7 @@ $('#b-forgot').addEventListener('click', async () => { const email = $('#a-email
 async function loadMe(){
   const { data: { user } } = await sb.auth.getUser(); me = user;
   if (!me) { go('welcome'); return; }
+  if (pushOk() && Notification.permission === 'granted') enablePush(false).catch(() => {});
   const [{ data: p }, { data: bx }, { data: co }] = await Promise.all([
     sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
     sb.from('boxes').select('*').order('name'),
@@ -635,6 +637,30 @@ document.addEventListener('submit', async e => {
     closeSheet(); await loadMe(); toast('Perfil salvo');
   } catch (er) { err.textContent = 'Não foi possível salvar: ' + er.message; }
 });
+
+/* ---------- notificações no celular ---------- */
+const VAPID_PUB = 'BLYgvnWxwqMmRBX4HLsNncqMfcPvTxLbwJXtgbIhqBkHZdCnruTETmhxYi9l9K_DbEp4bZV6MESiSFFUrrgLKLU';
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+let swReg = null;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).then(r => { swReg = r; }).catch(() => {});
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...b].map(c => c.charCodeAt(0))); };
+async function enablePush(ask = true){
+  if (!pushOk()) return 'unsupported';
+  let perm = Notification.permission;
+  if (perm === 'default' && ask) perm = await Notification.requestPermission();
+  if (perm !== 'granted') return perm;
+  const reg = swReg || await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) });
+  const j = sub.toJSON();
+  const { error } = await sb.rpc('save_push_subscription', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+  return error ? 'error' : 'granted';
+}
+async function disablePush(){
+  try { const reg = swReg || await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (sub) { await sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); } } catch(_) {}
+}
+const pushHelp = r => r === 'unsupported' ? (/iPhone|iPad/.test(navigator.userAgent) ? 'No iPhone: toque em Compartilhar e "Adicionar à Tela de Início", abra o app por lá e ative aqui.' : 'Este navegador não recebe notificações.') : r === 'denied' ? 'As notificações estão bloqueadas. Libere nas configurações do navegador para o site do Target Time.' : r === 'error' ? 'Não foi possível ativar agora. Tente de novo.' : '';
 
 /* ---------- cadastro em etapas ---------- */
 const OB_SPORTS = [{"id": "corrida", "t": "Corrida de rua", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 16c0-2 1-3 3-3l4-6 3 2c1 .7 2 1 3 1h2c1.5 0 3 1.5 3 3v3H3z\"/><path d=\"M3 19h18\"/></svg>", "soon": false},{"id": "trail", "t": "Trail run", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 20l7-11 4 6 3-4 6 9z\"/><path d=\"M9 9l1.5 2.5\"/></svg>", "soon": false},{"id": "hyrox", "t": "Hyrox", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12\"/></svg>", "soon": true},{"id": "crossfit", "t": "CrossFit", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 8a4 4 0 1 1 8 0\"/><path d=\"M6 10h12l-1 10H7z\"/></svg>", "soon": true},{"id": "triathlon", "t": "Triathlon", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5\"/><circle cx=\"15\" cy=\"6\" r=\"2\"/><path d=\"M8 12l3-4 3 2\"/></svg>", "soon": true},{"id": "outros", "t": "Outros", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h3l2-6 4 12 3-9 2 3h4\"/></svg>", "soon": false}];
@@ -693,8 +719,7 @@ document.addEventListener('click', async e => {
     if (st === 'perfil') { $('#f-prof').requestSubmit(); return; }
     if (st === 'hello') { t.disabled = true; await loadMe(); toast('Bem-vindo ao Target Time!'); t.disabled = false; if (ob.goSend) { sendMode = 'run'; go('send'); } return; }
     if (st === 'watch') ob.goSend = true;
-    if (st === 'notif') { let ok = false; try { if ('Notification' in window) ok = (await Notification.requestPermission()) === 'granted'; } catch(_) {}
-      if (ok) await sb.from('profiles').update({ push_opt_in: true }).eq('id', me.id); else if (!('Notification' in window)) toast('No iPhone, adicione o app à Tela de Início para receber notificações'); }
+    if (st === 'notif') { let r = 'error'; try { r = await enablePush(true); } catch(_) {} if (r === 'granted') toast('Notificações ativadas'); else if (pushHelp(r)) toast(pushHelp(r), r !== 'unsupported'); }
     if (st === 'email') await sb.from('profiles').update({ email_opt_in: true }).eq('id', me.id);
     if (st === 'friends') { const url = location.origin + '/'; const text = 'Bora disputar o ranking de corrida no Target Time? Cria a conta e envia o seu tempo: ' + url;
       try { if (navigator.share) await navigator.share({ title: 'Target Time', text, url }); else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch(_) {} }
@@ -1045,6 +1070,9 @@ async function drawProf(){
     if (cur !== 'prof') return; const d = document.createElement('div');
     d.innerHTML = data?.length ? `<div class="sub" style="margin-top:14px;text-align:center">Pedido de treinador da ${esc(bx?.name || 'equipe')} em análise. <button class="small" data-cancelcr="${data[0].id}" style="margin-left:6px">Cancelar</button></div>` : `<button class="small" data-coachreq="1" style="margin-top:12px;width:100%;height:50px">Sou treinador da ${esc(bx?.name || 'minha equipe')}</button>`;
     $('#p-panels').appendChild(d); });
+  (async () => { const b = $('#b-push'); if (!b) return; let on = false;
+    try { if (pushOk() && Notification.permission === 'granted') { const reg = swReg || await navigator.serviceWorker.ready; on = !!(await reg.pushManager.getSubscription()); } } catch(_) {}
+    b.textContent = on ? 'Ligadas ✓' : 'Ativar'; b.dataset.on = on ? '1' : ''; b.style.color = on ? 'var(--lime)' : ''; b.style.borderColor = on ? 'var(--lime)' : ''; })();
   ['#p-best','#p-pend','#p-hist'].forEach(s => $(s).innerHTML = spinner);
   const [{ data: best }, { data: all }] = await Promise.all([sb.from('leaderboard').select('*').eq('user_id', me.id), sb.from('results').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(300)]);
   if (cur !== 'prof') return;
@@ -1124,6 +1152,11 @@ document.addEventListener('click', async e => {
   if (q('#b-edit3') || q('[data-editp]')) { editProfile(); return; }
   if (el = q('[data-ctab]')) { ctab = el.dataset.ctab; drawChal(); return; }
   if (el = q('[data-ptab]')) { ptab = el.dataset.ptab; drawProf(); return; }
+  if (q('#b-push')) { const b = $('#b-push');
+    if (b.dataset.on) { await disablePush(); toast('Notificações desligadas'); drawProf(); return; }
+    b.disabled = true; const r = await enablePush(true); b.disabled = false;
+    if (r === 'granted') { toast('Notificações ativadas'); setTimeout(() => sb.rpc('test_push').then(() => refreshBell()), 1500); } else toast(pushHelp(r), true);
+    drawProf(); return; }
   if (q('#b-shareprof')) { const { data: b } = await sb.from('leaderboard').select('*').eq('user_id', me.id).eq('category', '5k').maybeSingle();
     if (b) { const { count } = await sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category','5k').eq('city', profile.city).lt('time_s', b.time_s); openStory('cat:5k:' + ((count||0) + 1) + ':' + b.time_s + ':' + b.level); }
     else { const url = location.origin + '/'; try { if (navigator.share) await navigator.share({ title:'Target Time', text:'Vem bater tempo comigo no Target Time', url }); else { await navigator.clipboard.writeText(url); toast('Link copiado'); } } catch(_) {} }
