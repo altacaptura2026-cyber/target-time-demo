@@ -229,8 +229,8 @@ body{font-family:Inter,system-ui,-apple-system,sans-serif}
 .prog em{font-style:normal;font-size:15px;color:var(--soft);margin-left:8px}
 .ck{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
 .ck+.ck{margin-top:12px}
-.ck .dot{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #4A4A4A;flex:none;display:flex;align-items:center;justify-content:center}
-.ck.done .dot{background:var(--lime);box-shadow:none;color:#000}
+.ck .ckd{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #4A4A4A;flex:none;display:flex;align-items:center;justify-content:center}
+.ck.done .ckd{background:var(--lime);box-shadow:none;color:#000}
 .ck .box{flex:1;display:flex;align-items:center;gap:14px;background:#1C1C1C;border-radius:16px;padding:16px}
 .ck .box .ico{width:44px;height:44px;border-radius:12px;background:rgba(212,245,66,.12);color:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
 .ck .box b{display:block;font-size:16px}.ck .box small{display:block;font-size:14px;color:var(--mut);margin-top:2px}
@@ -275,6 +275,8 @@ nav button[aria-current=page]{background:#1C1C1C;color:var(--lime)}
 nav .navav{width:28px;height:28px;border-radius:50%;background:#262626;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--ink)}
 nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 .plus{all:unset}
+.tex,.feet{display:none}
+.mapw{background:#141414}
 /* barra de notificação */
 .badge{background:var(--lime);color:#000}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -601,7 +603,7 @@ async function drawStart(){
   const n = items.filter(x => x.done).length;
   if (n === items.length) { host.innerHTML = ''; return; }
   host.innerHTML = `<div class="block" style="background:#0E0E0E;margin-bottom:6px"><div class="h1" style="font-size:27px">Continue nesse ritmo!</div><div class="prog">${items.map(x => `<i class="${x.done?'on':''}"></i>`).join('')}<em>${n}/${items.length}</em></div>
-  ${items.map(x => `<button class="ck ${x.done?'done':''}" ${x.done ? 'disabled' : x.act}><span class="dot">${x.done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>' : ''}</span><span class="box">${x.done ? '' : '<span class="ico">' + x.ico + '</span>'}<span style="flex:1"><b>${x.t}</b>${x.done ? '' : '<small>' + x.d + '</small>'}</span>${x.done ? '' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}</span></button>`).join('')}</div>`;
+  ${items.map(x => `<button class="ck ${x.done?'done':''}" ${x.done ? 'disabled' : x.act}><span class="ckd">${x.done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>' : ''}</span><span class="box">${x.done ? '' : '<span class="ico">' + x.ico + '</span>'}<span style="flex:1"><b>${x.t}</b>${x.done ? '' : '<small>' + x.d + '</small>'}</span>${x.done ? '' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}</span></button>`).join('')}</div>`;
 }
 
 /* ---------- notificações ---------- */
@@ -700,7 +702,7 @@ async function drawRoutes(){
   if (cur !== 'routes') return;
   routes = rs || [];
   if (!routes.length) { box.innerHTML = '<div class="card empty">Os percursos oficiais de ' + esc(profile?.city || 'Natal') + ' estão sendo definidos. Em breve aparecem aqui.</div>'; return; }
-  box.innerHTML = `<p class="sub" style="margin:0">Corra o trajeto com o relógio e envie o GPX. Só entra tempo com largada, checkpoints e chegada.</p>` + routes.map(r => {
+  box.innerHTML = routes.map(r => {
     const b = (lb||[]).filter(x => x.route_id === r.id).sort((a,c) => a.time_s - c.time_s), k = b[0], yi = b.findIndex(x => x.user_id === me.id);
     return `<button class="card rt" data-route="${r.id}"><div class="mapw">${mapSvg(r, 'l' + r.id.slice(0,8))}</div><div style="padding:14px 16px"><div class="disp" style="font-size:19px;line-height:1.15">${esc(r.name)}</div>
     <div class="sub" style="margin-top:4px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km · ${r.elevation_m} m de subida · ${b.length} atleta${b.length === 1 ? '' : 's'}</div>
@@ -855,10 +857,10 @@ async function drawProf(){
   $('#p-month').innerHTML = `<div><span>Distância</span><b>${km.toFixed(1).replace('.',',')} km</b></div><div><span>Corridas</span><b>${mo.length}</b></div><div><span>Tempo</span><b>${Math.floor(dur/3600)}h ${Math.round(dur%3600/60)}m</b></div>`;
   const wk = Array(12).fill(0), w0 = new Date(now); w0.setHours(0,0,0,0); w0.setDate(w0.getDate() - ((w0.getDay() + 6) % 7));
   R.forEach(x => { const i = Math.floor((w0 - x.at) / 6048e5) + 1; const idx = x.at >= w0 ? 11 : 11 - i; if (idx >= 0 && idx < 12) wk[idx] += x.km; });
-  const mx = Math.max(3, ...wk), W = 320, H = 130, px = i => 14 + i * (W - 50) / 11, py = v => 104 - v / mx * 88;
+  const mx = Math.max(3, ...wk), W = 320, H = 130, px = i => 14 + i * (W - 66) / 11, py = v => 104 - v / mx * 88;
   const months = []; for (let i = 0; i < 12; i++) { const d = new Date(w0); d.setDate(d.getDate() - (11 - i) * 7); const m = d.toLocaleDateString('pt-BR', { month:'short' }).replace('.','').toUpperCase(); if (!months.length || months[months.length-1].m !== m) months.push({ m, i }); }
-  $('#p-chart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Quilômetros por semana nas últimas 12 semanas"><g stroke="#2A2A2A"><line x1="10" x2="${W-40}" y1="16" y2="16"/><line x1="10" x2="${W-40}" y1="60" y2="60"/></g>
-    <text x="${W-34}" y="20" fill="#A3A3A3" font-size="11">${Math.round(mx)} km</text><text x="${W-34}" y="64" fill="#A3A3A3" font-size="11">${Math.round(mx/2)} km</text><text x="${W-34}" y="108" fill="#A3A3A3" font-size="11">0 km</text>
+  $('#p-chart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Quilômetros por semana nas últimas 12 semanas"><g stroke="#2A2A2A"><line x1="10" x2="${W-44}" y1="16" y2="16"/><line x1="10" x2="${W-44}" y1="60" y2="60"/></g>
+    <text x="${W-36}" y="20" fill="#A3A3A3" font-size="11">${Math.round(mx)} km</text><text x="${W-36}" y="64" fill="#A3A3A3" font-size="11">${Math.round(mx/2)} km</text><text x="${W-36}" y="108" fill="#A3A3A3" font-size="11">0 km</text>
     <polyline fill="none" stroke="#D4F542" stroke-width="3" stroke-linejoin="round" points="${wk.map((v,i) => px(i) + ',' + py(v)).join(' ')}"/>
     ${wk.map((v,i) => `<circle cx="${px(i)}" cy="${py(v)}" r="${i === 11 ? 7 : 5}" fill="${i === 11 ? '#D4F542' : '#000'}" stroke="#D4F542" stroke-width="2.5"/>`).join('')}
     ${months.map(o => `<text x="${px(o.i)}" y="126" fill="#A3A3A3" font-size="11" text-anchor="start">${o.m}</text>`).join('')}</svg>`;
