@@ -393,13 +393,19 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 .pbadge svg{position:absolute;inset:0}.pbadge b{position:relative;font:italic 900 14px Archivo,sans-serif;color:var(--lime)}
 .pred .big{font-size:24px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
 .pred .dl{margin-left:auto;font-size:13px;font-weight:800;border-radius:8px;padding:4px 8px;background:#1F2A0C;color:var(--lime);white-space:nowrap}
+
+/* ===== slide de abertura em tela cheia ===== */
+.wl-slide.hero .wl-photo{height:100%;background-position:47% 30%}
+.wl-slide.hero .wl-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.75) 78%,#000 100%)}
+.wl-slide.hero .wl-copy{font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1.12;padding-bottom:4px}
+.wl-slide.hero .wl-copy small{display:block;font-size:16px;font-weight:500;color:#E5E5E5;letter-spacing:0;margin-top:10px;line-height:1.4}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
 <!-- PRIMEIRO CONTATO -->
 <section class="scr" id="s-welcome">
   <div class="wl-logo"><div class="disp brand" style="font-size:30px"><svg width="48" height="48" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><rect x="56" y="16" width="8" height="10" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="12" stroke-linecap="round"/><line class="hand" x1="60" y1="70" x2="60" y2="44" stroke="#D4F542" stroke-width="5" stroke-linecap="round" opacity=".6"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div></div>
-  <div class="wl-track" id="wl-track"><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1760315972424-1637530daead?w=900&q=70&auto=format&fit=crop')"></div>
+  <div class="wl-track" id="wl-track"><div class="wl-slide hero"><div class="wl-photo" style="background-image:url('hero-socio.jpg')"></div><div class="wl-copy">Cada segundo conta.<br>Agora ele vale posição.<small>O ranking de corrida de Natal, conferido pelo GPS do seu relógio.</small></div></div><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1760315972424-1637530daead?w=900&q=70&auto=format&fit=crop')"></div>
       <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Início</b><i></i></div><div class="mb"><div style="font-size:12px;font-weight:800">Corrida 5K · Natal</div>
   <div class="mrow"><span class="p" style="color:#F5C842">1</span><span class="a">AL</span><span class="n">Ana Lima</span><span class="t">19:42</span></div>
   <div class="mrow"><span class="p" style="color:#C9D3E6">2</span><span class="a">RS</span><span class="n">Rafael Souza</span><span class="t">20:15</span></div>
@@ -416,7 +422,7 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
       <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Enviar</b><i></i></div><div class="mb"><div class="mcard"><b style="font-size:12px">Corrida 5K validada</b><div class="msr"><div><span>Distância</span><b>5,00 km</b></div><div><span>Ritmo</span><b>4:14 /km</b></div><div><span>Tempo</span><b>21:08</b></div></div></div>
   <div class="mcard"><div style="color:#9A9A9A;font-size:7px">Conferido pelo GPS</div><div class="mchk">GPS contínuo, sem saltos</div><div class="mchk">Velocidade humana</div><div class="mchk">Treino recente</div><div class="mchk">Arquivo inédito</div></div>
   <div style="margin-top:auto;background:var(--lime);color:#000;border-radius:99px;text-align:center;padding:6px;font-weight:800;font-size:9px">Ver minha posição</div></div><div class="mn"><span class="">Início</span><span class="">Percursos</span><span class="on">Enviar</span><span class="">Desafios</span><span class="">Você</span></div></div></div><div class="wl-copy">Cada segundo conferido<br>pelo GPS do relógio.</div></div></div>
-  <div class="wl-bottom"><div class="wl-dots" id="wl-dots"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="wl-bottom"><div class="wl-dots" id="wl-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <button class="btn" data-wl="signup">Criar conta grátis</button><button class="lnk" data-wl="login">Entrar</button><p class="sub" style="font-size:12px;margin:2px 0 0;text-align:center">Ao criar a conta, você concorda com os <a href="termos.html" target="_blank" rel="noopener" style="color:#BDBDBD">Termos</a> e a <a href="privacidade.html" target="_blank" rel="noopener" style="color:#BDBDBD">Privacidade</a>.</p></div>
 </section>
 
@@ -749,7 +755,7 @@ function obGo(i){
     <div class="plist"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Previsão do seu tempo no 5K, 10K e 21K</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Coach do próximo alvo: o ritmo exato para passar quem está à sua frente</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg><span>Análise de ritmo por quilômetro em cada corrida</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg><span>Desafios patrocinados exclusivos, com prêmios</span></div><div><span style="width:26px"></span><span>E mais!</span></div></div>
     <p class="ob-note" style="text-align:center">Quem entrar na lista agora é avisado primeiro e ganha condição especial no lançamento.</p>`;
     nx.textContent = 'Quero ser avisado'; }
-  if (st === 'hello') { body.innerHTML = `<div class="ob-hello" style="background-image:url('https://images.unsplash.com/photo-1513593771513-7b58b6c4af38?w=900&q=70&auto=format&fit=crop')"></div><div class="ob-hello-t"><h2>Bem-vindo ao time</h2><p>Agora você faz parte do ranking de ${esc(ob.city || 'sua cidade')}. Cada corrida validada te deixa mais perto do topo.</p></div>`; nx.textContent = 'Vamos lá'; }
+  if (st === 'hello') { body.innerHTML = `<div class="ob-hello" style="background-image:url('hero-socio.jpg');background-position:47% 25%"></div><div class="ob-hello-t"><h2>Bem-vindo ao time</h2><p>Agora você faz parte do ranking de ${esc(ob.city || 'sua cidade')}. Cada corrida validada te deixa mais perto do topo.</p></div>`; nx.textContent = 'Vamos lá'; }
   obCheck();
 }
 function obCheck(){ const st = OB_STEPS[ob.i]; $('#ob-next').disabled = (st === 'sports' && !ob.sports.length) || (st === 'sex' && !ob.sex) || (st === 'level' && !ob.level); }
@@ -901,7 +907,7 @@ async function drawStart(){
   const mark = () => { idx = Math.round(tr.scrollLeft / tr.clientWidth); dots.forEach((d,k) => d.classList.toggle('on', k === idx)); };
   tr.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setInterval(() => { if (reduce || cur !== 'welcome' || document.hidden) return; tr.scrollTo({ left: ((idx + 1) % 4) * tr.clientWidth, behavior: 'smooth' }); }, 4500);
+  setInterval(() => { if (reduce || cur !== 'welcome' || document.hidden) return; tr.scrollTo({ left: ((idx + 1) % dots.length) * tr.clientWidth, behavior: 'smooth' }); }, 4500);
 }
 
 /* ---------- notificações ---------- */
