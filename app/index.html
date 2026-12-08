@@ -446,11 +446,11 @@ nav svg{stroke-width:1.8}
 .act-g b small{font-size:14px;font-weight:700;color:var(--mut);margin-left:2px}
 .act-sec{margin-top:26px}
 .act-sec h4{font-size:19px;font-weight:800;margin:0 0 12px;letter-spacing:-.2px}
-.spl{display:grid;grid-template-columns:34px 58px 1fr 54px;align-items:center;gap:10px;padding:7px 0;font-variant-numeric:tabular-nums;font-size:15px}
+.spl{display:grid;grid-template-columns:34px 58px 1fr 64px;align-items:center;gap:10px;padding:7px 0;font-variant-numeric:tabular-nums;font-size:15px}
 .spl .km{color:var(--mut);font-weight:700}.spl .pc{font-weight:800}
 .spl .bar{height:14px;border-radius:7px;background:#333}.spl.on .bar{background:var(--lime)}
-.spl .tg{font-size:11px;font-weight:800;color:var(--lime);text-align:right}
-.spl-h{display:grid;grid-template-columns:34px 58px 1fr 54px;gap:10px;font-size:12px;color:var(--mut);font-weight:700;padding-bottom:6px;border-bottom:1px solid #232323;margin-bottom:4px}
+.spl .tg{white-space:nowrap;font-size:11px;font-weight:800;color:var(--lime);text-align:right}
+.spl-h{display:grid;grid-template-columns:34px 58px 1fr 64px;gap:10px;font-size:12px;color:var(--mut);font-weight:700;padding-bottom:6px;border-bottom:1px solid #232323;margin-bottom:4px}
 .vchk{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px}.vchk+.vchk{border-top:1px solid #1F1F1F}
 .vchk i{width:22px;height:22px;border-radius:50%;background:var(--lime);flex:none;display:flex;align-items:center;justify-content:center}
 .kst{display:flex}.kst .av{width:34px;height:34px;border-radius:50%;font-size:11px;box-shadow:0 0 0 3px #000}.kst .av+.av{margin-left:-10px}
@@ -986,12 +986,12 @@ async function openAct(id){
   if (Array.isArray(ev.splits) && ev.splits.length) {
     const rows = ev.splits.map((t, i) => ({ km: i + 1, t, pace: t }));
     if (ev.last_m >= 100) rows.push({ km: (ev.splits.length + ev.last_m / 1000).toFixed(1).replace('.', ','), t: ev.last_s, pace: ev.last_s / (ev.last_m / 1000), part: true });
-    const fastest = Math.min(...rows.map(x => x.pace)), slowest = Math.max(...rows.map(x => x.pace));
+    const full = rows.filter(x => !x.part), fastest = Math.min(...full.map(x => x.pace)), slowest = Math.max(...rows.map(x => x.pace)), fast2 = Math.min(fastest, ...rows.map(x => x.pace));
     const a = (ev.offset_m || 0) / 1000, b = a + (C.km || 0);
     spl = `<div class="act-sec"><h4>Parciais</h4><div class="card" style="padding:14px 16px"><div class="spl-h"><span>Km</span><span>Ritmo</span><span></span><span style="text-align:right"></span></div>
-      ${rows.map((x, i) => { const w = 35 + 65 * (slowest === fastest ? 1 : (slowest - x.pace) / (slowest - fastest)); const on = !x.part && i + 1 > a && i < b + .001;
-        return `<div class="spl ${on ? 'on' : ''}"><span class="km">${x.km}</span><span class="pc">${mmss(x.pace)}</span><span class="bar" style="width:${w.toFixed(0)}%"></span><span class="tg">${x.pace === fastest ? 'Mais rápido' : ''}</span></div>`; }).join('')}
-      <div class="sub" style="font-size:12px;margin-top:10px">Em verde, os quilômetros do seu melhor ${esc(C.label)} dentro deste treino.</div></div></div>`;
+      ${rows.map((x, i) => { const w = 35 + 65 * (slowest === fast2 ? 1 : (slowest - x.pace) / (slowest - fast2)); const on = !x.part && i + 1 > a && i < b + .001;
+        return `<div class="spl ${on ? 'on' : ''}"><span class="km">${x.km}</span><span class="pc">${mmss(x.pace)}</span><span class="bar" style="width:${w.toFixed(0)}%"></span><span class="tg">${!x.part && x.pace === fastest ? 'Melhor km' : ''}</span></div>`; }).join('')}
+      <div class="sub" style="font-size:12px;margin-top:10px">Em verde, os quilômetros do seu melhor ${esc(C.short)} dentro deste treino. O último trecho é parcial.</div></div></div>`;
   }
   const how = r.source === 'gps' ? (ev.checks || []).filter(c => c.ok).map(c => `<div class="vchk"><i>${CK}</i>${esc(c.name)}</div>`).join('')
     : r.source === 'chip' ? `<div class="vchk"><i>${CK}</i>Conferido na cronometragem oficial${r.event ? ' · ' + esc(r.event) : ''}${r.bib ? ' · peito ' + esc(r.bib) : ''}</div>`
