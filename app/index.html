@@ -1020,7 +1020,7 @@ async function drawTrophies(best, all){
 function openTrophy(id){
   const t = TROPHIES.find(x => x.id === id); if (!t) return; const on = troCtx && t.ok(troCtx);
   openSheet(`<div class="grab"></div><div class="tro-big ${on ? '' : 'off'}">${hexSvg(on ? t.tier : 'off', 'big' + t.id)}<b>${t.t}</b></div>
-    <div class="disp" style="font-size:26px;text-align:center;margin-top:14px">${t.n}</div><p class="sub" style="text-align:center;font-size:16px;margin:6px 0 0">${on ? 'Conquistado! ' : ''}${t.d}</p>
+    <div class="disp" style="font-size:26px;text-align:center;margin-top:14px">${t.n}</div>${on ? '<p style="text-align:center;font-size:16px;margin:6px 0 0;color:var(--lime);font-weight:700">Troféu conquistado</p><p class="sub" style="text-align:center;font-size:14px;margin:4px 0 0">Regra: ' + t.d + '</p>' : '<p class="sub" style="text-align:center;font-size:16px;margin:6px 0 0">' + t.d + '</p>'}
     ${on ? '' : '<p class="sub" style="text-align:center;font-size:14px;margin-top:10px">Continue enviando suas corridas para desbloquear.</p>'}
     <button class="btn" ${on ? 'data-close' : 'data-go="send"'} style="margin-top:22px">${on ? 'Fechar' : 'Enviar uma corrida'}</button>${on ? '' : '<button class="ghost" data-close>Fechar</button>'}`);
 }
