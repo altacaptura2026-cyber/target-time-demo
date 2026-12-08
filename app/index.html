@@ -399,6 +399,23 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 .wl-slide.hero .wl-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.75) 78%,#000 100%)}
 .wl-slide.hero .wl-copy{font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1.12;padding-bottom:4px}
 .wl-slide.hero .wl-copy small{display:block;font-size:16px;font-weight:500;color:#E5E5E5;letter-spacing:0;margin-top:10px;line-height:1.4}
+
+/* ===== cartão da primeira corrida ===== */
+.fr-ov{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s}
+.fr-ov.on{opacity:1;pointer-events:auto}
+.fr{width:100%;max-width:420px;background:#141414;border-radius:24px;overflow:hidden;transform:translateY(24px) scale(.98);transition:transform .3s cubic-bezier(.2,.9,.25,1.1)}
+.fr-ov.on .fr{transform:none}
+.fr-top{position:relative;height:210px;display:grid;grid-template-columns:42% 58%}
+.fr-topo{background:#D4F542;position:relative;overflow:hidden}
+.fr-topo svg.tp{position:absolute;inset:0;width:100%;height:100%}
+.fr-ph{background:#222 url('hero-socio.jpg') 46% 18%/cover no-repeat}
+.fr-watch{position:absolute;left:12%;top:50%;transform:translateY(-50%);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
+.fr-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#000;color:var(--lime);display:flex;align-items:center;justify-content:center}
+.fr-b{padding:22px 24px 24px}
+.fr-b h3{font-size:30px;line-height:1.12;font-weight:500;letter-spacing:-.6px;margin:0 0 10px}
+.fr-b p{font-size:16px;line-height:1.5;color:#D6D6D6;margin:0 0 20px}
+.fr-b .btn{height:56px}
+.fr-b .sec{width:100%;height:56px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #4A5A20;color:var(--lime);font-weight:800;font-size:17px;margin-top:12px}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -527,6 +544,8 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 
 <div class="wsheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheet-in"></div></div>
 
+<div class="fr-ov" id="fr-ov" role="dialog" aria-modal="true" aria-labelledby="fr-t"><div class="fr"><div class="fr-top"><div class="fr-topo"><svg class="tp" viewBox="0 0 200 210" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.4"><path d="M-10 20 C 40 5, 70 50, 120 30 S 190 10, 220 35"/><path d="M-10 46 C 40 31, 70 76, 120 56 S 190 36, 220 61"/><path d="M-10 72 C 40 57, 70 102, 120 82 S 190 62, 220 87"/><path d="M-10 98 C 40 83, 70 128, 120 108 S 190 88, 220 113"/><path d="M-10 124 C 40 109, 70 154, 120 134 S 190 114, 220 139"/><path d="M-10 150 C 40 135, 70 180, 120 160 S 190 140, 220 165"/><path d="M-10 176 C 40 161, 70 206, 120 186 S 190 166, 220 191"/><path d="M-10 202 C 40 187, 70 232, 120 212 S 190 192, 220 217"/></g></svg></div><div class="fr-ph"></div><div class="fr-watch"><svg width="132" height="182" viewBox="0 0 160 220" aria-hidden="true"><defs><linearGradient id="gst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6680"/><stop offset=".45" stop-color="#262f47"/><stop offset="1" stop-color="#4a5470"/></linearGradient><linearGradient id="gsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2338"/><stop offset="1" stop-color="#10172a"/></linearGradient><radialGradient id="gsc" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#101829"/><stop offset="1" stop-color="#03050a"/></radialGradient></defs><path d="M52 0h56l-4 52H56z" fill="url(#gsp)"/><path d="M56 168h48l4 52H52z" fill="url(#gsp)"/><g fill="#0c1222" opacity=".8"><rect x="66" y="8" width="28" height="4" rx="2"/><rect x="66" y="20" width="28" height="4" rx="2"/><rect x="66" y="196" width="28" height="4" rx="2"/><rect x="66" y="208" width="28" height="4" rx="2"/></g><rect x="7" y="78" width="9" height="16" rx="3" fill="#39435e"/><rect x="5" y="102" width="11" height="16" rx="3" fill="#39435e"/><rect x="7" y="126" width="9" height="16" rx="3" fill="#39435e"/><rect x="144" y="84" width="10" height="18" rx="3" fill="#D4F542"/><rect x="144" y="118" width="9" height="16" rx="3" fill="#39435e"/><circle cx="80" cy="110" r="70" fill="url(#gst)"/><circle cx="80" cy="110" r="66" fill="#121a2c"/><g stroke="#ffffff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"><path d="M80 44v7" transform="rotate(0 80 110)"/><path d="M80 44v3" transform="rotate(6 80 110)"/><path d="M80 44v3" transform="rotate(12 80 110)"/><path d="M80 44v3" transform="rotate(18 80 110)"/><path d="M80 44v3" transform="rotate(24 80 110)"/><path d="M80 44v7" transform="rotate(30 80 110)"/><path d="M80 44v3" transform="rotate(36 80 110)"/><path d="M80 44v3" transform="rotate(42 80 110)"/><path d="M80 44v3" transform="rotate(48 80 110)"/><path d="M80 44v3" transform="rotate(54 80 110)"/><path d="M80 44v7" transform="rotate(60 80 110)"/><path d="M80 44v3" transform="rotate(66 80 110)"/><path d="M80 44v3" transform="rotate(72 80 110)"/><path d="M80 44v3" transform="rotate(78 80 110)"/><path d="M80 44v3" transform="rotate(84 80 110)"/><path d="M80 44v7" transform="rotate(90 80 110)"/><path d="M80 44v3" transform="rotate(96 80 110)"/><path d="M80 44v3" transform="rotate(102 80 110)"/><path d="M80 44v3" transform="rotate(108 80 110)"/><path d="M80 44v3" transform="rotate(114 80 110)"/><path d="M80 44v7" transform="rotate(120 80 110)"/><path d="M80 44v3" transform="rotate(126 80 110)"/><path d="M80 44v3" transform="rotate(132 80 110)"/><path d="M80 44v3" transform="rotate(138 80 110)"/><path d="M80 44v3" transform="rotate(144 80 110)"/><path d="M80 44v7" transform="rotate(150 80 110)"/><path d="M80 44v3" transform="rotate(156 80 110)"/><path d="M80 44v3" transform="rotate(162 80 110)"/><path d="M80 44v3" transform="rotate(168 80 110)"/><path d="M80 44v3" transform="rotate(174 80 110)"/><path d="M80 44v7" transform="rotate(180 80 110)"/><path d="M80 44v3" transform="rotate(186 80 110)"/><path d="M80 44v3" transform="rotate(192 80 110)"/><path d="M80 44v3" transform="rotate(198 80 110)"/><path d="M80 44v3" transform="rotate(204 80 110)"/><path d="M80 44v7" transform="rotate(210 80 110)"/><path d="M80 44v3" transform="rotate(216 80 110)"/><path d="M80 44v3" transform="rotate(222 80 110)"/><path d="M80 44v3" transform="rotate(228 80 110)"/><path d="M80 44v3" transform="rotate(234 80 110)"/><path d="M80 44v7" transform="rotate(240 80 110)"/><path d="M80 44v3" transform="rotate(246 80 110)"/><path d="M80 44v3" transform="rotate(252 80 110)"/><path d="M80 44v3" transform="rotate(258 80 110)"/><path d="M80 44v3" transform="rotate(264 80 110)"/><path d="M80 44v7" transform="rotate(270 80 110)"/><path d="M80 44v3" transform="rotate(276 80 110)"/><path d="M80 44v3" transform="rotate(282 80 110)"/><path d="M80 44v3" transform="rotate(288 80 110)"/><path d="M80 44v3" transform="rotate(294 80 110)"/><path d="M80 44v7" transform="rotate(300 80 110)"/><path d="M80 44v3" transform="rotate(306 80 110)"/><path d="M80 44v3" transform="rotate(312 80 110)"/><path d="M80 44v3" transform="rotate(318 80 110)"/><path d="M80 44v3" transform="rotate(324 80 110)"/><path d="M80 44v7" transform="rotate(330 80 110)"/><path d="M80 44v3" transform="rotate(336 80 110)"/><path d="M80 44v3" transform="rotate(342 80 110)"/><path d="M80 44v3" transform="rotate(348 80 110)"/><path d="M80 44v3" transform="rotate(354 80 110)"/></g><circle cx="80" cy="110" r="54" fill="url(#gsc)" stroke="#000" stroke-width="2"/><circle cx="80" cy="110" r="50" fill="none" stroke="#ffffff10" stroke-width="4"/><circle cx="80" cy="110" r="50" fill="none" stroke="#D4F542" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="96 100" transform="rotate(-90 80 110)" /><text x="80" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7.5" letter-spacing=".8" fill="#8E9AB8">RECORDE 5K</text><text x="80" y="119" text-anchor="middle" font-family="Archivo,sans-serif" font-style="italic" font-weight="900" font-size="27" fill="#F5F3EE" >21:08</text><line x1="54" y1="127" x2="106" y2="127" stroke="#ffffff1f"/><text x="64" y="140" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="9" fill="#D4F542">4:51</text><text x="64" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.5" fill="#8E9AB8">/km</text><text x="96" y="140" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="9" fill="#FF7A7A">168</text><text x="96" y="148" text-anchor="middle" font-family="Inter,sans-serif" font-size="5.5" fill="#8E9AB8">bpm</text><circle cx="80" cy="76" r="2" fill="#D4F542" /></svg></div><button class="fr-x" id="fr-x" aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="fr-b"><h3 id="fr-t">Envie a sua primeira corrida</h3><p>Corra com o relógio que você já usa, exporte o treino em GPX e mande aqui. Em segundos o seu tempo é conferido pelo GPS e entra no ranking de {CITY}.</p><button class="btn" id="fr-go">Enviar minha corrida</button><button class="sec" id="fr-how">Como conectar o meu relógio</button></div></div></div>
 <nav id="nav" aria-label="Menu">
   <button data-go="rank" id="n-rank"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-go="routes" id="n-routes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg>Percursos</button>
@@ -631,6 +650,7 @@ async function loadMe(){
   const { data: { user } } = await sb.auth.getUser(); me = user;
   if (!me) { go('welcome'); return; }
   if (pushOk() && Notification.permission === 'granted') enablePush(false).catch(() => {});
+  setTimeout(() => { if (profile && cur === 'rank') firstRunCard(false); }, 1200);
   const [{ data: p }, { data: bx }, { data: co }] = await Promise.all([
     sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
     sb.from('boxes').select('*').order('name'),
@@ -681,10 +701,27 @@ document.addEventListener('submit', async e => {
     const row = { name, city, box_id: box || null, ...(avatar_url ? { avatar_url } : {}), ...(profile ? {} : { sports: ob.sports, sex: ob.sex, goals: ob.goals, level: ob.level, terms_accepted_at: new Date().toISOString() }) }, had = !!profile;
     const { error } = had ? await sb.from('profiles').update(row).eq('id', me.id) : await sb.from('profiles').insert({ id: me.id, ...row });
     if (error) throw error;
-    if (!had) { ob.city = city; obGo(ob.i + 1); return; }
+    if (!had) { ob.city = city; ob.name = name; obGo(ob.i + 1); return; }
     closeSheet(); await loadMe(); toast('Perfil salvo');
   } catch (er) { err.textContent = 'Não foi possível salvar: ' + er.message; }
 });
+
+/* ---------- cartão da primeira corrida ---------- */
+async function firstRunCard(force){
+  try { if (!profile || localStorage.getItem('tt-fr-' + me.id)) return; } catch(_) {}
+  const { count } = await sb.from('results').select('id', { count:'exact', head:true }).eq('user_id', me.id);
+  if (count) return;
+  $('#fr-city').textContent = profile.city || 'sua cidade';
+  setTimeout(() => $('#fr-ov').classList.add('on'), force ? 400 : 900);
+}
+function closeFirstRun(){ $('#fr-ov').classList.remove('on'); try { localStorage.setItem('tt-fr-' + me.id, '1'); } catch(_) {} }
+document.addEventListener('click', e => {
+  const t = e.target.closest('#fr-x,#fr-go,#fr-how,#fr-ov'); if (!t) return;
+  if (t.id === 'fr-ov' && e.target !== t) return;
+  closeFirstRun();
+  if (t.id === 'fr-go' || t.id === 'fr-how') { sendMode = 'run'; go('send'); if (t.id === 'fr-how') setTimeout(() => { const d = document.querySelector('#send-body details'); if (d) { d.open = true; d.scrollIntoView({ behavior:'smooth', block:'center' }); } }, 400); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#fr-ov')?.classList.contains('on')) closeFirstRun(); });
 
 /* ---------- notificações no celular ---------- */
 const VAPID_PUB = 'BLYgvnWxwqMmRBX4HLsNncqMfcPvTxLbwJXtgbIhqBkHZdCnruTETmhxYi9l9K_DbEp4bZV6MESiSFFUrrgLKLU';
@@ -715,7 +752,7 @@ const OB_SPORTS = [{"id": "corrida", "t": "Corrida de rua", "ic": "<svg viewBox=
 const OB_STEPS = ['sports','sex','goals','level','perfil','priv','watch','notif','email','friends','pro','hello'];
 const ob = { i: 0, sports: ['corrida'], sex: null, goals: [], level: null, city: '' };
 function obStart(){ ob.i = 0; go('onb'); obGo(0); }
-window.ttPreview = { onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome') };
+window.ttPreview = { onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on') };
 function obGo(i){
   ob.i = Math.max(0, Math.min(OB_STEPS.length - 1, i)); const st = OB_STEPS[ob.i], body = $('#onb-body'), nx = $('#ob-next');
   const saved = ob.i > OB_STEPS.indexOf('perfil');
@@ -755,7 +792,7 @@ function obGo(i){
     <div class="plist"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Previsão do seu tempo no 5K, 10K e 21K</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Coach do próximo alvo: o ritmo exato para passar quem está à sua frente</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></svg><span>Análise de ritmo por quilômetro em cada corrida</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg><span>Desafios patrocinados exclusivos, com prêmios</span></div><div><span style="width:26px"></span><span>E mais!</span></div></div>
     <p class="ob-note" style="text-align:center">Quem entrar na lista agora é avisado primeiro e ganha condição especial no lançamento.</p>`;
     nx.textContent = 'Quero ser avisado'; }
-  if (st === 'hello') { body.innerHTML = `<div class="ob-hello" style="background-image:url('hero-socio.jpg');background-position:47% 25%"></div><div class="ob-hello-t"><h2>Bem-vindo ao time</h2><p>Agora você faz parte do ranking de ${esc(ob.city || 'sua cidade')}. Cada corrida validada te deixa mais perto do topo.</p></div>`; nx.textContent = 'Vamos lá'; }
+  if (st === 'hello') { body.innerHTML = `<div class="ob-hello" style="background-image:url('hero-socio.jpg');background-position:47% 25%"></div><div class="ob-hello-t"><h2>Boas-vindas, ${esc((ob.name || '').split(' ')[0] || 'atleta')}!</h2><p>Está tudo pronto. Envie suas corridas, dispute o ranking de ${esc(ob.city || 'sua cidade')}, some pontos para a sua equipe e, acima de tudo, divirta-se!</p></div>`; nx.textContent = 'OK'; }
   obCheck();
 }
 function obCheck(){ const st = OB_STEPS[ob.i]; $('#ob-next').disabled = (st === 'sports' && !ob.sports.length) || (st === 'sex' && !ob.sex) || (st === 'level' && !ob.level); }
@@ -765,7 +802,7 @@ document.addEventListener('click', async e => {
   if (t.id === 'ob-alt' || t.dataset.obskip) { obGo(ob.i + 1); return; }
   if (t.id === 'ob-next') { const st = OB_STEPS[ob.i];
     if (st === 'perfil') { $('#f-prof').requestSubmit(); return; }
-    if (st === 'hello') { t.disabled = true; await loadMe(); toast('Bem-vindo ao Target Time!'); t.disabled = false; if (ob.goSend) { sendMode = 'run'; go('send'); } return; }
+    if (st === 'hello') { t.disabled = true; await loadMe(); t.disabled = false; if (ob.goSend) { sendMode = 'run'; go('send'); } else firstRunCard(true); return; }
     if (st === 'watch') ob.goSend = true;
     if (st === 'notif') { let r = 'error'; try { r = await enablePush(true); } catch(_) {} if (r === 'granted') toast('Notificações ativadas'); else if (pushHelp(r)) toast(pushHelp(r), r !== 'unsupported'); }
     if (st === 'email') await sb.from('profiles').update({ email_opt_in: true }).eq('id', me.id);
