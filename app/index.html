@@ -836,7 +836,7 @@ const OB_SPORTS = [{"id": "corrida", "t": "Corrida de rua", "ic": "<svg viewBox=
 const OB_STEPS = ['sports','sex','goals','level','perfil','priv','watch','notif','email','friends','pro','hello'];
 const ob = { i: 0, sports: ['corrida'], sex: null, goals: [], level: null, city: '' };
 function obStart(){ ob.i = 0; go('onb'); obGo(0); }
-window.ttPreview = { onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on') };
+window.ttPreview = { onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on'), athlete: uid => openAthlete(uid, true) };
 function obGo(i){
   ob.i = Math.max(0, Math.min(OB_STEPS.length - 1, i)); const st = OB_STEPS[ob.i], body = $('#onb-body'), nx = $('#ob-next');
   const saved = ob.i > OB_STEPS.indexOf('perfil');
@@ -943,8 +943,8 @@ async function drawRank(){
     : `<div class="card empty">Ninguém no ranking ainda.<br>Seja o primeiro: envie seu tempo e garanta o topo.</div>`;
 }
 let athFrom = 'rank';
-async function openAthlete(uid){
-  closeSheet(); if (uid === me.id) { go('prof'); return; }
+async function openAthlete(uid, force){
+  closeSheet(); if (uid === me.id && !force) { go('prof'); return; }
   if (cur !== 'ath' && cur !== 'act') athFrom = cur; go('ath');
   const body = $('#ath-body');
   body.innerHTML = `<div class="ath-top"><span class="sk" style="width:112px;height:112px;border-radius:50%"></span><span class="sk" style="width:60%;height:24px;margin-top:16px"></span><span class="sk" style="width:40%;height:14px;margin-top:10px"></span></div><span class="sk" style="height:84px;margin-top:20px;border-radius:20px"></span>${spinner}`;
