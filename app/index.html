@@ -476,6 +476,15 @@ nav svg{stroke-width:1.8}
 .tro-big.off b{color:#6A6A6A}
 @keyframes troPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}70%{transform:scale(1.06) rotate(2deg)}100%{transform:none;opacity:1}}
 .wsheet .tro-big:not(.off){animation:troPop .55s cubic-bezier(.2,.9,.3,1.2)}
+
+/* ===== ficha do atleta ===== */
+#s-ath.on{animation:actIn .34s cubic-bezier(.2,.8,.2,1)}
+.ath-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:22px}
+.ath-top .av{width:112px;height:112px;border-radius:50%;font-size:36px;background:#1E1E1E;box-shadow:0 0 0 3px #000,0 0 0 5px var(--lime)}
+.ath-top .h2{font-size:28px;margin-top:16px}
+.ath-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;background:#161616;border-radius:20px;padding:16px 8px}
+.ath-st div{text-align:center}.ath-st div+div{border-left:1px solid #262626}
+.ath-st b{display:block;font-size:24px;font-weight:800}.ath-st span{font-size:12px;color:var(--mut);font-weight:600}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -545,6 +554,13 @@ nav svg{stroke-width:1.8}
     <div id="list" style="display:flex;flex-direction:column;gap:2px;margin:0 18px"></div>
   </div>
   <div id="v-feed" class="bleed" style="display:none;flex-direction:column;margin-top:10px"></div>
+</section>
+
+<!-- ATLETA -->
+<section class="scr" id="s-ath">
+  <div class="hdr"><div class="l"><button class="rb" id="ath-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div class="t">Atleta</div><div class="r"></div></div>
+  <div class="sep bleed"></div>
+  <div id="ath-body"></div>
 </section>
 
 <!-- CORRIDA -->
@@ -926,14 +942,31 @@ async function drawRank(){
     return `<button class="row ${i<3?'top3':''} ${you?'you':''}" data-ath="${r.user_id}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div class="av" ${you?'style="background:var(--lime);color:var(--bg)"':''}>${avIn(r.name, r.avatar_url)}</div><div style="flex:1"><div style="font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}${you?' <span class="lime" style="font-size:12px">(você)</span>':''}</div><div class="ver">${lvBadge(r.level)} · ${esc(srcLabel(r))}${r.box_name ? ' · ' + esc(r.box_name) : ''}</div></div><div class="tm">${fmt(r.time_s)}</div></button>`; }).join('')
     : `<div class="card empty">Ninguém no ranking ainda.<br>Seja o primeiro: envie seu tempo e garanta o topo.</div>`;
 }
+let athFrom = 'rank';
 async function openAthlete(uid){
-  openSheet('<div class="grab"></div>' + spinner);
-  const [{ data: p }, { data: rs }] = await Promise.all([sb.from('profiles').select('name, city, box_id, avatar_url').eq('id', uid).single(), sb.from('leaderboard').select('*').eq('user_id', uid)]);
-  if (!p) { openSheet('<div class="grab"></div><div class="empty">Atleta não encontrado.</div>'); return; }
-  const bx = boxes.find(b => b.id === p.box_id);
-  openSheet(`<div class="grab"></div><div style="display:flex;align-items:center;gap:14px"><div class="av" style="width:60px;height:60px;font-size:20px">${avIn(p.name, p.avatar_url)}</div><div><div style="font-weight:700;font-size:20px">${esc(p.name)}</div><div class="sub">${esc(p.city)}${bx ? ' · ' + esc(bx.name) : ''}</div></div></div>
-  <div class="grp"><h4>Recordes no ranking</h4><div class="list">${(rs||[]).length ? rs.map(r => `<div class="li"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label}</div><div class="ver">${lvBadge(r.level)} · ${esc(srcLabel(r))}</div></div><div class="tm">${fmt(r.time_s)}</div></div>`).join('') : '<div class="li sub">Sem tempos no ranking.</div>'}</div></div>
-  <button class="ghost" data-close style="margin-top:8px">Fechar</button>`);
+  closeSheet(); if (uid === me.id) { go('prof'); return; }
+  if (cur !== 'ath' && cur !== 'act') athFrom = cur; go('ath');
+  const body = $('#ath-body');
+  body.innerHTML = `<div class="ath-top"><span class="sk" style="width:112px;height:112px;border-radius:50%"></span><span class="sk" style="width:60%;height:24px;margin-top:16px"></span><span class="sk" style="width:40%;height:14px;margin-top:10px"></span></div><span class="sk" style="height:84px;margin-top:20px;border-radius:20px"></span>${spinner}`;
+  const [{ data: p }, { data: rs }, { data: all }] = await Promise.all([
+    sb.from('profiles').select('name, city, box_id, avatar_url').eq('id', uid).maybeSingle(),
+    sb.from('leaderboard').select('*').eq('user_id', uid),
+    sb.from('results').select('id, category, time_s, level, source, status, created_at, evidence').eq('user_id', uid).eq('status', 'aprovado').neq('level', 'pessoal').order('created_at', { ascending:false }).limit(40)]);
+  if (cur !== 'ath') return;
+  if (!p) { body.innerHTML = '<div class="card empty" style="margin-top:20px">Atleta não encontrado.</div>'; return; }
+  const bx = boxes.find(b => b.id === p.box_id), best = rs || [], runs = new Set((all || []).map(r => r.evidence?.hash || r.id)).size;
+  const pos = await Promise.all(best.map(r => sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category', r.category).eq('city', r.city).lt('time_s', r.time_s).then(x => (x.count || 0) + 1)));
+  if (cur !== 'ath') return;
+  best.forEach((r, i) => r._pos = pos[i]);
+  const med = ['#F5C842','#C9D3E6','#E0A96D'];
+  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}</div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div></div>
+    <div class="ath-st"><div><b>${best.length}</b><span>Recordes</span></div><div><b>${runs}</b><span>Corridas</span></div><div><b>${pos.length ? '#' + Math.min(...pos) : '–'}</b><span>Melhor posição</span></div></div>
+    <div class="act-sec"><h4>Recordes</h4><div class="card" style="padding:4px 18px">${best.length ? best.sort((a, b) => (catOf(a.category).km || 99) - (catOf(b.category).km || 99)).map((r, i) => { const ps = r._pos;
+      return `<button class="recrow" data-act="${r.result_id}" style="width:100%;text-align:left"><span class="recmed" style="background:${ps <= 3 ? med[ps - 1] : '#2A2A2A'};color:${ps <= 3 ? '#0B1120' : 'var(--ink)'}">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">${esc(catOf(r.category).label)}</b><span class="sub" style="display:block;font-size:14px">#${ps} em ${esc(r.city)} · ${lvBadge(r.level)}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`; }).join('') : '<div class="sub" style="padding:14px 0">Ainda sem tempos no ranking.</div>'}</div></div>
+    <div class="act-sec"><h4>Troféus</h4><div class="card" style="padding:16px"><div class="tgrid" id="ath-tro" style="margin-top:0"></div></div></div>
+    <div class="act-sec"><h4>Últimas corridas</h4><div class="list">${(all || []).slice(0, 8).map(r => `<div class="li" data-act="${r.id}" role="button" tabindex="0" style="cursor:pointer"><div style="flex:1"><div style="font-weight:600">${esc(catOf(r.category).label)}</div><div class="ver">${lvBadge(r.level)} · ${ago(r.created_at)}</div></div><div class="tm">${fmt(r.time_s)}</div></div>`).join('') || '<div class="li sub">Nenhuma corrida validada ainda.</div>'}</div></div>
+    <div style="height:30px"></div>`;
+  drawTrophies(best, all, { uid, scr: 'ath', box: '#ath-tro', count: null, earnedOnly: true, team: p.box_id });
 }
 function openTrust(){
   openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Como validamos os tempos</div><p class="sub">Só entram no ranking tempos com prova.</p>
@@ -998,8 +1031,9 @@ const TROPHIES = [
   { id:'kudos', t:'10<br>KUDOS', n:'Inspirador', d:'Receba 10 kudos nas suas corridas.', tier:'bronze', ok: c => c.kudos >= 10 },
   { id:'five', t:'5X', n:'Constância', d:'Valide 5 corridas.', tier:'lima', ok: c => c.runs >= 5 }];
 let troCtx = null;
-async function drawTrophies(best, all){
-  const box = $('#p-tro'); if (!box) return;
+async function drawTrophies(best, all, o = {}){
+  const uid = o.uid || me.id, scr = o.scr || 'prof', boxSel = o.box || '#p-tro', cntSel = o.count || '#tro-n', earnedOnly = !!o.earnedOnly;
+  const box = $(boxSel); if (!box) return;
   box.innerHTML = Array(8).fill('<div class="tro"><span class="sk" style="width:60px;height:66px;border-radius:14px"></span><span class="sk" style="width:54px;height:10px"></span></div>').join('');
   const b = id => (best || []).find(r => r.category === id)?.time_s;
   const valid = (all || []).filter(r => r.status === 'aprovado' && r.level !== 'pessoal');
@@ -1007,15 +1041,17 @@ async function drawTrophies(best, all){
   const posQ = (best || []).filter(r => r.city).map(r => sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category', r.category).eq('city', r.city).lt('time_s', r.time_s).then(x => (x.count || 0) + 1));
   const [poss, { data: rl }, { data: cm }, kq] = await Promise.all([Promise.all(posQ),
     sb.from('route_leaderboard').select('route_id, user_id, time_s'),
-    sb.from('challenge_members').select('completed_at').eq('user_id', me.id).not('completed_at', 'is', null),
-    sb.from('kudos').select('result_id, results!inner(user_id)', { count:'exact', head:true }).eq('results.user_id', me.id)]);
-  const kings = [...new Set((rl || []).map(x => x.route_id))].filter(rid => { const l = (rl || []).filter(x => x.route_id === rid).sort((a, c) => a.time_s - c.time_s); return l[0]?.user_id === me.id; }).length;
-  troCtx = { valid: valid.length, runs, b5: b('5k'), b10: b('10k'), b21: b('21k'), bestPos: poss.length ? Math.min(...poss) : null, kings, chalDone: (cm || []).length, team: profile.box_id, kudos: kq.count || 0 };
-  if (cur !== 'prof') return;
+    sb.from('challenge_members').select('completed_at').eq('user_id', uid).not('completed_at', 'is', null),
+    sb.from('kudos').select('result_id, results!inner(user_id)', { count:'exact', head:true }).eq('results.user_id', uid)]);
+  const kings = [...new Set((rl || []).map(x => x.route_id))].filter(rid => { const l = (rl || []).filter(x => x.route_id === rid).sort((a, c) => a.time_s - c.time_s); return l[0]?.user_id === uid; }).length;
+  troCtx = { valid: valid.length, runs, b5: b('5k'), b10: b('10k'), b21: b('21k'), bestPos: poss.length ? Math.min(...poss) : null, kings, chalDone: (cm || []).length, team: o.uid ? o.team : profile.box_id, kudos: kq.count || 0 };
+  if (cur !== scr) return;
   const got = TROPHIES.filter(t => t.ok(troCtx)).length;
-  $('#tro-n').textContent = got + ' de ' + TROPHIES.length;
+  if ($(cntSel)) $(cntSel).textContent = got + ' de ' + TROPHIES.length;
   const LK = '<span class="lk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
-  box.innerHTML = TROPHIES.map(t => { const on = t.ok(troCtx); return `<button class="tro ${on ? '' : 'off'}" data-tro="${t.id}" aria-label="${t.n}${on ? ', conquistado' : ', bloqueado'}"><span class="hx">${hexSvg(on ? t.tier : 'off', t.id)}<b>${t.t}</b>${on ? '' : LK}</span><small>${t.n}</small></button>`; }).join('');
+  const list = earnedOnly ? TROPHIES.filter(t => t.ok(troCtx)) : TROPHIES;
+  if (earnedOnly && !list.length) { box.innerHTML = '<div class="sub" style="grid-column:1/-1;font-size:14px">Nenhum troféu ainda.</div>'; return; }
+  box.innerHTML = list.map(t => { const on = t.ok(troCtx); return `<button class="tro ${on ? '' : 'off'}" data-tro="${t.id}" aria-label="${t.n}${on ? ', conquistado' : ', bloqueado'}"><span class="hx">${hexSvg(on ? t.tier : 'off', t.id)}<b>${t.t}</b>${on ? '' : LK}</span><small>${t.n}</small></button>`; }).join('');
 }
 function openTrophy(id){
   const t = TROPHIES.find(x => x.id === id); if (!t) return; const on = troCtx && t.ok(troCtx);
@@ -1459,6 +1495,7 @@ document.addEventListener('click', async e => {
   if (el = q('[data-act]')) { openAct(el.dataset.act); return; }
   if (el = q('[data-tro]')) { openTrophy(el.dataset.tro); return; }
   if (q('#act-back')) { go(actFrom || 'rank'); return; }
+  if (q('#ath-back')) { go(athFrom || 'rank'); return; }
   if (q('#act-share') || q('#act-story')) { if (actStory) openStory(actStory); return; }
   if (el = q('[data-ctab]')) { ctab = el.dataset.ctab; drawChal(); return; }
   if (el = q('[data-ptab]')) { ptab = el.dataset.ptab; drawProf(); return; }
