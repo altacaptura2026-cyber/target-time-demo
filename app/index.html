@@ -460,6 +460,22 @@ nav svg{stroke-width:1.8}
 .me > .ringic svg.r{width:58px;height:58px}
 .me > div:nth-child(2){flex:1;min-width:0}
 .me > div:nth-child(2) > div:first-child{color:var(--mut);font-size:13px;font-weight:600}
+
+/* ===== troféus ===== */
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin-top:14px}
+.tro{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.tro .hx{width:66px;height:72px;position:relative;display:flex;align-items:center;justify-content:center}
+.tro .hx svg.s{position:absolute;inset:0;width:100%;height:100%}
+.tro .hx b{position:relative;font:italic 900 15px Archivo,sans-serif;letter-spacing:-.4px;line-height:.95;text-align:center;color:#0B1120}
+.tro small{font-size:11px;line-height:1.25;color:#D0D0D0;font-weight:600;max-width:76px}
+.tro.off .hx b{color:#6A6A6A}.tro.off small{color:#7A7A7A}
+.tro.off .lk{position:absolute;bottom:2px;right:6px;width:20px;height:20px;border-radius:50%;background:#2A2A2A;display:flex;align-items:center;justify-content:center}
+.tro-big{width:132px;height:144px;margin:8px auto 0;position:relative;display:flex;align-items:center;justify-content:center}
+.tro-big svg.s{position:absolute;inset:0;width:100%;height:100%}
+.tro-big b{position:relative;font:italic 900 30px Archivo,sans-serif;color:#0B1120;line-height:.95;text-align:center}
+.tro-big.off b{color:#6A6A6A}
+@keyframes troPop{0%{transform:scale(.6) rotate(-8deg);opacity:0}70%{transform:scale(1.06) rotate(2deg)}100%{transform:none;opacity:1}}
+.wsheet .tro-big:not(.off){animation:troPop .55s cubic-bezier(.2,.9,.3,1.2)}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -572,6 +588,7 @@ nav svg{stroke-width:1.8}
     <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Este mês</span><span class="sub" style="font-size:14px">Corrida</span></div><div class="sr" id="p-month"><div><span>Distância</span><b>–</b></div><div><span>Corridas</span><b>–</b></div><div><span>Tempo</span><b>–</b></div></div><div class="sub" style="font-size:13px;margin-top:18px">Últimas 12 semanas</div><div id="p-chart"></div></div>
     <div class="card" style="padding:18px 18px 8px"><div class="h3" style="font-size:20px">Previsões de desempenho</div><div class="sub" style="font-size:14px;margin-top:2px">Seu tempo projetado para a próxima prova</div><div id="p-pred" style="margin-top:6px"></div></div>
     <div class="card" style="padding:18px 18px 8px"><div class="h3" style="font-size:20px">Melhores marcas</div><div id="p-best" style="margin-top:6px"></div></div>
+    <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Coleção de troféus</span><span class="sub" id="tro-n" style="font-size:14px"></span></div><div class="tgrid" id="p-tro"></div></div>
     <div class="tiles" id="p-stats"><div class="tile"><b>–</b><span>Recordes</span></div><div class="tile"><b>–</b><span>Percursos</span></div><div class="tile"><b>–</b><span>Desafios</span></div></div>
   </div>
   <div id="pt-ativ" style="display:none;flex-direction:column">
@@ -960,6 +977,54 @@ async function drawFeed(){
   });
 })();
 
+/* ---------- troféus ---------- */
+const TIERS = { ouro: ['#FFE07A','#E2A92B','#B07A12'], prata: ['#F1F4FA','#B9C3D6','#7D8AA3'], bronze: ['#F3C79A','#C98545','#8F5520'], lima: ['#ECFF9A','#D4F542','#9DBF1C'], off: ['#2E2E2E','#262626','#3A3A3A'] };
+const hexSvg = (tier, id) => { const c = TIERS[tier]; return `<svg class="s" viewBox="0 0 66 72" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="M33 2l29 16.5v35L33 70 4 53.5v-35z" fill="url(#g${id})" stroke="${tier === 'off' ? '#3A3A3A' : 'rgba(255,255,255,.55)'}" stroke-width="2"/><path d="M33 9l23 13v28L33 63 10 50V22z" fill="none" stroke="${tier === 'off' ? '#333' : 'rgba(0,0,0,.18)'}" stroke-width="1.5"/></svg>`; };
+const TROPHIES = [
+  { id:'first', t:'1º', n:'Primeira corrida', d:'Envie a sua primeira corrida validada.', tier:'lima', ok: c => c.valid > 0 },
+  { id:'s30', t:'SUB<br>30', n:'Sub-30 no 5K', d:'Feche 5 km abaixo de 30 minutos.', tier:'bronze', ok: c => c.b5 && c.b5 < 1800 },
+  { id:'s25', t:'SUB<br>25', n:'Sub-25 no 5K', d:'Feche 5 km abaixo de 25 minutos.', tier:'prata', ok: c => c.b5 && c.b5 < 1500 },
+  { id:'s20', t:'SUB<br>20', n:'Sub-20 no 5K', d:'Feche 5 km abaixo de 20 minutos.', tier:'ouro', ok: c => c.b5 && c.b5 < 1200 },
+  { id:'t60', t:'10K<br>SUB 1H', n:'Sub-1h no 10K', d:'Feche 10 km abaixo de 1 hora.', tier:'bronze', ok: c => c.b10 && c.b10 < 3600 },
+  { id:'t50', t:'10K<br>SUB 50', n:'Sub-50 no 10K', d:'Feche 10 km abaixo de 50 minutos.', tier:'prata', ok: c => c.b10 && c.b10 < 3000 },
+  { id:'half', t:'21K', n:'Meia maratona', d:'Complete uma meia maratona validada.', tier:'prata', ok: c => !!c.b21 },
+  { id:'h2', t:'21K<br>SUB 2H', n:'Meia sub-2h', d:'Feche a meia maratona abaixo de 2 horas.', tier:'ouro', ok: c => c.b21 && c.b21 < 7200 },
+  { id:'top10', t:'TOP<br>10', n:'Top 10 da cidade', d:'Fique entre os 10 melhores da sua cidade em qualquer distância.', tier:'bronze', ok: c => c.bestPos && c.bestPos <= 10 },
+  { id:'pod', t:'TOP<br>3', n:'Pódio da cidade', d:'Fique entre os 3 melhores da sua cidade.', tier:'prata', ok: c => c.bestPos && c.bestPos <= 3 },
+  { id:'one', t:'Nº<br>1', n:'Número 1', d:'Seja o mais rápido da sua cidade numa distância.', tier:'ouro', ok: c => c.bestPos === 1 },
+  { id:'king', t:'REI', n:'Rei do percurso', d:'Tenha o melhor tempo de um percurso oficial.', tier:'ouro', ok: c => c.kings > 0 },
+  { id:'chal', t:'DESA<br>FIO', n:'Desafio concluído', d:'Conclua um desafio do mês.', tier:'lima', ok: c => c.chalDone > 0 },
+  { id:'team', t:'EQUI<br>PE', n:'Joga em equipe', d:'Represente uma equipe na Liga.', tier:'lima', ok: c => !!c.team },
+  { id:'kudos', t:'10<br>KUDOS', n:'Inspirador', d:'Receba 10 kudos nas suas corridas.', tier:'bronze', ok: c => c.kudos >= 10 },
+  { id:'five', t:'5X', n:'Constância', d:'Valide 5 corridas.', tier:'lima', ok: c => c.runs >= 5 }];
+let troCtx = null;
+async function drawTrophies(best, all){
+  const box = $('#p-tro'); if (!box) return;
+  box.innerHTML = Array(8).fill('<div class="tro"><span class="sk" style="width:60px;height:66px;border-radius:14px"></span><span class="sk" style="width:54px;height:10px"></span></div>').join('');
+  const b = id => (best || []).find(r => r.category === id)?.time_s;
+  const valid = (all || []).filter(r => r.status === 'aprovado' && r.level !== 'pessoal');
+  const runs = new Set(valid.map(r => r.evidence?.hash || r.id)).size;
+  const posQ = (best || []).filter(r => r.city).map(r => sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category', r.category).eq('city', r.city).lt('time_s', r.time_s).then(x => (x.count || 0) + 1));
+  const [poss, { data: rl }, { data: cm }, kq] = await Promise.all([Promise.all(posQ),
+    sb.from('route_leaderboard').select('route_id, user_id, time_s'),
+    sb.from('challenge_members').select('completed_at').eq('user_id', me.id).not('completed_at', 'is', null),
+    sb.from('kudos').select('result_id, results!inner(user_id)', { count:'exact', head:true }).eq('results.user_id', me.id)]);
+  const kings = [...new Set((rl || []).map(x => x.route_id))].filter(rid => { const l = (rl || []).filter(x => x.route_id === rid).sort((a, c) => a.time_s - c.time_s); return l[0]?.user_id === me.id; }).length;
+  troCtx = { valid: valid.length, runs, b5: b('5k'), b10: b('10k'), b21: b('21k'), bestPos: poss.length ? Math.min(...poss) : null, kings, chalDone: (cm || []).length, team: profile.box_id, kudos: kq.count || 0 };
+  if (cur !== 'prof') return;
+  const got = TROPHIES.filter(t => t.ok(troCtx)).length;
+  $('#tro-n').textContent = got + ' de ' + TROPHIES.length;
+  const LK = '<span class="lk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
+  box.innerHTML = TROPHIES.map(t => { const on = t.ok(troCtx); return `<button class="tro ${on ? '' : 'off'}" data-tro="${t.id}" aria-label="${t.n}${on ? ', conquistado' : ', bloqueado'}"><span class="hx">${hexSvg(on ? t.tier : 'off', t.id)}<b>${t.t}</b>${on ? '' : LK}</span><small>${t.n}</small></button>`; }).join('');
+}
+function openTrophy(id){
+  const t = TROPHIES.find(x => x.id === id); if (!t) return; const on = troCtx && t.ok(troCtx);
+  openSheet(`<div class="grab"></div><div class="tro-big ${on ? '' : 'off'}">${hexSvg(on ? t.tier : 'off', 'big' + t.id)}<b>${t.t}</b></div>
+    <div class="disp" style="font-size:26px;text-align:center;margin-top:14px">${t.n}</div><p class="sub" style="text-align:center;font-size:16px;margin:6px 0 0">${on ? 'Conquistado! ' : ''}${t.d}</p>
+    ${on ? '' : '<p class="sub" style="text-align:center;font-size:14px;margin-top:10px">Continue enviando suas corridas para desbloquear.</p>'}
+    <button class="btn" ${on ? 'data-close' : 'data-go="send"'} style="margin-top:22px">${on ? 'Fechar' : 'Enviar uma corrida'}</button>${on ? '' : '<button class="ghost" data-close>Fechar</button>'}`);
+}
+
 /* ---------- tela da corrida ---------- */
 let actFrom = 'rank', actStory = null;
 const CK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -1315,6 +1380,7 @@ async function drawProf(){
   ['#p-best','#p-pend','#p-hist'].forEach(s => $(s).innerHTML = spinner);
   const [{ data: best }, { data: all }] = await Promise.all([sb.from('leaderboard').select('*').eq('user_id', me.id), sb.from('results').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(300)]);
   if (cur !== 'prof') return;
+  drawTrophies(best, all);
   Promise.all([sb.from('route_results').select('route_id').eq('user_id', me.id), sb.from('challenge_members').select('challenge_id').eq('user_id', me.id)]).then(([{ data: rr }, { data: cm }]) => {
     const n = [(best||[]).length, new Set((rr||[]).map(x => x.route_id)).size, (cm||[]).length];
     $$('#p-stats b').forEach((b, i) => b.textContent = n[i]); });
@@ -1391,6 +1457,7 @@ document.addEventListener('click', async e => {
   if (q('#b-trust')) { openTrust(); return; }
   if (q('#b-edit3') || q('[data-editp]')) { editProfile(); return; }
   if (el = q('[data-act]')) { openAct(el.dataset.act); return; }
+  if (el = q('[data-tro]')) { openTrophy(el.dataset.tro); return; }
   if (q('#act-back')) { go(actFrom || 'rank'); return; }
   if (q('#act-share') || q('#act-story')) { if (actStory) openStory(actStory); return; }
   if (el = q('[data-ctab]')) { ctab = el.dataset.ctab; drawChal(); return; }
