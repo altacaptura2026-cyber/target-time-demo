@@ -416,6 +416,44 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 .fr-b p{font-size:16px;line-height:1.5;color:#D6D6D6;margin:0 0 20px}
 .fr-b .btn{height:56px}
 .fr-b .sec{width:100%;height:56px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #4A5A20;color:var(--lime);font-weight:800;font-size:17px;margin-top:12px}
+
+/* ===== acabamento premium ===== */
+@keyframes scrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes actIn{from{opacity:.4;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes shimmer{from{background-position:-200px 0}to{background-position:calc(200px + 100%) 0}}
+.scr.on{animation:scrIn .34s cubic-bezier(.2,.8,.2,1)}
+#s-act.on{animation:actIn .34s cubic-bezier(.2,.8,.2,1)}
+.wsheet .in{animation:sheetUp .46s cubic-bezier(.16,1.1,.3,1)}
+.btn,.small,.pill2,.chip,.rb,.go,nav button,.ck,.cc,.recrow,.post .who,.post .act button,.row,.li,.rt,.sharebtn,.oc,[data-act]{transition:transform .14s ease,background-color .2s,opacity .2s}
+.btn:active,.small:active,.pill2:active,.chip:active,.rb:active,.go:active,nav button:active,.ck:active,.cc:active,.recrow:active,.post .act button:active,.row:active,.rt:active,.sharebtn:active,.oc:active,[data-act]:active{transform:scale(.97)}
+nav svg{stroke-width:1.8}
+.sk{display:block;border-radius:10px;background:#1C1C1C linear-gradient(90deg,#1C1C1C 0,#262626 50%,#1C1C1C 100%) no-repeat;background-size:200px 100%;animation:shimmer 1.3s linear infinite}
+.skrow{display:flex;align-items:center;gap:12px;padding:12px 0}
+.skwrap{padding:6px 0}
+/* puxar para atualizar */
+.scr > .ptr{margin:0}
+.ptr{position:absolute;left:0;right:0;top:0;height:0;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;z-index:5;overflow:visible}
+.ptr i{width:30px;height:30px;border-radius:50%;border:3px solid #333;border-top-color:var(--lime);transform:translateY(var(--y,-40px)) rotate(var(--r,0deg));opacity:var(--o,0);display:block}
+.ptr.go i{animation:spin .8s linear infinite}
+/* tela da corrida */
+.act-h{display:flex;align-items:center;gap:12px;margin-top:18px}
+.act-h .av{width:52px;height:52px;border-radius:16px;font-size:17px;flex:none}
+.act-t{font-size:32px;font-weight:800;letter-spacing:-.8px;line-height:1.1;margin-top:18px}
+.act-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 12px;margin-top:20px;padding:18px;background:#161616;border-radius:20px}
+.act-g span{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.act-g b{display:block;font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+.act-g b small{font-size:14px;font-weight:700;color:var(--mut);margin-left:2px}
+.act-sec{margin-top:26px}
+.act-sec h4{font-size:19px;font-weight:800;margin:0 0 12px;letter-spacing:-.2px}
+.spl{display:grid;grid-template-columns:34px 58px 1fr 54px;align-items:center;gap:10px;padding:7px 0;font-variant-numeric:tabular-nums;font-size:15px}
+.spl .km{color:var(--mut);font-weight:700}.spl .pc{font-weight:800}
+.spl .bar{height:14px;border-radius:7px;background:#333}.spl.on .bar{background:var(--lime)}
+.spl .tg{font-size:11px;font-weight:800;color:var(--lime);text-align:right}
+.spl-h{display:grid;grid-template-columns:34px 58px 1fr 54px;gap:10px;font-size:12px;color:var(--mut);font-weight:700;padding-bottom:6px;border-bottom:1px solid #232323;margin-bottom:4px}
+.vchk{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px}.vchk+.vchk{border-top:1px solid #1F1F1F}
+.vchk i{width:22px;height:22px;border-radius:50%;background:var(--lime);flex:none;display:flex;align-items:center;justify-content:center}
+.kst{display:flex}.kst .av{width:34px;height:34px;border-radius:50%;font-size:11px;box-shadow:0 0 0 3px #000}.kst .av+.av{margin-left:-10px}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -485,6 +523,13 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
     <div id="list" style="display:flex;flex-direction:column;gap:2px;margin:0 18px"></div>
   </div>
   <div id="v-feed" class="bleed" style="display:none;flex-direction:column;margin-top:10px"></div>
+</section>
+
+<!-- CORRIDA -->
+<section class="scr" id="s-act">
+  <div class="hdr"><div class="l"><button class="rb" id="act-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div class="t">Corrida</div><div class="r"><button class="rb" id="act-share" aria-label="Compartilhar nos Stories"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>
+  <div class="sep bleed"></div>
+  <div id="act-body"></div>
 </section>
 
 <!-- PERCURSOS -->
@@ -612,7 +657,7 @@ function go(id){
   if (profile) $('#nav-av').innerHTML = avIn(profile.name, profile.avatar_url);
   const sc = $('#s-' + id); if (sc) sc.scrollTop = 0;
 }
-const spinner = '<div class="loading"><span class="spin" style="width:22px;height:22px"></span></div>';
+const spinner = '<div class="skwrap" aria-busy="true" aria-label="Carregando">' + [0,1,2].map(i => `<div class="skrow"><span class="sk" style="width:44px;height:44px;border-radius:50%"></span><span style="flex:1"><span class="sk" style="height:13px;width:${[62,48,55][i]}%"></span><span class="sk" style="height:11px;width:${[34,40,28][i]}%;margin-top:8px"></span></span><span class="sk" style="width:52px;height:16px"></span></div>`).join('') + '</div>';
 
 /* ---------- conta ---------- */
 function setAuthMode(m){ authMode = m; $$('[data-auth]').forEach(b => b.setAttribute('aria-pressed', b.dataset.auth === m)); $('#fld-name').hidden = m !== 'signup'; $('#b-auth').textContent = m === 'signup' ? 'Criar conta' : 'Entrar'; $('#a-pass').autocomplete = m === 'signup' ? 'new-password' : 'current-password'; $('#auth-err').textContent = ''; $('#auth-ok').textContent = ''; }
@@ -886,12 +931,81 @@ async function drawFeed(){
   box.innerHTML = rs.length ? rs.map(r => { const n = kud.filter(k => k.result_id === r.id).length, on = kud.some(k => k.result_id === r.id && k.user_id === me.id), you = r.user_id === me.id, C = catOf(r.category);
     const d = new Date(r.created_at), when = ago(r.created_at), city = r.profiles?.city ? ' · ' + esc(r.profiles.city) : '';
     return `<article class="post"><button class="who" data-ath="${r.user_id}" style="width:100%;text-align:left"><div class="av" ${you?'style="background:var(--lime);color:#000"':''}>${avIn(r.profiles?.name, r.profiles?.avatar_url)}</div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.profiles?.name)}</b><div class="sub" style="font-size:14px">${when}${city}</div></div></button>
-    <div class="h2" style="margin-top:14px">${r.level === 'oficial' ? 'Prova oficial · ' + C.label : C.label + ' validada'}</div>
+    <button data-act="${r.id}" style="display:block;width:100%;text-align:left"><div class="h2" style="margin-top:14px">${r.level === 'oficial' ? 'Prova oficial · ' + C.label : C.label + ' validada'}</div>
     <div class="sr">${C.km ? `<div><span>Distância</span><b>${String(C.km.toFixed(C.km % 1 ? 2 : 0)).replace('.', ',')} km</b></div><div><span>Ritmo</span><b>${paceOf(r.time_s, C.km)}</b></div>` : ''}<div><span>Tempo</span><b>${fmt(r.time_s)}</b></div></div>
-    <div class="lvtag">${lvBadge(r.level)}</div>
+    </button><div class="lvtag">${lvBadge(r.level)}</div>
     <div class="sub" style="font-size:14px;margin-top:12px">${n ? n + (n === 1 ? ' deu kudos' : ' deram kudos') : 'Seja o primeiro a dar kudos'}</div>
     <div class="act"><button data-kudo="${r.id}" aria-pressed="${on}" ${you?'disabled style="opacity:.4"':''} aria-label="Dar kudos"><svg width="24" height="24" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${n || ''}</button><button data-ath="${r.user_id}" aria-label="Ver atleta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21V11M12 21V5M16 21v-7"/></svg></button></div></article>`; }).join('')
     : '<div class="card empty" style="margin:0 18px">Ainda não há tempos validados. Os primeiros aparecem aqui.</div>';
+}
+
+/* ---------- puxar para atualizar ---------- */
+(() => {
+  const DRAW = { rank: () => drawRank(), routes: () => drawRoutes(), chal: () => drawChal(), prof: () => drawProf() };
+  ['rank','routes','chal','prof'].forEach(id => {
+    const sc = $('#s-' + id); if (!sc) return; const ind = document.createElement('div'); ind.className = 'ptr'; ind.innerHTML = '<i></i>'; sc.style.position = 'relative'; sc.prepend(ind);
+    let y0 = null, dy = 0;
+    sc.addEventListener('touchstart', e => { y0 = sc.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    sc.addEventListener('touchmove', e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); const d = Math.min(dy * .5, 70);
+      ind.style.setProperty('--y', (d - 34) + 'px'); ind.style.setProperty('--o', Math.min(1, d / 45)); ind.style.setProperty('--r', d * 5 + 'deg'); }, { passive: true });
+    sc.addEventListener('touchend', async () => { if (y0 === null) return; y0 = null;
+      if (dy * .5 >= 60 && cur === id) { ind.classList.add('go'); try { navigator.vibrate?.(8); } catch(_) {} await DRAW[id](); await new Promise(r => setTimeout(r, 350)); }
+      ind.classList.remove('go'); ind.style.setProperty('--o', 0); ind.style.setProperty('--y', '-40px'); });
+  });
+})();
+
+/* ---------- tela da corrida ---------- */
+let actFrom = 'rank', actStory = null;
+const CK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+async function openAct(id){
+  if (cur !== 'act') actFrom = cur; actStory = null; go('act');
+  const body = $('#act-body');
+  body.innerHTML = `<div style="padding-top:18px"><div class="skrow"><span class="sk" style="width:52px;height:52px;border-radius:16px"></span><span style="flex:1"><span class="sk" style="height:14px;width:50%"></span><span class="sk" style="height:11px;width:35%;margin-top:8px"></span></span></div><span class="sk" style="height:30px;width:70%;margin-top:16px"></span><span class="sk" style="height:150px;margin-top:20px;border-radius:20px"></span><span class="sk" style="height:220px;margin-top:20px;border-radius:20px"></span></div>`;
+  const [{ data: r }, { data: kd }] = await Promise.all([
+    sb.from('results').select('*, profiles!results_user_id_fkey(name, city, avatar_url)').eq('id', id).maybeSingle(),
+    sb.from('kudos').select('user_id, profiles(name, avatar_url)').eq('result_id', id)]);
+  if (cur !== 'act') return;
+  if (!r) { body.innerHTML = '<div class="card empty" style="margin-top:20px">Essa corrida não está mais disponível.</div>'; return; }
+  const C = catOf(r.category), ev = r.evidence || {}, you = r.user_id === me.id, city = r.profiles?.city || '';
+  let pos = null;
+  if (r.status === 'aprovado' && r.level !== 'pessoal' && city) { const { count } = await sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category', r.category).eq('city', city).lt('time_s', r.time_s); pos = (count || 0) + 1; }
+  if (cur !== 'act') return;
+  const when = new Date(ev.start || r.created_at), wtxt = when.toLocaleDateString('pt-BR', { day:'numeric', month:'short', year:'numeric' }).replace('.', '') + ' às ' + when.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+  if (pos) actStory = 'cat:' + r.category + ':' + pos + ':' + r.time_s + ':' + r.level;
+  $('#act-share').style.visibility = you && actStory ? 'visible' : 'hidden';
+  const stats = [
+    C.km ? ['Distância', String(C.km % 1 ? C.km.toFixed(2) : C.km).replace('.', ','), 'km'] : null,
+    C.km ? ['Ritmo', mmss(r.time_s / C.km), '/km'] : null,
+    ['Tempo', fmt(r.time_s), ''],
+    pos ? ['Posição', '#' + pos, esc(city)] : null,
+    ev.elev_m != null ? ['Subida', ev.elev_m, 'm'] : null,
+    ev.distance_m && C.km && ev.distance_m / 1000 > C.km + .3 ? ['Treino todo', (ev.distance_m / 1000).toFixed(1).replace('.', ','), 'km'] : null].filter(Boolean);
+  // parciais
+  let spl = '';
+  if (Array.isArray(ev.splits) && ev.splits.length) {
+    const rows = ev.splits.map((t, i) => ({ km: i + 1, t, pace: t }));
+    if (ev.last_m >= 100) rows.push({ km: (ev.splits.length + ev.last_m / 1000).toFixed(1).replace('.', ','), t: ev.last_s, pace: ev.last_s / (ev.last_m / 1000), part: true });
+    const fastest = Math.min(...rows.map(x => x.pace)), slowest = Math.max(...rows.map(x => x.pace));
+    const a = (ev.offset_m || 0) / 1000, b = a + (C.km || 0);
+    spl = `<div class="act-sec"><h4>Parciais</h4><div class="card" style="padding:14px 16px"><div class="spl-h"><span>Km</span><span>Ritmo</span><span></span><span style="text-align:right"></span></div>
+      ${rows.map((x, i) => { const w = 35 + 65 * (slowest === fastest ? 1 : (slowest - x.pace) / (slowest - fastest)); const on = !x.part && i + 1 > a && i < b + .001;
+        return `<div class="spl ${on ? 'on' : ''}"><span class="km">${x.km}</span><span class="pc">${mmss(x.pace)}</span><span class="bar" style="width:${w.toFixed(0)}%"></span><span class="tg">${x.pace === fastest ? 'Mais rápido' : ''}</span></div>`; }).join('')}
+      <div class="sub" style="font-size:12px;margin-top:10px">Em verde, os quilômetros do seu melhor ${esc(C.label)} dentro deste treino.</div></div></div>`;
+  }
+  const how = r.source === 'gps' ? (ev.checks || []).filter(c => c.ok).map(c => `<div class="vchk"><i>${CK}</i>${esc(c.name)}</div>`).join('')
+    : r.source === 'chip' ? `<div class="vchk"><i>${CK}</i>Conferido na cronometragem oficial${r.event ? ' · ' + esc(r.event) : ''}${r.bib ? ' · peito ' + esc(r.bib) : ''}</div>`
+    : r.source === 'coach' || r.source === 'video' ? `<div class="vchk"><i>${CK}</i>Validado pelo treinador da equipe</div>` : `<div class="vchk" style="color:var(--mut)">Tempo pessoal, fora do ranking</div>`;
+  const kn = (kd || []).length, mine = (kd || []).some(k => k.user_id === me.id);
+  body.innerHTML = `<button class="act-h" data-ath="${r.user_id}" style="width:100%;text-align:left"><span class="av" ${you ? 'style="background:var(--lime);color:#000"' : ''}>${avIn(r.profiles?.name, r.profiles?.avatar_url)}</span><span style="min-width:0"><b style="font-size:17px">${esc(r.profiles?.name || '')}</b><span class="sub" style="display:block;font-size:14px">${wtxt}${city ? ' · ' + esc(city) : ''}</span></span></button>
+    <div class="act-t">${r.level === 'oficial' ? 'Prova oficial · ' : ''}${esc(C.label)}</div><div style="margin-top:10px">${r.status === 'pendente' ? '<span class="lvtag">Aguardando validação</span>' : r.status === 'rejeitado' ? '<span class="lvtag" style="color:#FF8A8A">Recusado</span>' : '<span class="lvtag" style="margin:0">' + lvBadge(r.level) + '</span>'}</div>
+    <div class="act-g">${stats.map(([l, v, u]) => `<div><span>${l}</span><b>${v}${u ? '<small>' + u + '</small>' : ''}</b></div>`).join('')}</div>
+    ${spl}
+    <div class="act-sec"><h4>Como este tempo foi conferido</h4><div class="card" style="padding:6px 16px">${how}</div></div>
+    <div class="act-sec" style="display:flex;align-items:center;gap:12px"><div class="kst">${(kd || []).slice(0, 3).map(k => `<span class="av">${avIn(k.profiles?.name, k.profiles?.avatar_url)}</span>`).join('')}</div><span class="sub" style="flex:1;font-size:15px">${kn ? kn + (kn === 1 ? ' deu kudos' : ' deram kudos') : you ? 'Ainda sem kudos' : 'Seja o primeiro a dar kudos'}</span>
+    ${you ? '' : `<button class="small" data-kudo="${r.id}" aria-pressed="${mine}" style="height:44px;${mine ? 'color:var(--lime);border-color:var(--lime)' : ''}">${mine ? 'Kudos dado' : 'Dar kudos'}</button>`}</div>
+    ${you && actStory ? '<button class="btn" id="act-story" style="margin-top:22px">Compartilhar nos Stories</button>' : ''}
+    <div style="height:30px"></div>`;
 }
 
 /* ---------- coach do próximo alvo ---------- */
@@ -1214,11 +1328,11 @@ async function drawProf(){
     ${months.map(o => `<text x="${px(o.i)}" y="126" fill="#A3A3A3" font-size="11" text-anchor="start">${o.m}</text>`).join('')}</svg>`;
   $('#p-pred').innerHTML = predictions(best);
   const med = ['#F5C842','#C9D3E6','#E0A96D'];
-  $('#p-best').innerHTML = (best||[]).length ? best.sort((a,b) => (catOf(a.category).km||99) - (catOf(b.category).km||99)).map((r,i) => `<button class="recrow" data-gocat="${r.category}" style="width:100%;text-align:left"><span class="recmed" style="background:${med[i] || '#2A2A2A'};color:#0B1120">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">Recorde de ${catOf(r.category).short}</b><span class="sub" style="display:block;font-size:14px">${new Date(r.created_at).toLocaleDateString('pt-BR', { day:'numeric', month:'short', year:'numeric' })}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`).join('') : '<div class="sub" style="padding:10px 0 14px">Seus recordes aparecem aqui depois da primeira corrida validada.</div>';
+  $('#p-best').innerHTML = (best||[]).length ? best.sort((a,b) => (catOf(a.category).km||99) - (catOf(b.category).km||99)).map((r,i) => `<button class="recrow" data-act="${r.result_id}" style="width:100%;text-align:left"><span class="recmed" style="background:${med[i] || '#2A2A2A'};color:#0B1120">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">Recorde de ${catOf(r.category).short}</b><span class="sub" style="display:block;font-size:14px">${new Date(r.created_at).toLocaleDateString('pt-BR', { day:'numeric', month:'short', year:'numeric' })}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`).join('') : '<div class="sub" style="padding:10px 0 14px">Seus recordes aparecem aqui depois da primeira corrida validada.</div>';
   const pend = (all||[]).filter(r => r.status === 'pendente');
   $('#p-pend').innerHTML = pend.length ? pend.map(r => `<div class="li"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label} · ${fmt(r.time_s)}</div><div class="sub" style="font-size:12px">${r.level === 'oficial' ? 'Conferência oficial · ' + esc(r.event || '') : 'Com o coach do box'} · ${ago(r.created_at)}</div></div><button class="small" data-delres="${r.id}" style="color:var(--mut)">Cancelar</button></div>`).join('') : '<div class="li sub">Nada aguardando.</div>';
   const hist = (all||[]).filter(r => r.status !== 'pendente').slice(0, 50);
-  $('#p-hist').innerHTML = hist.length ? hist.map(r => `<div class="li"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label}</div><div class="ver">${r.status === 'rejeitado' ? '<span class="lv" style="color:#FF8A8A">✕ Recusado</span>' + (r.reject_reason ? ' · ' + esc(r.reject_reason) : '') : lvBadge(r.level) + ' · ' + esc(srcLabel(r))} · ${ago(r.created_at)}</div></div><div class="tm" style="${r.status==='rejeitado'?'opacity:.5':''}">${fmt(r.time_s)}</div></div>`).join('') : '<div class="li sub">Sem atividades ainda.</div>';
+  $('#p-hist').innerHTML = hist.length ? hist.map(r => `<div class="li" data-act="${r.id}" role="button" tabindex="0" style="cursor:pointer"><div style="flex:1"><div style="font-weight:600">${catOf(r.category).label}</div><div class="ver">${r.status === 'rejeitado' ? '<span class="lv" style="color:#FF8A8A">✕ Recusado</span>' + (r.reject_reason ? ' · ' + esc(r.reject_reason) : '') : lvBadge(r.level) + ' · ' + esc(srcLabel(r))} · ${ago(r.created_at)}</div></div><div class="tm" style="${r.status==='rejeitado'?'opacity:.5':''}">${fmt(r.time_s)}</div></div>`).join('') : '<div class="li sub">Sem atividades ainda.</div>';
 }
 function editProfile(){ openSheet(`<div class="grab"></div><div class="disp" style="font-size:26px">Editar perfil</div><div id="edit-host"></div><button class="ghost" data-close>Cancelar</button>`); profileForm($('#edit-host')); }
 
@@ -1270,6 +1384,9 @@ document.addEventListener('click', async e => {
   if (el = q('[data-ath]')) { openAthlete(el.dataset.ath); return; }
   if (q('#b-trust')) { openTrust(); return; }
   if (q('#b-edit3') || q('[data-editp]')) { editProfile(); return; }
+  if (el = q('[data-act]')) { openAct(el.dataset.act); return; }
+  if (q('#act-back')) { go(actFrom || 'rank'); return; }
+  if (q('#act-share') || q('#act-story')) { if (actStory) openStory(actStory); return; }
   if (el = q('[data-ctab]')) { ctab = el.dataset.ctab; drawChal(); return; }
   if (el = q('[data-ptab]')) { ptab = el.dataset.ptab; drawProf(); return; }
   if (q('#b-push')) { const b = $('#b-push');
@@ -1325,7 +1442,7 @@ document.addEventListener('click', async e => {
   if (el = q('[data-hxmode]')) { hxMode = el.dataset.hxmode; drawSend(); return; }
   if (el = q('[data-kudo]')) { if (el.disabled) return; const id = el.dataset.kudo, on = el.getAttribute('aria-pressed') === 'true';
     const { error } = on ? await sb.from('kudos').delete().eq('user_id', me.id).eq('result_id', id) : await sb.from('kudos').insert({ user_id: me.id, result_id: id });
-    if (error) toast('Não foi possível: ' + error.message, true); drawFeed(); return; }
+    if (error) toast('Não foi possível: ' + error.message, true); if (cur === 'act') openAct(id); else drawFeed(); return; }
   if (q('#b-hx-off')) { const t2 = parse($('#hx-t').value), bib = $('#hx-bib').value.trim();
     if (!/^\d{1,6}$/.test(bib)) { $('#send-err').textContent = 'Digite o número de peito (só números).'; return; }
     if (!t2 || t2 < 2400 || t2 > 10800) { $('#send-err').textContent = 'Digite o tempo no formato h:mm:ss, por exemplo 1:18:42.'; return; }
