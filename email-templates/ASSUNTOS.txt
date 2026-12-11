@@ -1,0 +1,5 @@
+confirmar-cadastro: Confirme seu e-mail no Target Time
+redefinir-senha: Redefinir sua senha do Target Time
+link-de-acesso: Seu link de acesso ao Target Time
+trocar-email: Confirme o novo e-mail do Target Time
+convite: Convite para o Target Time
