@@ -510,6 +510,23 @@ nav svg{stroke-width:1.8}
 .ath-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;background:#161616;border-radius:20px;padding:16px 8px}
 .ath-st div{text-align:center}.ath-st div+div{border-left:1px solid #262626}
 .ath-st b{display:block;font-size:24px;font-weight:800}.ath-st span{font-size:12px;color:var(--mut);font-weight:600}
+
+/* ===== camada iOS ===== */
+nav.on{position:absolute;left:0;right:0;bottom:0;z-index:20;background:rgba(22,22,22,.58);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 12px 40px rgba(0,0,0,.55)}
+nav button[aria-current=page]{background:transparent}
+nav .pillx{position:absolute;top:6px;bottom:6px;left:6px;border-radius:26px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .42s cubic-bezier(.3,1.25,.4,1);pointer-events:none;z-index:0}
+nav{isolation:isolate}nav button{position:relative;z-index:1}
+.phone.navon .scr{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.scr.on.fromR{animation:tabR .38s cubic-bezier(.2,.8,.2,1)}
+.scr.on.fromL{animation:tabL .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes tabR{from{opacity:0;transform:translateX(28px)}}
+@keyframes tabL{from{opacity:0;transform:translateX(-28px)}}
+.scr>.hdr{position:sticky;top:calc(-1 * max(env(safe-area-inset-top),44px));z-index:15;margin:calc(-1 * max(env(safe-area-inset-top),44px)) -20px 0;padding:calc(max(env(safe-area-inset-top),44px) + 6px) 20px 14px;transition:background-color .25s,box-shadow .25s}
+.scr.scrolled>.hdr{background:rgba(0,0,0,.62);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.scr.scrolled>.hdr+.sep{opacity:0}
+.scr.swiping{transition:none!important;animation:none!important;box-shadow:-20px 0 40px rgba(0,0,0,.6)}
+.scr.swipeback{transition:transform .28s cubic-bezier(.2,.8,.2,1)!important}
+.swipe-under{position:absolute;inset:0;z-index:0;background:#000;pointer-events:none}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -712,15 +729,39 @@ function toast(msg, bad){ const t = $('#toast'); t.textContent = msg; t.classLis
 function openSheet(html){ $('#sheet-in').innerHTML = html; $('#sheet').classList.add('on'); $('#sheet-in').scrollTop = 0; }
 function closeSheet(){ $('#sheet').classList.remove('on'); }
 const MAIN = ['rank','prof','send','chal','routes'];
+const TABS = ['rank','routes','send','chal','prof'];
 function go(id){
-  cur = id;
-  $$('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
-  $('#nav').classList.toggle('on', MAIN.includes(id) || id === 'panel');
+  const prev = cur; cur = id;
+  const a = TABS.indexOf(prev), b = TABS.indexOf(id), dir = a > -1 && b > -1 && a !== b ? (b > a ? 'fromR' : 'fromL') : '';
+  $$('.scr').forEach(s => { const on = s.id === 's-' + id; s.classList.toggle('on', on); s.classList.remove('fromR','fromL','scrolled'); if (on && dir) s.classList.add(dir); });
+  const navOn = MAIN.includes(id) || id === 'panel';
+  $('#nav').classList.toggle('on', navOn); $('.phone').classList.toggle('navon', navOn);
+  if (navOn) requestAnimationFrame(movePill);
+  if (prev && prev !== id && dir && navigator.vibrate) try { navigator.vibrate(6); } catch (e) {}
   ['rank','prof','chal','routes','send'].forEach(n => { const b = $('#n-' + n); if (n === id) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   ({rank:drawRank, send:drawSend, prof:drawProf, chal:drawChal, routes:drawRoutes})[id]?.();
   if (profile) $('#nav-av').innerHTML = avIn(profile.name, profile.avatar_url);
   const sc = $('#s-' + id); if (sc) sc.scrollTop = 0;
 }
+function movePill(){
+  const nav = $('#nav'), btn = nav.querySelector('button[aria-current=page]');
+  let p = nav.querySelector('.pillx'); if (!p) { p = document.createElement('span'); p.className = 'pillx'; nav.prepend(p); }
+  if (!btn) { p.style.opacity = 0; return; }
+  p.style.opacity = 1; p.style.width = btn.offsetWidth + 'px'; p.style.transform = `translateX(${btn.offsetLeft - 6}px)`;
+}
+addEventListener('resize', () => { if ($('#nav').classList.contains('on')) movePill(); });
+/* cabeçalho com vidro ao rolar */
+document.addEventListener('scroll', e => { const t = e.target; if (t.classList && t.classList.contains('scr')) t.classList.toggle('scrolled', t.scrollTop > 6); }, true);
+/* deslizar da borda para voltar (telas de detalhe) */
+{ let sx = 0, sy = 0, el = null, dx = 0, lock = null;
+  const backOf = { act: () => go(actFrom || 'rank'), ath: () => go(athFrom || 'rank') };
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; if (!backOf[cur] || t.clientX - $('.phone').getBoundingClientRect().left > 28) return; el = $('#s-' + cur); sx = t.clientX; sy = t.clientY; dx = 0; lock = null; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!el) return; const t = e.touches[0]; dx = Math.max(0, t.clientX - sx);
+    if (lock === null && (Math.abs(dx) > 8 || Math.abs(t.clientY - sy) > 8)) lock = Math.abs(dx) > Math.abs(t.clientY - sy);
+    if (!lock) { el = null; return; } el.classList.add('swiping'); el.style.transform = `translateX(${dx}px)`; }, { passive: true });
+  document.addEventListener('touchend', () => { if (!el) return; const w = el.offsetWidth, s0 = el; el = null; s0.classList.remove('swiping'); s0.classList.add('swipeback');
+    if (dx > w * .33) { s0.style.transform = `translateX(${w}px)`; setTimeout(() => { s0.classList.remove('swipeback'); s0.style.transform = ''; backOf[cur]?.(); }, 230); }
+    else { s0.style.transform = ''; setTimeout(() => s0.classList.remove('swipeback'), 300); } }); }
 const spinner = '<div class="skwrap" aria-busy="true" aria-label="Carregando">' + [0,1,2].map(i => `<div class="skrow"><span class="sk" style="width:44px;height:44px;border-radius:50%"></span><span style="flex:1"><span class="sk" style="height:13px;width:${[62,48,55][i]}%"></span><span class="sk" style="height:11px;width:${[34,40,28][i]}%;margin-top:8px"></span></span><span class="sk" style="width:52px;height:16px"></span></div>`).join('') + '</div>';
 
 /* ---------- conta ---------- */
