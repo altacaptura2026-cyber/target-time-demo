@@ -902,7 +902,7 @@ const OB_SPORTS = [{"id": "corrida", "t": "Corrida de rua", "ic": "<svg viewBox=
 const OB_STEPS = ['sports','sex','goals','level','perfil','priv','watch','notif','email','friends','pro','hello'];
 const ob = { i: 0, sports: ['corrida'], sex: null, goals: [], level: null, city: '' };
 function obStart(){ ob.i = 0; go('onb'); obGo(0); }
-window.ttPreview = { onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on'), athlete: uid => openAthlete(uid, true) };
+window.ttPreview = { onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on'), athlete: uid => openAthlete(uid, true), story: (spec, extra, prof) => { if (prof && !profile) profile = prof; return openStory(spec, extra); } };
 function obGo(i){
   ob.i = Math.max(0, Math.min(OB_STEPS.length - 1, i)); const st = OB_STEPS[ob.i], body = $('#onb-body'), nx = $('#ob-next');
   const saved = ob.i > OB_STEPS.indexOf('perfil');
@@ -1128,7 +1128,7 @@ function openTrophy(id){
 }
 
 /* ---------- tela da corrida ---------- */
-let actFrom = 'rank', actStory = null;
+let actFrom = 'rank', actStory = null, actExtra = null;
 const CK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 async function openAct(id){
@@ -1145,7 +1145,7 @@ async function openAct(id){
   if (r.status === 'aprovado' && r.level !== 'pessoal' && city) { const { count } = await sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category', r.category).eq('city', city).lt('time_s', r.time_s); pos = (count || 0) + 1; }
   if (cur !== 'act') return;
   const when = new Date(ev.start || r.created_at), wtxt = when.toLocaleDateString('pt-BR', { day:'numeric', month:'short', year:'numeric' }).replace('.', '') + ' às ' + when.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
-  if (pos) actStory = 'cat:' + r.category + ':' + pos + ':' + r.time_s + ':' + r.level;
+  if (pos) { actStory = 'cat:' + r.category + ':' + pos + ':' + r.time_s + ':' + r.level; actExtra = { splits: ev.splits, last_m: ev.last_m, last_s: ev.last_s, elev: ev.elev_m, city, gps: r.source === 'gps' }; }
   $('#act-share').style.visibility = you && actStory ? 'visible' : 'hidden';
   const stats = [
     C.km ? ['Distância', String(C.km % 1 ? C.km.toFixed(2) : C.km).replace('.', ','), 'km'] : null,
@@ -1393,35 +1393,83 @@ async function drawChal(){
 }
 
 /* ---------- Stories ---------- */
-async function openStory(spec){
-  const [kind, a, pos, t, extra] = spec.split(':');
-  const title = kind === 'route' ? decodeURIComponent(a) : catOf(a).label, km = kind === 'route' ? +extra / 1000 : catOf(a).km;
-  const badge = kind === 'route' ? (+pos === 1 ? 'REI DO PERCURSO' : 'GPS VERIFICADO') : (extra === 'oficial' ? 'TEMPO OFICIAL' : 'TEMPO VALIDADO');
-  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Postar nos Stories</div><div class="sub" style="margin-bottom:14px">Arte no tamanho do Instagram (1080×1920).</div><div id="st-prev" style="min-height:300px;display:flex;align-items:center;justify-content:center"><span class="spin"></span></div><div id="st-act"></div>`);
-  try { await Promise.all(['italic 900 100px Archivo','600 40px Inter','700 40px Inter'].map(f => document.fonts.load(f))); } catch(_) {}
+async function openStory(spec, extra = {}){
+  const [kind, a, pos, t, lvl] = spec.split(':');
+  const title = kind === 'route' ? decodeURIComponent(a) : catOf(a).label, km = kind === 'route' ? +lvl / 1000 : catOf(a).km;
+  const badge = kind === 'route' ? (+pos === 1 ? 'Rei do percurso' : 'GPS verificado') : (lvl === 'oficial' ? 'Tempo oficial' : extra?.gps ? 'Validado pelo GPS' : 'Tempo validado');
+  const city = extra?.city || profile.city || '';
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Postar nos Stories</div><div class="sub" style="margin-bottom:14px">Arte no tamanho do Instagram (1080×1920).</div>
+    <div class="seg" id="st-mode" role="tablist" style="margin-bottom:14px"><button aria-pressed="true" data-stm="dark">Fundo preto</button><button aria-pressed="false" data-stm="photo">Sobre sua foto</button></div>
+    <input type="file" id="st-photo" accept="image/*" hidden>
+    <div id="st-prev" style="min-height:300px;display:flex;align-items:center;justify-content:center">${spinner}</div><div id="st-act"></div>`);
+  try { await Promise.all(['italic 900 100px Archivo','500 40px Inter','600 40px Inter','700 40px Inter','800 40px Inter'].map(f => document.fonts.load(f))); } catch(_) {}
+  let av = null; if (profile.avatar_url) { try { av = new Image(); av.crossOrigin = 'anonymous'; av.src = profile.avatar_url; await av.decode(); } catch(_) { av = null; } }
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  const g = x.createRadialGradient(W*.75, H*.18, 50, W*.6, H*.35, H*.9); g.addColorStop(0,'#1E2B52'); g.addColorStop(.6,'#0B1120'); g.addColorStop(1,'#070B16'); x.fillStyle = g; x.fillRect(0,0,W,H);
-  x.save(); x.strokeStyle = 'rgba(212,245,66,.06)'; x.lineWidth = 3; x.translate(W/2,H/2); x.rotate(-28*Math.PI/180); for (let i = -1600; i < 1600; i += 34) { x.beginPath(); x.moveTo(i,-1600); x.lineTo(i,1600); x.stroke(); } x.restore();
-  x.strokeStyle = 'rgba(212,245,66,.12)'; x.lineWidth = 3; for (let r = 120; r < 900; r += 110) { x.beginPath(); x.arc(W-60, 300, r, 0, Math.PI*2); x.stroke(); }
-  x.fillStyle = 'rgba(212,245,66,.18)'; for (let i = 0; i < 9; i++) { const yy = 1750 - i*120, xx = 180 + Math.sin(i*.9)*90 + (i%2?28:-28); x.save(); x.translate(xx,yy); x.rotate(.2); x.beginPath(); x.ellipse(0,-14,13,22,0,0,Math.PI*2); x.ellipse(0,22,10,12,0,0,Math.PI*2); x.fill(); x.restore(); }
-  x.font = 'italic 900 76px Archivo, sans-serif'; x.fillStyle = '#F5F3EE'; x.fillText('TARGET', 90, 200); const tw = x.measureText('TARGET ').width; x.fillStyle = '#D4F542'; x.fillText('TIME', 90 + tw, 200);
-  x.fillStyle = '#B4BED6'; x.font = '600 44px Inter, sans-serif'; x.fillText(title.toUpperCase().slice(0, 34), 90, 640);
-  x.fillStyle = '#D4F542'; x.font = 'italic 900 330px Archivo, sans-serif'; x.fillText('#' + pos, 70, 960);
-  x.fillStyle = '#F5F3EE'; x.font = 'italic 900 230px Archivo, sans-serif'; x.fillText(fmt(+t), 80, 1210);
-  x.fillStyle = '#8E9AB8'; x.font = '600 42px Inter, sans-serif'; x.fillText((km ? paceOf(+t, km) + '   ·   ' : '') + (profile.city || ''), 90, 1290);
-  x.fillStyle = '#D4F542'; x.beginPath(); x.roundRect ? x.roundRect(90, 1360, 600, 92, 46) : x.rect(90, 1360, 600, 92); x.fill(); x.fillStyle = '#0B1120'; x.font = '700 40px Inter, sans-serif'; x.fillText('✓ ' + badge, 130, 1420);
-  let nx0 = 90;
-  if (profile.avatar_url) { try { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = profile.avatar_url; await im.decode();
-    x.save(); x.beginPath(); x.arc(90 + 56, 1625, 56, 0, Math.PI * 2); x.closePath(); x.clip(); x.drawImage(im, 90, 1569, 112, 112); x.restore();
-    x.strokeStyle = '#D4F542'; x.lineWidth = 6; x.beginPath(); x.arc(146, 1625, 58, 0, Math.PI * 2); x.stroke(); nx0 = 230; } catch(_) {} }
-  x.fillStyle = '#F5F3EE'; x.font = '700 48px Inter, sans-serif'; x.fillText(profile.name.slice(0, 26), nx0, 1640);
-  x.fillStyle = '#8E9AB8'; x.font = '600 36px Inter, sans-serif'; x.fillText('Me alcança se for capaz →  targettime.altatour.online', 90, 1710);
-  const url = c.toDataURL('image/png');
-  $('#st-prev').innerHTML = `<img class="story-img" src="${url}" alt="Arte do seu tempo para os Stories">`;
-  $('#st-act').innerHTML = `<button class="btn" id="st-share" style="margin-top:16px">Compartilhar</button><a class="ghost" href="${url}" download="target-time.png" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Baixar imagem</a><p class="sub" style="text-align:center;margin:4px 0 0;font-size:12px">No iPhone, você também pode tocar e segurar na imagem para salvar.</p>`;
-  $('#st-share').onclick = async () => { try { const blob = await new Promise(r => c.toBlob(r, 'image/png')); const file = new File([blob], 'target-time.png', { type:'image/png' });
-    if (navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], text:'Meu tempo no Target Time' }); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
-    toast('Use "Baixar imagem" ou segure na imagem para salvar'); };
+  const L = '#D4F542';
+  const ring = (cx, cy, r, w, frac, col, rot = -Math.PI / 2) => { x.beginPath(); x.arc(cx, cy, r, rot, rot + Math.PI * 2 * frac); x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.stroke(); };
+  const mark = (ox, oy, k) => { x.save(); x.translate(ox, oy); x.scale(k, k); ring(256, 272, 97, 26, .861, L, 272 * Math.PI / 180);
+    x.fillStyle = L; x.beginPath(); x.roundRect(216, 112, 80, 30, 15); x.fill(); x.beginPath(); x.roundRect(245, 136, 22, 34, 4); x.fill();
+    x.strokeStyle = '#F5F5F2'; x.lineWidth = 30; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(208, 282); x.lineTo(240, 318); x.lineTo(326, 212); x.stroke(); x.restore(); };
+  const ctext = (txt, y, font, col, cx = W / 2) => { x.font = font; x.fillStyle = col; x.textAlign = 'center'; x.fillText(txt, cx, y); x.textAlign = 'left'; };
+  function draw(photo){
+    x.clearRect(0, 0, W, H);
+    if (photo) {
+      const s = Math.max(W / photo.width, H / photo.height), pw = photo.width * s, ph = photo.height * s; x.drawImage(photo, (W - pw) / 2, (H - ph) / 2, pw, ph);
+      let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.28, 'rgba(0,0,0,.05)'); g.addColorStop(.5, 'rgba(0,0,0,.25)'); g.addColorStop(1, 'rgba(0,0,0,.92)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    } else {
+      x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+      const g = x.createRadialGradient(W / 2, 760, 40, W / 2, 760, 620); g.addColorStop(0, 'rgba(212,245,66,.16)'); g.addColorStop(.55, 'rgba(212,245,66,.04)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    }
+    // marca
+    mark(W / 2 - 52 - 96 * 104 / 320, 120 - 96 * 104 / 320, 104 / 320);
+    x.font = 'italic 900 44px Archivo, sans-serif'; const w1 = x.measureText('TARGET ').width, w2 = x.measureText('TIME').width, x0 = (W - w1 - w2) / 2;
+    x.fillStyle = '#fff'; x.fillText('TARGET', x0, 300); x.fillStyle = L; x.fillText('TIME', x0 + w1, 300);
+    // anel e tempo
+    const k = photo ? .7 : 1, cy = photo ? 1180 : 800, R = photo ? 232 : 330;
+    if (photo) { x.fillStyle = 'rgba(0,0,0,.42)'; x.beginPath(); x.arc(W / 2, cy, R - 11, 0, Math.PI * 2); x.fill(); }
+    if (!photo) { x.shadowColor = 'rgba(212,245,66,.55)'; x.shadowBlur = 50; }
+    ring(W / 2, cy, R, 22, 1, photo ? 'rgba(255,255,255,.18)' : '#1C1C1C');
+    const frac = kind === 'route' || +pos === 1 ? 1 : Math.max(.12, 1 - (+pos - 1) / 20);
+    ring(W / 2, cy, R, 22, frac, L); x.shadowBlur = 0;
+    ctext(title.toUpperCase().slice(0, 28), cy - 120 * k, `700 ${Math.round(38 * k)}px Inter, sans-serif`, photo ? 'rgba(255,255,255,.8)' : '#A3A3A3');
+    const ts = fmt(+t); ctext(ts, cy + 62 * k, `italic 900 ${Math.round((ts.length > 5 ? 158 : 196) * k)}px Archivo, sans-serif`, '#fff');
+    if (km) ctext(paceOf(+t, km), cy + 138 * k, `600 ${Math.round(44 * k)}px Inter, sans-serif`, L);
+    // posição
+    const py = cy + R + (photo ? 130 : 150), pk = photo ? .82 : 1;
+    x.font = `italic 900 ${Math.round(150 * pk)}px Archivo, sans-serif`; const ptx = '#' + pos, pw2 = x.measureText(ptx).width;
+    x.font = '700 52px Inter, sans-serif'; const sub = kind === 'route' ? 'no percurso' : 'em ' + city, sw = x.measureText(sub).width, tot = pw2 + 28 + sw, px0 = (W - tot) / 2;
+    x.font = `italic 900 ${Math.round(150 * pk)}px Archivo, sans-serif`; x.fillStyle = L; x.fillText(ptx, px0, py);
+    x.font = '700 52px Inter, sans-serif'; x.fillStyle = '#fff'; x.fillText(sub, px0 + pw2 + 28, py - 8);
+    // selo
+    x.font = '700 36px Inter, sans-serif'; const bt = '✓  ' + badge, bw = x.measureText(bt).width + 64, by = py + (photo ? 44 : 60);
+    x.fillStyle = photo ? 'rgba(0,0,0,.45)' : '#161616'; x.beginPath(); x.roundRect((W - bw) / 2, by, bw, 76, 38); x.fill(); x.strokeStyle = 'rgba(212,245,66,.45)'; x.lineWidth = 2; x.stroke();
+    ctext(bt, by + 50, '700 36px Inter, sans-serif', L);
+    // parciais
+    const sp = Array.isArray(extra?.splits) ? extra.splits.filter(n => n > 0) : [];
+    if (!photo && sp.length >= 2) {
+      const n = Math.min(sp.length, 21), arr = sp.slice(0, n), mx = Math.max(...arr), mn = Math.min(...arr), bw2 = Math.min(64, (W - 220) / n - 12), gap = 12, tw3 = n * bw2 + (n - 1) * gap, sx = (W - tw3) / 2, base = 1640, hmax = 120;
+      ctext('Parciais por km', base - hmax - 34, '600 30px Inter, sans-serif', '#737373');
+      arr.forEach((v, i) => { const h = 30 + (hmax - 30) * (mx === mn ? 1 : (mx - v) / (mx - mn)); x.fillStyle = v === mn ? L : '#2E2E2E'; x.beginPath(); x.roundRect(sx + i * (bw2 + gap), base - h, bw2, h, 10); x.fill(); });
+    }
+    // atleta
+    const fy = 1790; let nx = 0;
+    x.font = '700 44px Inter, sans-serif'; const nm = profile.name.slice(0, 24), nw = x.measureText(nm).width, aw = av ? 96 + 24 : 0, fx = (W - aw - nw) / 2;
+    if (av) { x.save(); x.beginPath(); x.arc(fx + 48, fy - 16, 48, 0, Math.PI * 2); x.clip(); x.drawImage(av, fx, fy - 64, 96, 96); x.restore(); x.strokeStyle = L; x.lineWidth = 5; x.beginPath(); x.arc(fx + 48, fy - 16, 50, 0, Math.PI * 2); x.stroke(); nx = 120; }
+    x.fillStyle = '#fff'; x.fillText(nm, fx + nx, fy);
+    ctext('targettime.altatour.online', 1870, '500 30px Inter, sans-serif', photo ? 'rgba(255,255,255,.7)' : '#5C5C5C');
+    const url = c.toDataURL('image/png');
+    $('#st-prev').innerHTML = `<img class="story-img" src="${url}" alt="Arte do seu tempo para os Stories">`;
+    $('#st-act').innerHTML = `<button class="btn" id="st-share" style="margin-top:16px">Compartilhar</button><a class="ghost" href="${url}" download="target-time.png" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Baixar imagem</a>`;
+    $('#st-share').onclick = async () => { try { const blob = await new Promise(r => c.toBlob(r, 'image/png')); const file = new File([blob], 'target-time.png', { type:'image/png' });
+      if (navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], text:'Meu tempo no Target Time' }); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
+      toast('Use "Baixar imagem" ou segure na imagem para salvar'); };
+  }
+  draw(null);
+  let photo = null;
+  $('#st-mode').onclick = e => { const b = e.target.closest('[data-stm]'); if (!b) return;
+    if (b.dataset.stm === 'photo') { if (photo) { setMode('photo'); draw(photo); } else $('#st-photo').click(); } else { setMode('dark'); draw(null); } };
+  const setMode = m => $$('#st-mode [data-stm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.stm === m));
+  $('#st-photo').onchange = async e => { const f = e.target.files[0]; if (!f) return; const im = new Image(); im.src = URL.createObjectURL(f); try { await im.decode(); photo = im; setMode('photo'); draw(photo); } catch(_) { toast('Não consegui abrir essa foto', true); } };
 }
 
 /* ---------- admin: percursos e desafios ---------- */
@@ -1562,7 +1610,7 @@ document.addEventListener('click', async e => {
   if (el = q('[data-tro]')) { openTrophy(el.dataset.tro); return; }
   if (q('#act-back')) { go(actFrom || 'rank'); return; }
   if (q('#ath-back')) { go(athFrom || 'rank'); return; }
-  if (q('#act-share') || q('#act-story')) { if (actStory) openStory(actStory); return; }
+  if (q('#act-share') || q('#act-story')) { if (actStory) openStory(actStory, actExtra); return; }
   if (el = q('[data-ctab]')) { ctab = el.dataset.ctab; drawChal(); return; }
   if (el = q('[data-ptab]')) { ptab = el.dataset.ptab; drawProf(); return; }
   if (q('#b-push')) { const b = $('#b-push');
