@@ -1,0 +1,141 @@
+/* Target Time — modo demonstração.
+   Substitui o cliente do Supabase por dados fictícios em memória.
+   Nada aqui fala com o servidor: o app real roda igual, só que com dados de exemplo. */
+(function () {
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const uid = (p, i) => p + '-' + String(i).padStart(4, '0') + '-demo';
+  const now = Date.now(), H = 3600e3, D = 24 * H;
+  const iso = t => new Date(t).toISOString();
+
+  const ME = 'me-demo';
+  const boxes = [
+    { id: 'bx1', name: 'Assessoria Run+', kind: 'assessoria', city: 'Natal', partner: true },
+    { id: 'bx2', name: 'Box Ponta Negra', kind: 'box', city: 'Natal', partner: false },
+    { id: 'bx3', name: 'Corre Natal', kind: 'assessoria', city: 'Natal', partner: true },
+    { id: 'bx4', name: 'Parnamirim Runners', kind: 'assessoria', city: 'Parnamirim', partner: false },
+    { id: 'bx5', name: 'Academia Atlântico', kind: 'academia', city: 'Natal', partner: false }
+  ].map(b => ({ ...b, created_at: iso(now - 90 * D) }));
+
+  const names = ['Ana Clara Souza', 'Bruno Medeiros', 'Camila Freire', 'Diego Bezerra', 'Eduarda Lins', 'Felipe Araújo', 'Gabriela Nóbrega',
+    'Henrique Dantas', 'Isabela Maia', 'João Pedro Galvão', 'Karina Fontes', 'Leonardo Pires', 'Mariana Tavares', 'Nicolas Rocha', 'Olívia Cunha',
+    'Pedro Henrique Lopes', 'Rafaela Moura', 'Samuel Teixeira', 'Tatiane Borges', 'Vinícius Câmara', 'Yasmin Queiroz', 'Arthur Melo', 'Beatriz Farias'];
+  const fem = n => /a$|Yasmin|Isabela|Beatriz|Olívia|Karina/.test(n.split(' ')[0]);
+  const profiles = [{ id: ME, name: 'Lucas Andrade', city: 'Natal', box_id: 'bx1', is_admin: false, sex: 'homem', sports: ['corrida'], goals: ['bater_recorde'], level: 'intermediario', avatar_url: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D4F542%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237FA312%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%22%20font-style%3D%22italic%22%20font-weight%3D%22900%22%20font-size%3D%2252%22%20fill%3D%22%23000%22%3ELA%3C/text%3E%3C/svg%3E', terms_accepted_at: iso(now - 20 * D), created_at: iso(now - 20 * D) }];
+  names.forEach((n, i) => profiles.push({ id: uid('u', i), name: n, city: i % 7 === 6 ? 'Parnamirim' : 'Natal', box_id: i % 7 === 6 ? 'bx4' : pick(['bx1', 'bx2', 'bx3', 'bx5', null]), is_admin: false, sex: fem(n) ? 'mulher' : 'homem', avatar_url: null, created_at: iso(now - (30 + i) * D) }));
+  const P = id => profiles.find(p => p.id === id);
+
+  const CATKM = { '5k': 5, '10k': 10, '21k': 21.0975 };
+  const results = [];
+  let rid = 0;
+  const addRes = (user, cat, time_s, daysAgo, extra = {}) => {
+    const km = CATKM[cat], src = extra.source || (rnd() < .7 ? 'gps' : 'chip'), full = Math.floor(km), per = time_s / km;
+    const splits = Array.from({ length: full }, (_, i) => Math.round(per * (1.03 - i * .012 + (rnd() - .5) * .05)));
+    const used = splits.reduce((a, b) => a + b, 0), last_m = Math.round((km - full) * 1000);
+    const ev = src === 'gps' ? { hash: 'h' + (rid + 1), duration_s: time_s + Math.round(rnd() * 240), splits, last_m: last_m || null, last_s: last_m ? Math.max(1, time_s - used) : null, elev_m: Math.round(20 + rnd() * 90), distance_m: Math.round(km * 1000 + rnd() * 60), start: iso(now - daysAgo * D - 6 * H),
+      checks: [{ name: 'Distância conferida pelo GPS', ok: true }, { name: 'Ritmo humano em todo o trajeto', ok: true }, { name: 'Sem pausas ou saltos no sinal', ok: true }, { name: 'Arquivo original do relógio', ok: true }] } : {};
+    if (src === 'gps' && !last_m) splits[splits.length - 1] += time_s - used;
+    const p = P(user);
+    results.push({ id: 'r' + (++rid), user_id: user, category: cat, time_s, level: extra.level || (src === 'chip' ? 'oficial' : 'validado'), status: 'aprovado', source: src, event: src === 'chip' ? pick(['Corrida do Forte 2026', 'Meia de Natal 2026', 'Night Run Natal']) : null,
+      box_id: p.box_id, distance_m: Math.round(km * 1000), evidence: ev, created_at: iso(now - daysAgo * D - rnd() * 10 * H), profiles: { name: p.name, city: p.city, avatar_url: p.avatar_url } });
+  };
+  profiles.slice(1).forEach((p, i) => {
+    const base = (fem(p.name) ? 1560 : 1380) + i * 23 + rnd() * 140;
+    addRes(p.id, '5k', Math.round(base), 1 + Math.floor(rnd() * 25));
+    if (rnd() < .75) addRes(p.id, '10k', Math.round(base * 2.1 + rnd() * 80), 2 + Math.floor(rnd() * 25));
+    if (rnd() < .4) addRes(p.id, '21k', Math.round(base * 4.65 + rnd() * 200), 3 + Math.floor(rnd() * 25));
+  });
+  addRes(ME, '5k', 1447, 0.2, { source: 'gps' });
+  addRes(ME, '5k', 1502, 9, { source: 'gps' });
+  addRes(ME, '10k', 3118, 4, { source: 'gps' });
+  addRes(ME, '21k', 7020, 16, { source: 'chip' });
+  results.sort((a, b) => b.created_at.localeCompare(a.created_at));
+
+  const kudos = [];
+  results.slice(0, 30).forEach(r => profiles.forEach(p => { if (p.id !== r.user_id && rnd() < .22) kudos.push({ user_id: p.id, result_id: r.id, created_at: r.created_at, profiles: { name: p.name, avatar_url: p.avatar_url }, results: { user_id: r.user_id } }); }));
+
+  const path = (lat, lon, pts, dLat, dLon) => Array.from({ length: pts }, (_, i) => [+(lat + dLat * i + Math.sin(i / 3) * .0006).toFixed(6), +(lon + dLon * i + Math.cos(i / 4) * .0005).toFixed(6)]);
+  const routes = [
+    { id: 'rt1', name: 'Via Costeira 5K', description: 'Plano, à beira-mar, do Parque das Dunas a Ponta Negra.', city: 'Natal', distance_m: 5000, elevation_m: 38, ref_points: path(-5.835, -35.186, 40, -.00085, -.00035) },
+    { id: 'rt2', name: 'Ponte Newton Navarro', description: 'Ida e volta na ponte, com subida forte.', city: 'Natal', distance_m: 4200, elevation_m: 96, ref_points: path(-5.765, -35.205, 30, .0005, .0011) },
+    { id: 'rt3', name: 'Parque da Cidade 10K', description: 'Trilha e asfalto, ideal para longão.', city: 'Natal', distance_m: 10000, elevation_m: 120, ref_points: path(-5.832, -35.231, 50, -.0004, .0007) }
+  ].map(r => ({ ...r, active: true, created_by: null, created_at: iso(now - 60 * D) }));
+  const route_results = [];
+  routes.forEach(r => profiles.forEach((p, i) => { if (rnd() < .5 || p.id === ME) route_results.push({ route_id: r.id, user_id: p.id, time_s: Math.round(r.distance_m / 1000 * (270 + i * 4 + rnd() * 60)), created_at: iso(now - rnd() * 20 * D), name: p.name, box_id: p.box_id }); }));
+
+  const ends = d => new Date(now + d * D).toISOString().slice(0, 10), starts = d => new Date(now - d * D).toISOString().slice(0, 10);
+  const challenges = [
+    { id: 'c1', title: 'Sub-25 no 5K', description: null, kind: 'beat', category: '5k', target: 1500, sponsor: null, starts_at: starts(10), ends_at: ends(20) },
+    { id: 'c2', title: '50 km em dezembro', description: null, kind: 'km', category: null, target: 50, sponsor: 'Assessoria Run+', starts_at: starts(11), ends_at: ends(19) },
+    { id: 'c3', title: 'Sub-50 no 10K', description: null, kind: 'beat', category: '10k', target: 3000, sponsor: null, starts_at: starts(5), ends_at: ends(40) }
+  ].map(c => ({ ...c, active: true, created_at: iso(now - 12 * D) }));
+  const challenge_members = [];
+  challenges.forEach(c => profiles.forEach((p, i) => { if (rnd() < .45) challenge_members.push({ challenge_id: c.id, user_id: p.id, joined_at: iso(now - 5 * D), completed_at: rnd() < .3 ? iso(now - D) : null }); }));
+  if (!challenge_members.some(m => m.challenge_id === 'c1' && m.user_id === ME)) challenge_members.push({ challenge_id: 'c1', user_id: ME, joined_at: iso(now - 5 * D), completed_at: iso(now - 3 * H) });
+  if (!challenge_members.some(m => m.challenge_id === 'c2' && m.user_id === ME)) challenge_members.push({ challenge_id: 'c2', user_id: ME, joined_at: iso(now - 5 * D), completed_at: null });
+
+  const notifications = [
+    { id: 'n1', user_id: ME, body: 'Corrida validada pelo GPS: Corrida 5K em 24:07. Você está em #3 em Natal.', kind: 'result', read: false, created_at: iso(now - 4 * H) },
+    { id: 'n2', user_id: ME, body: 'Camila Freire deu parabéns pela sua corrida.', kind: 'kudos', read: false, created_at: iso(now - 3 * H) },
+    { id: 'n3', user_id: ME, body: 'Desafio concluído: Sub-25 no 5K.', kind: 'challenge', read: true, created_at: iso(now - 3 * H) },
+    { id: 'n4', user_id: ME, body: 'Bruno Medeiros passou o seu tempo no 10K. Faltam 0:17 para retomar a posição.', kind: 'rank', read: true, created_at: iso(now - 2 * D) }
+  ];
+
+  const best = (rows, key) => { const m = new Map(); rows.forEach(r => { const k = key(r); if (!m.has(k) || m.get(k).time_s > r.time_s) m.set(k, r); }); return [...m.values()]; };
+  const bx = id => boxes.find(b => b.id === id);
+  const views = {
+    leaderboard: () => best(results.filter(r => r.status === 'aprovado' && r.level !== 'pessoal'), r => r.user_id + r.category).map(r => { const p = P(r.user_id); return { result_id: r.id, user_id: r.user_id, category: r.category, time_s: r.time_s, level: r.level, source: r.source, event: r.event, created_at: r.created_at, name: p.name, city: p.city, box_id: p.box_id, box_name: bx(p.box_id)?.name || null, sex: p.sex, avatar_url: p.avatar_url }; }),
+    route_leaderboard: () => best(route_results, r => r.route_id + r.user_id),
+    league_month: () => boxes.map(b => { const ids = profiles.filter(p => p.box_id === b.id).map(p => p.id); return { box_id: b.id, name: b.name, city: b.city, partner: b.partner, points: results.filter(r => ids.includes(r.user_id)).length * 10 + route_results.filter(r => ids.includes(r.user_id)).length * 5, athletes: ids.length }; })
+  };
+  const tables = { profiles, boxes, results, kudos, routes, route_results, challenges, challenge_members, notifications, box_coaches: [], coach_requests: [], push_subscriptions: [] };
+
+  const get = (row, path) => path.split('.').reduce((o, k) => o == null ? o : o[k], row);
+  const toast = msg => { try { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('bad'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600); } catch (e) {} };
+  const DEMO_MSG = 'Na demonstração isso não é salvo. Crie sua conta no app.';
+
+  function query(name) {
+    const st = { name, filters: [], order: null, limit: null, single: false, maybe: false, head: false, count: false, op: 'select', payload: null };
+    const q = {
+      select(cols, o) { if (st.op === 'select') { st.head = !!o?.head; st.count = !!o?.count; } return q; },
+      insert(v) { st.op = 'insert'; st.payload = v; return q; }, update(v) { st.op = 'update'; st.payload = v; return q; }, delete() { st.op = 'delete'; return q; }, upsert(v) { st.op = 'insert'; st.payload = v; return q; },
+      eq(c, v) { st.filters.push(r => get(r, c) === v); return q; }, neq(c, v) { st.filters.push(r => get(r, c) !== v); return q; },
+      lt(c, v) { st.filters.push(r => get(r, c) < v); return q; }, lte(c, v) { st.filters.push(r => get(r, c) <= v); return q; },
+      gt(c, v) { st.filters.push(r => get(r, c) > v); return q; }, gte(c, v) { st.filters.push(r => get(r, c) >= v); return q; },
+      in(c, v) { st.filters.push(r => v.includes(get(r, c))); return q; },
+      ilike(c, v) { const re = new RegExp('^' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*') + '$', 'i'); st.filters.push(r => re.test(get(r, c) || '')); return q; },
+      not(c, op, v) { st.filters.push(r => op === 'is' ? get(r, c) !== v : get(r, c) !== v); return q; },
+      is(c, v) { st.filters.push(r => get(r, c) === v); return q; },
+      order(c, o) { st.order = [c, o?.ascending !== false]; return q; }, limit(n) { st.limit = n; return q; }, range(a, b) { st.limit = b + 1; return q; },
+      single() { st.single = true; return q; }, maybeSingle() { st.maybe = true; return q; },
+      then(res, rej) { return Promise.resolve(run()).then(res, rej); }
+    };
+    function run() {
+      if (st.op !== 'select') { if (name !== 'kudos' && name !== 'notifications' && name !== 'challenge_members') toast(DEMO_MSG); return { data: st.single ? st.payload : null, error: null }; }
+      let rows = (views[name] ? views[name]() : tables[name] || []).filter(r => st.filters.every(f => f(r)));
+      if (st.order) { const [c, asc] = st.order; rows = rows.slice().sort((a, b) => (get(a, c) > get(b, c) ? 1 : get(a, c) < get(b, c) ? -1 : 0) * (asc ? 1 : -1)); }
+      const count = rows.length;
+      if (st.limit != null) rows = rows.slice(0, st.limit);
+      if (st.head) return { data: null, count, error: null };
+      if (st.single || st.maybe) return { data: rows[0] || null, count, error: null };
+      return { data: rows.map(r => ({ ...r })), count, error: null };
+    }
+    return q;
+  }
+
+  const user = { id: ME, email: 'demo@targettime.app', user_metadata: { name: 'Lucas Andrade' } };
+  const rpc = async (fn, args) => {
+    if (fn === 'challenge_progress') { const c = challenges.find(x => x.id === args?.cid); if (!c) return { data: 0 }; if (c.kind === 'km') return { data: 31.4 }; const b = views.leaderboard().find(r => r.user_id === ME && r.category === c.category); return { data: b ? b.time_s : 0 }; }
+    toast(DEMO_MSG); return { data: null, error: null };
+  };
+  window.supabase = { createClient: () => ({
+    from: query, rpc,
+    auth: { getUser: async () => ({ data: { user } }), getSession: async () => ({ data: { session: { user } } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+      signOut: async () => { location.href = '/app/'; return {}; }, signInWithPassword: async () => ({ data: { user }, error: null }), signUp: async () => ({ data: { user }, error: null }),
+      resetPasswordForEmail: async () => ({ error: null }), updateUser: async () => { toast(DEMO_MSG); return { error: null }; } },
+    storage: { from: () => ({ upload: async () => { toast(DEMO_MSG); return { error: { message: 'demo' } }; }, remove: async () => ({}), getPublicUrl: () => ({ data: { publicUrl: '' } }) }) },
+    functions: { invoke: async () => ({ data: null, error: { message: 'Na demonstração o envio de corridas está desativado. Crie sua conta para enviar o seu GPX.' } }) }
+  }) };
+  try { localStorage.setItem('tt-fr-' + ME, '1'); } catch (e) {}
+})();
