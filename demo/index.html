@@ -528,6 +528,23 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
 .scr.swiping{transition:none!important;animation:none!important;box-shadow:-20px 0 40px rgba(0,0,0,.6)}
 .scr.swipeback{transition:transform .28s cubic-bezier(.2,.8,.2,1)!important}
 .swipe-under{position:absolute;inset:0;z-index:0;background:#000;pointer-events:none}
+
+/* ===== painel ===== */
+.ptabs{display:flex;gap:6px;overflow-x:auto;margin:14px -20px 18px;padding:0 20px;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;height:38px;padding:0 16px;border-radius:999px;background:#161616;color:var(--mut);font:600 14px Inter,sans-serif;border:0;display:flex;align-items:center;gap:6px}
+.ptabs button[aria-selected=true]{background:var(--lime);color:#000}
+.pbadge{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#FF5A5A;color:#fff;font-size:12px;display:inline-grid;place-items:center}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#161616;border-radius:20px;padding:16px 16px 14px}
+.kpi b{display:block;font:italic 900 34px/1 Archivo,sans-serif;letter-spacing:-.02em}
+.kpi span{display:block;margin-top:6px;font:600 13px Inter,sans-serif;color:var(--mut)}
+.kpi i{display:block;margin-top:4px;font:600 12px Inter,sans-serif;font-style:normal;color:var(--lime)}
+.attn{display:block;width:100%;text-align:left;margin-top:12px;padding:16px;border:0;box-shadow:inset 0 0 0 1.5px rgba(212,245,66,.5);color:var(--ink)}
+.attn b{display:block;font-size:16px}.attn span{color:var(--mut);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px}
+.bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.bars i{display:block;width:100%;max-width:26px;border-radius:8px;background:var(--lime)}
+.bars span{font:600 10px Inter,sans-serif;color:var(--mut)}
 .scr{padding-top:calc(max(env(safe-area-inset-top),44px) + 34px)!important}.scr>.hdr{top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));margin-top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));padding-top:calc(max(env(safe-area-inset-top),44px) + 40px)}.demo-chip{position:absolute;left:50%;transform:translateX(-50%);top:max(env(safe-area-inset-top),8px);z-index:40;display:flex;gap:8px;align-items:center;white-space:nowrap;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(22,22,22,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:600 12px Inter,sans-serif;color:#A3A3A3;text-decoration:none}.demo-chip b{background:#D4F542;color:#000;border-radius:999px;padding:4px 10px;font-weight:700}
 </style>
 
@@ -666,7 +683,8 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
 
 <!-- PAINEL COACH / ADMIN -->
 <section class="scr" id="s-panel">
-  <div class="top" style="justify-content:flex-start"><button class="iconbtn" data-go="prof" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="disp" style="font-size:24px" id="panel-title">Painel</div></div>
+  <div class="hdr"><div class="l"><button class="rb" data-go="prof" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div class="t" id="panel-title">Painel</div><div class="r"></div></div>
+  <div class="sep bleed"></div>
   <div id="panel-body"></div>
 </section>
 
@@ -1522,7 +1540,7 @@ async function drawProf(){
   $('#p-av').innerHTML = avIn(profile.name, profile.avatar_url); $('#p-name').textContent = profile.name; $('#p-box').textContent = profile.city + (bx ? ' · ' + bx.name : '');
   $$('[data-ptab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ptab === ptab));
   ['prog','ativ','mais'].forEach(t => $('#pt-' + t).style.display = t === ptab ? 'flex' : 'none');
-  $('#p-panels').innerHTML = (coachOf.length ? `<button class="btn" data-panel="coach" style="margin-top:4px">Painel do coach</button>` : '') + (profile.is_admin ? `<button class="small" data-panel="admin" style="margin-top:12px;width:100%;height:50px;color:var(--gold);border-color:var(--gold)">Painel admin</button>` : '');
+  $('#p-panels').innerHTML = (coachOf.length ? `<button class="btn" data-panel="coach" style="margin-top:4px">Painel do treinador</button>` : '') + (profile.is_admin ? `<button class="small" data-panel="admin" style="margin-top:12px;width:100%;height:50px;color:var(--lime);border-color:var(--lime)">Painel do Target Time</button>` : '');
   if (profile.box_id && !coachOf.includes(profile.box_id)) sb.from('coach_requests').select('id').eq('user_id', me.id).eq('box_id', profile.box_id).eq('status', 'pendente').then(({ data }) => {
     if (cur !== 'prof') return; const d = document.createElement('div');
     d.innerHTML = data?.length ? `<div class="sub" style="margin-top:14px;text-align:center">Pedido de treinador da ${esc(bx?.name || 'equipe')} em análise. <button class="small" data-cancelcr="${data[0].id}" style="margin-left:6px">Cancelar</button></div>` : `<button class="small" data-coachreq="1" style="margin-top:12px;width:100%;height:50px">Sou treinador da ${esc(bx?.name || 'minha equipe')}</button>`;
@@ -1563,28 +1581,51 @@ function editProfile(){ openSheet(`<div class="grab"></div><div class="disp" sty
 
 /* ---------- painéis ---------- */
 let panelKind = 'coach';
-async function openPanel(kind){
-  panelKind = kind; go('panel'); $('#panel-title').textContent = kind === 'admin' ? 'Painel admin' : 'Painel do coach';
+let ptabA = 'resumo';
+const kpi = (v, l, hint) => `<div class="kpi"><b>${v}</b><span>${l}</span>${hint ? `<i>${hint}</i>` : ''}</div>`;
+async function openPanel(kind, tab){
+  panelKind = kind; if (tab) ptabA = tab; go('panel'); $('#panel-title').textContent = kind === 'admin' ? 'Painel do Target Time' : 'Painel do treinador';
   const body = $('#panel-body'); body.innerHTML = spinner;
   let q = sb.from('results').select('*, profiles!results_user_id_fkey(name)').eq('status','pendente').order('created_at');
   q = kind === 'admin' ? q.eq('level','oficial') : q.eq('level','validado').in('box_id', coachOf);
   const { data: pend, error } = await q;
   if (error) { body.innerHTML = `<div class="card empty">${esc(error.message)}</div>`; return; }
-  let html = `<div class="grp"><h4>${kind === 'admin' ? 'Resultados oficiais para conferir' : 'Simulados para validar'}</h4>` + (pend.length ? pend.map(r => `<div class="card" style="padding:14px;margin-top:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.profiles?.name)}</b><span class="tm">${fmt(r.time_s)}</span></div>
+  const pendHtml = `<div class="grp"><h4>${kind === 'admin' ? 'Provas oficiais para conferir' : 'Simulados para validar'}</h4>` + (pend.length ? pend.map(r => `<div class="card" style="padding:14px;margin-top:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.profiles?.name)}</b><span class="tm">${fmt(r.time_s)}</span></div>
     <div class="sub" style="margin-top:2px">${catOf(r.category).label} · ${r.level === 'oficial' ? esc(r.event || '') + ' · peito ' + esc(r.bib || '') : esc((boxes.find(b => b.id === r.box_id) || {}).name || '')} · ${ago(r.created_at)}</div>
-    ${r.level === 'oficial' ? `<a href="https://results.hyrox.com" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-size:13px;color:var(--lime)">Conferir em results.hyrox.com ↗</a><div class="field" style="margin-top:8px"><label class="lbl" for="fix-${r.id}">Tempo oficial (corrija se diferente)</label><input id="fix-${r.id}" value="${fmt(r.time_s)}" inputmode="numeric"></div>` : ''}
+    ${r.level === 'oficial' ? `<div class="sub" style="margin-top:8px;font-size:13px">Confira o tempo no site de resultados da cronometragem da prova.</div><div class="field" style="margin-top:8px"><label class="lbl" for="fix-${r.id}">Tempo oficial (corrija se diferente)</label><input id="fix-${r.id}" value="${fmt(r.time_s)}" inputmode="numeric"></div>` : ''}
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-review="${r.id}" data-ok="1" style="height:44px;font-size:15px">Aprovar</button><button class="small" data-review="${r.id}" data-ok="0" style="color:#FF8A8A;border-color:#FF8A8A55;flex:none">Recusar</button></div></div>`).join('') : '<div class="card empty">Nada pendente. Tudo em dia.</div>') + '</div>';
-  if (kind === 'admin') {
-    const { data: coaches } = await sb.from('box_coaches').select('box_id, user_id, profiles(name)');
-    const { data: creq } = await sb.from('coach_requests').select('id, note, created_at, box_id, profiles(name, city), boxes(name, city)').eq('status', 'pendente').order('created_at');
-    html += `<div class="grp"><h4>Pedidos de treinador</h4>${(creq||[]).length ? creq.map(c => `<div class="card" style="padding:14px;margin-bottom:10px"><b>${esc(c.profiles?.name || '')}</b> <span class="sub">· ${esc(c.profiles?.city || '')}</span><div class="sub" style="margin-top:2px">Quer ser treinador da <b style="color:var(--ink)">${esc(c.boxes?.name || '')}</b> (${esc(c.boxes?.city || '')})</div>${c.note ? `<div style="margin-top:8px;font-size:14px;background:#ffffff08;border-radius:10px;padding:8px 10px">${esc(c.note)}</div>` : ''}<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-crok="${c.id}" style="height:42px;font-size:14px">Aprovar</button><button class="small" data-crno="${c.id}" style="height:42px;color:var(--mut)">Recusar</button></div></div>`).join('') : '<div class="card empty" style="padding:14px">Nenhum pedido agora.</div>'}<div class="sub" style="font-size:12px;margin-top:6px">Ao aprovar, a equipe vira parceira e o treinador passa a validar os simulados dos atletas dela.</div></div>`;
-    const [{ data: allR }, { data: allC }] = await Promise.all([sb.from('routes').select('id, name, distance_m, active').order('created_at'), sb.from('challenges').select('id, title, ends_at, active').order('created_at', { ascending:false })]);
-    html += adminForms();
-    html += `<div class="grp"><h4>Percursos</h4><div class="list">${(allR||[]).map(r => `<div class="li"><div style="flex:1"><b>${esc(r.name)}</b><div class="sub" style="font-size:12px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km</div></div><button class="small" data-ract="${r.id}" data-v="${r.active ? 0 : 1}" style="${r.active ? 'color:var(--ok);border-color:var(--ok)' : ''}">${r.active ? '✓ Ativo' : 'Ativar'}</button></div>`).join('') || '<div class="li sub">Nenhum percurso ainda.</div>'}</div></div>`;
-    html += `<div class="grp"><h4>Desafios</h4><div class="list">${(allC||[]).map(c => `<div class="li"><div style="flex:1"><b>${esc(c.title)}</b><div class="sub" style="font-size:12px">até ${new Date(c.ends_at + 'T12:00').toLocaleDateString('pt-BR')}</div></div><button class="small" data-cact="${c.id}" data-v="${c.active ? 0 : 1}" style="${c.active ? 'color:var(--ok);border-color:var(--ok)' : ''}">${c.active ? '✓ Ativo' : 'Ativar'}</button></div>`).join('') || '<div class="li sub">Nenhum desafio ainda.</div>'}</div></div>`;
-    html += `<div class="grp"><h4>Equipes</h4><div class="list">${boxes.map(b => `<div class="li" style="flex-wrap:wrap"><div style="flex:1;min-width:150px"><div style="font-weight:600">${esc(b.name)}</div><div class="sub" style="font-size:12px">${esc(b.city)} · coaches: ${esc((coaches||[]).filter(c => c.box_id === b.id).map(c => c.profiles?.name).join(', ') || 'nenhum')}</div></div><button class="small" data-partner="${b.id}" data-v="${b.partner ? 0 : 1}" style="${b.partner ? 'color:var(--ok);border-color:var(--ok)' : ''}">${b.partner ? '✓ Parceira' : 'Tornar parceira'}</button><button class="small" data-addcoach="${b.id}">+ Coach</button></div>`).join('') || '<div class="li sub">Nenhuma equipe ainda.</div>'}</div></div>`;
+  if (kind !== 'admin') { body.innerHTML = pendHtml; return; }
+  const [{ data: st }, { data: coaches }, { data: creq }, { data: allR }, { data: allC }] = await Promise.all([
+    sb.rpc('admin_stats'), sb.from('box_coaches').select('box_id, user_id, profiles(name)'),
+    sb.from('coach_requests').select('id, note, created_at, box_id, profiles(name, city), boxes(name, city)').eq('status', 'pendente').order('created_at'),
+    sb.from('routes').select('id, name, distance_m, active').order('created_at'), sb.from('challenges').select('id, title, ends_at, active, sponsor').order('created_at', { ascending:false })]);
+  if (cur !== 'panel') return;
+  const S = st || {}, nConf = pend.length + (creq || []).length;
+  const tabs = [['resumo','Resumo'],['conferir','Conferir' + (nConf ? ` <em class="pbadge">${nConf}</em>` : '')],['percursos','Percursos'],['desafios','Desafios'],['equipes','Equipes']];
+  let html = `<div class="ptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-ptabA="${k}" aria-selected="${ptabA === k}">${l}</button>`).join('')}</div>`;
+  const forms = adminForms(), cut = forms.indexOf('<div class="grp"><h4>Novo desafio'), routeForm = forms.slice(0, cut), chalForm = forms.slice(cut);
+  if (ptabA === 'resumo') {
+    const wk = S.weekly || [], mx = Math.max(1, ...wk.map(w => w.n));
+    html += `<div class="kpis">${kpi(S.athletes ?? '–', 'Atletas', S.new_7d ? `+${S.new_7d} na semana` : '')}${kpi(S.active_month ?? '–', 'Correram no mês')}${kpi(S.results_month ?? '–', 'Tempos no mês', S.results_total ? `${S.results_total} no total` : '')}${kpi(S.challenges ?? '–', 'Desafios ativos', S.members ? `${S.members} inscrições` : '')}${kpi(S.routes ?? '–', 'Percursos ativos')}${kpi(S.push ?? '–', 'Com avisos ligados')}</div>
+      ${nConf ? `<button class="card attn" data-ptabA="conferir"><b>${nConf} ${nConf === 1 ? 'item espera' : 'itens esperam'} sua conferência</b><span>Provas oficiais e pedidos de treinador</span></button>` : ''}
+      <div class="grp"><h4>Cadastros por semana</h4><div class="card" style="padding:18px"><div class="bars">${wk.length ? wk.map(w => `<div title="${w.n}"><i style="height:${Math.max(6, w.n / mx * 100)}%"></i><span>${new Date(w.w + 'T12:00').toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' })}</span></div>`).join('') : '<div class="sub">Sem cadastros nas últimas semanas.</div>'}</div></div></div>
+      <div class="grp"><h4>Cidades com mais atletas</h4><div class="list">${(S.cities || []).map(c => `<div class="li"><div style="flex:1;font-weight:600">${esc(c.city)}</div><b>${c.n}</b></div>`).join('') || '<div class="li sub">Ainda sem atletas.</div>'}</div></div>
+      <div class="grp"><h4>Atalhos</h4><div style="display:flex;gap:10px"><button class="btn" data-ptabA="percursos" style="height:48px;font-size:15px">Novo percurso</button><button class="small" data-ptabA="desafios" style="height:48px;flex:1">Novo desafio</button></div></div>`;
   }
-  body.innerHTML = html;
+  if (ptabA === 'conferir') {
+    html += pendHtml + `<div class="grp"><h4>Pedidos de treinador</h4>${(creq||[]).length ? creq.map(c => `<div class="card" style="padding:14px;margin-bottom:10px"><b>${esc(c.profiles?.name || '')}</b> <span class="sub">· ${esc(c.profiles?.city || '')}</span><div class="sub" style="margin-top:2px">Quer ser treinador da <b style="color:var(--ink)">${esc(c.boxes?.name || '')}</b> (${esc(c.boxes?.city || '')})</div>${c.note ? `<div style="margin-top:8px;font-size:14px;background:#ffffff08;border-radius:10px;padding:8px 10px">${esc(c.note)}</div>` : ''}<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-crok="${c.id}" style="height:42px;font-size:14px">Aprovar</button><button class="small" data-crno="${c.id}" style="height:42px;color:var(--mut)">Recusar</button></div></div>`).join('') : '<div class="card empty" style="padding:14px">Nenhum pedido agora.</div>'}<div class="sub" style="font-size:12px;margin-top:6px">Ao aprovar, a equipe vira parceira e o treinador passa a validar os simulados dos atletas dela.</div></div>`;
+  }
+  if (ptabA === 'percursos') {
+    html += routeForm + `<div class="grp"><h4>Percursos cadastrados</h4><div class="list">${(allR||[]).map(r => `<div class="li"><div style="flex:1"><b>${esc(r.name)}</b><div class="sub" style="font-size:12px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km</div></div><button class="small" data-ract="${r.id}" data-v="${r.active ? 0 : 1}" style="${r.active ? 'color:var(--ok);border-color:var(--ok)' : ''}">${r.active ? '✓ Ativo' : 'Ativar'}</button></div>`).join('') || '<div class="li sub">Nenhum percurso ainda.</div>'}</div></div>`;
+  }
+  if (ptabA === 'desafios') {
+    const prog = Object.fromEntries((S.challenge_list || []).map(c => [c.id, c]));
+    html += chalForm + `<div class="grp"><h4>Desafios cadastrados</h4><div class="list">${(allC||[]).map(c => { const p = prog[c.id]; return `<div class="li"><div style="flex:1"><b>${esc(c.title)}</b><div class="sub" style="font-size:12px">até ${new Date(c.ends_at + 'T12:00').toLocaleDateString('pt-BR')}${c.sponsor ? ' · ' + esc(c.sponsor) : ''}${p ? ` · ${p.members} inscritos, ${p.done} concluíram` : ''}</div></div><button class="small" data-cact="${c.id}" data-v="${c.active ? 0 : 1}" style="${c.active ? 'color:var(--ok);border-color:var(--ok)' : ''}">${c.active ? '✓ Ativo' : 'Ativar'}</button></div>`; }).join('') || '<div class="li sub">Nenhum desafio ainda.</div>'}</div></div>`;
+  }
+  if (ptabA === 'equipes') {
+    html += `<div class="grp"><h4>Equipes</h4><div class="sub" style="font-size:13px;margin:-4px 0 10px">As equipes aparecem quando um atleta escolhe ou cria a dele no perfil.</div><div class="list">${boxes.map(b => `<div class="li" style="flex-wrap:wrap"><div style="flex:1;min-width:150px"><div style="font-weight:600">${esc(b.name)}</div><div class="sub" style="font-size:12px">${esc(b.city)} · treinadores: ${esc((coaches||[]).filter(c => c.box_id === b.id).map(c => c.profiles?.name).join(', ') || 'nenhum')}</div></div><button class="small" data-partner="${b.id}" data-v="${b.partner ? 0 : 1}" style="${b.partner ? 'color:var(--ok);border-color:var(--ok)' : ''}">${b.partner ? '✓ Parceira' : 'Tornar parceira'}</button><button class="small" data-addcoach="${b.id}">+ Treinador</button></div>`).join('') || '<div class="li sub">Nenhuma equipe ainda.</div>'}</div></div>`;
+  }
+  body.innerHTML = html + '<div style="height:30px"></div>';
 }
 function addCoach(){ openSheet(`<div class="grab"></div><div class="disp" style="font-size:22px">Adicionar coach</div><div class="field"><label class="lbl" for="c-q">Nome do atleta (como aparece no app)</label><input id="c-q" autocomplete="off"></div><div id="c-list" style="margin-top:10px"></div><button class="ghost" data-close>Cancelar</button>`); }
 
@@ -1682,6 +1723,7 @@ document.addEventListener('click', async e => {
     if (await insertResult({ category:'hyrox', time_s:t2, level:'pessoal', status:'aprovado', source:'manual' }, 'Salvo no seu perfil (não entra no ranking).')) go('prof'); return; }
   if (el = q('[data-delres]')) { const { error } = await sb.from('results').delete().eq('id', el.dataset.delres); if (error) toast(error.message, true); else toast('Envio cancelado'); drawProf(); return; }
   if (el = q('[data-panel]')) { openPanel(el.dataset.panel); return; }
+  if (el = q('[data-ptabA]')) { openPanel('admin', el.dataset.ptaba); return; }
   if (el = q('[data-review]')) { const id = el.dataset.review, ok = el.dataset.ok === '1'; let nt = null, reason = null;
     const fx = $('#fix-' + id); if (ok && fx) { nt = parse(fx.value); if (!nt) { toast('Tempo inválido', true); return; } }
     if (!ok) reason = 'não confirmado pela organização ou pelo coach';

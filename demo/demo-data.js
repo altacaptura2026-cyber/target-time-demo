@@ -127,6 +127,11 @@
   const user = { id: ME, email: 'demo@targettime.app', user_metadata: { name: 'Lucas Andrade' } };
   const rpc = async (fn, args) => {
     if (fn === 'challenge_progress') { const c = challenges.find(x => x.id === args?.cid); if (!c) return { data: 0 }; if (c.kind === 'km') return { data: 31.4 }; const b = views.leaderboard().find(r => r.user_id === ME && r.category === c.category); return { data: b ? b.time_s : 0 }; }
+    if (fn === 'admin_stats') { const mo = results.filter(r => new Date(r.created_at).getMonth() === new Date().getMonth());
+      return { data: { athletes: profiles.length, new_7d: 4, new_30d: 11, results_month: mo.length, results_total: results.length, active_month: new Set(mo.map(r => r.user_id)).size, pending: 0, teams: boxes.length, routes: routes.length, challenges: challenges.length, members: challenge_members.length, push: 9,
+        cities: [{ city: 'Natal', n: profiles.filter(p => p.city === 'Natal').length }, { city: 'Parnamirim', n: profiles.filter(p => p.city === 'Parnamirim').length }],
+        weekly: [3, 5, 2, 6, 4, 8, 7, 4].map((n, i) => ({ w: new Date(now - (7 - i) * 7 * D).toISOString().slice(0, 10), n })),
+        challenge_list: challenges.map(c => ({ id: c.id, title: c.title, sponsor: c.sponsor, ends_at: c.ends_at, members: challenge_members.filter(m => m.challenge_id === c.id).length, done: challenge_members.filter(m => m.challenge_id === c.id && m.completed_at).length })) } }; }
     toast(DEMO_MSG); return { data: null, error: null };
   };
   window.supabase = { createClient: () => ({
