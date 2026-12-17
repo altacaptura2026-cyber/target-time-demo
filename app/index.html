@@ -638,6 +638,14 @@ button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
 .trackw svg{display:block;width:100%;max-width:420px;margin:0 auto}
 .trackw p{margin:2px 0 14px;text-align:center;font:500 14px/1.4 Inter,sans-serif;color:#9AA3AD}
 @media (prefers-reduced-motion:reduce){.ltrk .st{animation:none}}
+
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.numt{position:relative;border-radius:12px;background:#12161B;color:#6B737D;padding:16px 6px 10px;text-align:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.numt.on{background:#F6F4EE;color:#0B0D10;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.numt .bh{top:6px;width:7px;height:7px}.numt .bh.l{left:6px}.numt .bh.r{right:6px}
+.numt b{display:block;font:900 52px/.9 'Big Shoulders Display',sans-serif}
+.numt span{display:block;margin-top:6px;font:700 10px/1.2 'JetBrains Mono',monospace;text-transform:uppercase}
+.numt.on:nth-child(1){transform:rotate(-1.5deg)}.numt.on:nth-child(2){transform:rotate(1deg)}.numt.on:nth-child(3){transform:rotate(-.6deg)}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -755,6 +763,7 @@ button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
   <div class="tiles pstats" id="p-stats"><div class="tile"><b>–</b><span>Recordes</span></div><div class="tile"><b>–</b><span>Percursos</span></div><div class="tile"><b>–</b><span>Desafios</span></div></div>
   <div class="tabs bleed" role="group" aria-label="Seção" style="margin-top:20px"><button data-ptab="prog" aria-pressed="true">Progresso</button><button data-ptab="ativ" aria-pressed="false">Atividades</button><button data-ptab="mais" aria-pressed="false">Mais</button></div>
   <div id="pt-prog" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
+    <div class="card" style="padding:18px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h3">Seus números</div><span class="sub" id="nums-n" style="font-size:13px"></span></div><div class="sub" style="font-size:13px;margin-top:2px">Sua posição em cada prova é o número que você veste.</div><div class="nums" id="p-nums"></div></div>
     <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Este mês</span><span class="sub" style="font-size:14px">Corrida</span></div><div class="sr" id="p-month"><div><span>Distância</span><b>–</b></div><div><span>Corridas</span><b>–</b></div><div><span>Tempo</span><b>–</b></div></div><div class="sub" style="font-size:13px;margin-top:18px">Últimas 12 semanas</div><div id="p-chart"></div></div>
     <div class="card" style="padding:18px 18px 8px"><div class="h3" style="font-size:20px">Previsões de desempenho</div><div class="sub" style="font-size:14px;margin-top:2px">Seu tempo projetado para a próxima prova</div><div id="p-pred" style="margin-top:6px"></div></div>
     <div class="card" style="padding:18px 18px 8px"><div class="h3" style="font-size:20px">Melhores marcas</div><div id="p-best" style="margin-top:6px"></div></div>
@@ -1138,6 +1147,16 @@ async function drawRank(){
   }
   $('#list').innerHTML = track + `<div class="lanes">${lanes}<u class="fline"></u></div>`;
 }
+async function drawNumbers(best, o = {}){
+  const box = $(o.box || '#p-nums'); if (!box) return; const scr = o.scr || 'prof', mine = !o.scr;
+  const cats = ['5k','10k','21k'], by = Object.fromEntries((best || []).map(r => [r.category, r]));
+  const pos = await Promise.all(cats.map(c => by[c] ? sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category', c).eq('city', by[c].city).lt('time_s', by[c].time_s).then(x => (x.count || 0) + 1) : null));
+  if (cur !== scr) return;
+  if ($('#nums-n') && mine) $('#nums-n').textContent = pos.filter(Boolean).length + ' de 3';
+  box.innerHTML = cats.map((c, i) => { const r = by[c], C = catOf(c);
+    return r ? `<button class="numt on" data-act="${r.result_id}"><i class="bh l"></i><i class="bh r"></i><b>${String(pos[i]).padStart(3, '0')}</b><span>${C.short.replace('Meia','21K')} · ${fmt(r.time_s)}</span></button>`
+      : `<button class="numt" ${mine ? 'data-go="send"' : 'disabled'}><b>–––</b><span>${C.short.replace('Meia','21K')} · ${mine ? 'conquistar' : 'sem número'}</span></button>`; }).join('');
+}
 const talk = s => s < 60 ? s + (s === 1 ? ' segundo' : ' segundos') : fmt(s);
 let rview = 'chegada'; try { rview = localStorage.getItem('tt-rview') || 'chegada'; } catch (_) {}
 let athFrom = 'rank';
@@ -1161,10 +1180,12 @@ async function openAthlete(uid, force){
     <div class="ath-st"><div><b>${best.length}</b><span>Recordes</span></div><div><b>${runs}</b><span>Corridas</span></div><div><b>${pos.length ? '#' + Math.min(...pos) : '–'}</b><span>Melhor posição</span></div></div>
     <div class="act-sec"><h4>Recordes</h4><div class="card" style="padding:4px 18px">${best.length ? best.sort((a, b) => (catOf(a.category).km || 99) - (catOf(b.category).km || 99)).map((r, i) => { const ps = r._pos;
       return `<button class="recrow" data-act="${r.result_id}" style="width:100%;text-align:left"><span class="recmed" style="background:${ps <= 3 ? med[ps - 1] : '#2A2A2A'};color:${ps <= 3 ? '#0B1120' : 'var(--ink)'}">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">${esc(catOf(r.category).label)}</b><span class="sub" style="display:block;font-size:14px">#${ps} em ${esc(r.city)} · ${lvBadge(r.level)}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`; }).join('') : '<div class="sub" style="padding:14px 0">Ainda sem tempos no ranking.</div>'}</div></div>
+    <div class="act-sec"><h4>Números</h4><div class="nums" id="ath-nums" style="margin-top:0"></div></div>
     <div class="act-sec"><h4>Troféus</h4><div class="card" style="padding:16px"><div class="tgrid" id="ath-tro" style="margin-top:0"></div></div></div>
     <div class="act-sec"><h4>Últimas corridas</h4><div class="list">${(all || []).slice(0, 8).map(r => `<div class="li" data-act="${r.id}" role="button" tabindex="0" style="cursor:pointer"><div style="flex:1"><div style="font-weight:600">${esc(catOf(r.category).label)}</div><div class="ver">${lvBadge(r.level)} · ${ago(r.created_at)}</div></div><div class="tm">${fmt(r.time_s)}</div></div>`).join('') || '<div class="li sub">Nenhuma corrida validada ainda.</div>'}</div></div>
     <div style="height:30px"></div>`;
   drawTrophies(best, all, { uid, scr: 'ath', box: '#ath-tro', count: null, earnedOnly: true, team: p.box_id });
+  drawNumbers(best, { scr: 'ath', box: '#ath-nums' });
 }
 function openTrust(){
   openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Como validamos os tempos</div><p class="sub">Só entram no ranking tempos com prova.</p>
@@ -1536,7 +1557,7 @@ async function openStory(spec, extra = {}){
     <div class="seg" id="st-mode" role="tablist" style="margin-bottom:14px"><button aria-pressed="true" data-stm="dark">Fundo preto</button><button aria-pressed="false" data-stm="photo">Sobre sua foto</button></div>
     <input type="file" id="st-photo" accept="image/*" hidden>
     <div id="st-prev" style="min-height:300px;display:flex;align-items:center;justify-content:center">${spinner}</div><div id="st-act"></div>`);
-  try { await Promise.all(['italic 900 100px Archivo','500 40px Inter','600 40px Inter','700 40px Inter','800 40px Inter'].map(f => document.fonts.load(f))); } catch(_) {}
+  try { await Promise.all(["900 100px 'Big Shoulders Display'","700 40px 'JetBrains Mono'","500 40px 'JetBrains Mono'",'500 40px Inter','700 40px Inter','800 40px Inter'].map(f => document.fonts.load(f))); } catch(_) {}
   let av = null; if (profile.avatar_url) { try { av = new Image(); av.crossOrigin = 'anonymous'; av.src = profile.avatar_url; await av.decode(); } catch(_) { av = null; } }
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const L = '#D4F542';
@@ -1546,51 +1567,55 @@ async function openStory(spec, extra = {}){
     x.strokeStyle = '#F5F5F2'; x.lineWidth = 30; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); x.moveTo(208, 282); x.lineTo(240, 318); x.lineTo(326, 212); x.stroke(); x.restore(); };
   const ctext = (txt, y, font, col, cx = W / 2) => { x.font = font; x.fillStyle = col; x.textAlign = 'center'; x.fillText(txt, cx, y); x.textAlign = 'left'; };
   function draw(photo){
+    const BS = "'Big Shoulders Display', sans-serif", MO = "'JetBrains Mono', monospace", PAPER = '#F6F4EE', INK = '#0B0D10';
+    const num = String(pos).padStart(3, '0'), ts = fmt(+t), where = kind === 'route' ? 'no percurso' : city;
     x.clearRect(0, 0, W, H);
     if (photo) {
-      const s = Math.max(W / photo.width, H / photo.height), pw = photo.width * s, ph = photo.height * s; x.drawImage(photo, (W - pw) / 2, (H - ph) / 2, pw, ph);
-      let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(.28, 'rgba(0,0,0,.05)'); g.addColorStop(.5, 'rgba(0,0,0,.25)'); g.addColorStop(1, 'rgba(0,0,0,.92)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      const sc = Math.max(W / photo.width, H / photo.height), pw = photo.width * sc, ph = photo.height * sc; x.drawImage(photo, (W - pw) / 2, (H - ph) / 2, pw, ph);
+      const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(.25, 'rgba(0,0,0,.05)'); g.addColorStop(.5, 'rgba(0,0,0,.2)'); g.addColorStop(1, 'rgba(0,0,0,.92)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     } else {
       x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
-      const g = x.createRadialGradient(W / 2, 760, 40, W / 2, 760, 620); g.addColorStop(0, 'rgba(212,245,66,.16)'); g.addColorStop(.55, 'rgba(212,245,66,.04)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      // rastro e linha de chegada
+      const lx = 800, sy = 300;
+      const sg = x.createLinearGradient(0, 0, lx, 0); sg.addColorStop(0, 'rgba(212,245,66,0)'); sg.addColorStop(1, 'rgba(212,245,66,.95)');
+      x.fillStyle = sg; x.beginPath(); x.roundRect(-40, sy, lx + 40, 64, [0, 32, 32, 0]); x.fill();
+      x.shadowColor = 'rgba(255,255,255,.8)'; x.shadowBlur = 30; x.fillStyle = '#fff'; x.fillRect(lx, 240, 6, 1320); x.shadowBlur = 0;
+      ctext('CHEGADA', 1596, `700 24px ${MO}`, '#8B949E', lx + 3);
     }
-    // marca
-    mark(W / 2 - 52 - 96 * 104 / 320, 120 - 96 * 104 / 320, 104 / 320);
-    x.font = 'italic 900 44px Archivo, sans-serif'; const w1 = x.measureText('TARGET ').width, w2 = x.measureText('TIME').width, x0 = (W - w1 - w2) / 2;
-    x.fillStyle = '#fff'; x.fillText('TARGET', x0, 300); x.fillStyle = L; x.fillText('TIME', x0 + w1, 300);
-    // anel e tempo
-    const k = photo ? .7 : 1, cy = photo ? 1180 : 800, R = photo ? 232 : 330;
-    if (photo) { x.fillStyle = 'rgba(0,0,0,.42)'; x.beginPath(); x.arc(W / 2, cy, R - 11, 0, Math.PI * 2); x.fill(); }
-    if (!photo) { x.shadowColor = 'rgba(212,245,66,.55)'; x.shadowBlur = 50; }
-    ring(W / 2, cy, R, 22, 1, photo ? 'rgba(255,255,255,.18)' : '#1C1C1C');
-    const frac = kind === 'route' || +pos === 1 ? 1 : Math.max(.12, 1 - (+pos - 1) / 20);
-    ring(W / 2, cy, R, 22, frac, L); x.shadowBlur = 0;
-    ctext(title.toUpperCase().slice(0, 28), cy - 120 * k, `700 ${Math.round(38 * k)}px Inter, sans-serif`, photo ? 'rgba(255,255,255,.8)' : '#A3A3A3');
-    const ts = fmt(+t); ctext(ts, cy + 62 * k, `italic 900 ${Math.round((ts.length > 5 ? 158 : 196) * k)}px Archivo, sans-serif`, '#fff');
-    if (km) ctext(paceOf(+t, km), cy + 138 * k, `600 ${Math.round(44 * k)}px Inter, sans-serif`, L);
-    // posição
-    const py = cy + R + (photo ? 130 : 150), pk = photo ? .82 : 1;
-    x.font = `italic 900 ${Math.round(150 * pk)}px Archivo, sans-serif`; const ptx = '#' + pos, pw2 = x.measureText(ptx).width;
-    x.font = '700 52px Inter, sans-serif'; const sub = kind === 'route' ? 'no percurso' : 'em ' + city, sw = x.measureText(sub).width, tot = pw2 + 28 + sw, px0 = (W - tot) / 2;
-    x.font = `italic 900 ${Math.round(150 * pk)}px Archivo, sans-serif`; x.fillStyle = L; x.fillText(ptx, px0, py);
-    x.font = '700 52px Inter, sans-serif'; x.fillStyle = '#fff'; x.fillText(sub, px0 + pw2 + 28, py - 8);
-    // selo
-    x.font = '700 36px Inter, sans-serif'; const bt = '✓  ' + badge, bw = x.measureText(bt).width + 64, by = py + (photo ? 44 : 60);
-    x.fillStyle = photo ? 'rgba(0,0,0,.45)' : '#161616'; x.beginPath(); x.roundRect((W - bw) / 2, by, bw, 76, 38); x.fill(); x.strokeStyle = 'rgba(212,245,66,.45)'; x.lineWidth = 2; x.stroke();
-    ctext(bt, by + 50, '700 36px Inter, sans-serif', L);
+    // nome da marca
+    x.font = `900 62px ${BS}`; const w1 = x.measureText('TARGET').width, wb = x.measureText('|').width, w2 = x.measureText('TIME').width, x0 = (W - w1 - wb - w2 - 8) / 2;
+    x.fillStyle = '#fff'; x.fillText('TARGET', x0, 170); x.fillStyle = L; x.fillText('|', x0 + w1 + 4, 170); x.fillStyle = '#fff'; x.fillText('TIME', x0 + w1 + wb + 8, 170);
+    // número de peito
+    const k = photo ? .82 : 1, bw = 880 * k, bh = 600 * k, bcx = W / 2, bcy = photo ? 1230 : 800;
+    x.save(); x.translate(bcx, bcy); x.rotate(-2 * Math.PI / 180); x.scale(k, k);
+    x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 60; x.shadowOffsetY = 30; x.fillStyle = PAPER; x.beginPath(); x.roundRect(-440, -300, 880, 600, 34); x.fill(); x.shadowBlur = 0; x.shadowOffsetY = 0;
+    x.fillStyle = '#000'; [[-400, -260], [400, -260], [-400, 260], [400, 260]].forEach(([hx, hy]) => { x.beginPath(); x.arc(hx, hy, 15, 0, Math.PI * 2); x.fill(); });
+    x.fillStyle = L; x.fillRect(206, -300, 6, 600);
+    x.fillStyle = INK; x.font = `700 30px ${MO}`; x.textAlign = 'left'; x.fillText(title.toUpperCase().slice(0, 22), -352, -238); x.textAlign = 'right'; x.fillText(String(where).toUpperCase().slice(0, 16), 352, -238);
+    x.textAlign = 'center'; x.font = `900 400px ${BS}`; x.fillText(num, -10, 108);
+    x.fillRect(-380, 150, 760, 6);
+    x.textAlign = 'left'; x.font = `700 28px Inter, sans-serif`; x.fillText(profile.name.toUpperCase().slice(0, 22), -380, 200); x.font = `700 72px ${MO}`; x.fillText(ts, -380, 268); const tsw = x.measureText(ts).width;
+    if (km) { x.font = `500 28px ${MO}`; x.fillText(paceOf(+t, km), -380 + tsw + 22, 266); }
+    x.font = '800 26px Inter, sans-serif'; const bt = badge.toUpperCase(), btw = x.measureText(bt).width + 40; x.fillStyle = L; x.beginPath(); x.roundRect(380 - btw, 214, btw, 52, 10); x.fill(); x.fillStyle = INK; x.textAlign = 'center'; x.fillText(bt, 380 - btw / 2, 250);
+    x.restore(); x.textAlign = 'left';
+    // frase
+    const fy0 = bcy + bh / 2 + (photo ? 96 : 130);
+    const phrase = +pos === 1 ? (kind === 'route' ? 'Rei do percurso.' : 'Ninguém cruzou a linha antes.') : `Número ${num} ${kind === 'route' ? 'no percurso' : 'em ' + city}.`;
+    if (!photo) { x.font = '700 46px Inter, sans-serif'; const pw3 = x.measureText(phrase).width; x.fillStyle = '#000'; x.fillRect((W - pw3) / 2 - 24, fy0 - 52, pw3 + 48, 76); }
+    ctext(phrase, fy0, '700 46px Inter, sans-serif', '#fff');
     // parciais
     const sp = Array.isArray(extra?.splits) ? extra.splits.filter(n => n > 0) : [];
     if (!photo && sp.length >= 2) {
-      const n = Math.min(sp.length, 21), arr = sp.slice(0, n), mx = Math.max(...arr), mn = Math.min(...arr), bw2 = Math.min(64, (W - 220) / n - 12), gap = 12, tw3 = n * bw2 + (n - 1) * gap, sx = (W - tw3) / 2, base = 1640, hmax = 120;
-      ctext('Parciais por km', base - hmax - 34, '600 30px Inter, sans-serif', '#737373');
-      arr.forEach((v, i) => { const h = 30 + (hmax - 30) * (mx === mn ? 1 : (mx - v) / (mx - mn)); x.fillStyle = v === mn ? L : '#2E2E2E'; x.beginPath(); x.roundRect(sx + i * (bw2 + gap), base - h, bw2, h, 10); x.fill(); });
+      const n = Math.min(sp.length, 21), arr = sp.slice(0, n), mx = Math.max(...arr), mn = Math.min(...arr), bw2 = Math.min(56, (W - 260) / n - 10), gp = 10, tw3 = n * bw2 + (n - 1) * gp, sx = (W - tw3) / 2, base = 1500, hmax = 110;
+      ctext('PARCIAIS POR KM', base - hmax - 30, `700 22px ${MO}`, '#8B949E');
+      arr.forEach((v, i) => { const h = 28 + (hmax - 28) * (mx === mn ? 1 : (mx - v) / (mx - mn)); x.fillStyle = v === mn ? L : '#2A2F36'; x.beginPath(); x.roundRect(sx + i * (bw2 + gp), base - h, bw2, h, 8); x.fill(); });
     }
     // atleta
-    const fy = 1790; let nx = 0;
-    x.font = '700 44px Inter, sans-serif'; const nm = profile.name.slice(0, 24), nw = x.measureText(nm).width, aw = av ? 96 + 24 : 0, fx = (W - aw - nw) / 2;
+    const fy = 1770; let nx = 0;
+    x.font = '700 42px Inter, sans-serif'; const nm = profile.name.slice(0, 24), nw = x.measureText(nm).width, aw = av ? 96 + 24 : 0, fx = (W - aw - nw) / 2;
     if (av) { x.save(); x.beginPath(); x.arc(fx + 48, fy - 16, 48, 0, Math.PI * 2); x.clip(); x.drawImage(av, fx, fy - 64, 96, 96); x.restore(); x.strokeStyle = L; x.lineWidth = 5; x.beginPath(); x.arc(fx + 48, fy - 16, 50, 0, Math.PI * 2); x.stroke(); nx = 120; }
     x.fillStyle = '#fff'; x.fillText(nm, fx + nx, fy);
-    ctext('targettime.altatour.online', 1870, '500 30px Inter, sans-serif', photo ? 'rgba(255,255,255,.7)' : '#5C5C5C');
+    ctext('targettime.altatour.online', 1850, `500 26px ${MO}`, photo ? 'rgba(255,255,255,.75)' : '#6B737D');
     const url = c.toDataURL('image/png');
     $('#st-prev').innerHTML = `<img class="story-img" src="${url}" alt="Arte do seu tempo para os Stories">`;
     $('#st-act').innerHTML = `<button class="btn" id="st-share" style="margin-top:16px">Compartilhar</button><a class="ghost" href="${url}" download="target-time.png" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Baixar imagem</a>`;
@@ -1665,6 +1690,7 @@ async function drawProf(){
   const [{ data: best }, { data: all }] = await Promise.all([sb.from('leaderboard').select('*').eq('user_id', me.id), sb.from('results').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(300)]);
   if (cur !== 'prof') return;
   drawTrophies(best, all);
+  drawNumbers(best);
   Promise.all([sb.from('route_results').select('route_id').eq('user_id', me.id), sb.from('challenge_members').select('challenge_id').eq('user_id', me.id)]).then(([{ data: rr }, { data: cm }]) => {
     const n = [(best||[]).length, new Set((rr||[]).map(x => x.route_id)).size, (cm||[]).length];
     $$('#p-stats b').forEach((b, i) => b.textContent = n[i]); });
