@@ -78,6 +78,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </style>
 </head>
 <body>
+<aside class="deskside" aria-label="Sobre o Target Time">
+  <svg width="56" height="56" viewBox="96 96 320 320" aria-hidden="true"><circle cx="256" cy="272" r="97" fill="none" stroke="#D4F542" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="86.1 100" transform="rotate(272 256 272)"/><rect x="216" y="112" width="80" height="30" rx="15" fill="#D4F542"/><rect x="245" y="136" width="22" height="34" rx="4" fill="#D4F542"/><path d="M208 282L240 318L326 212" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="ds-brand">TARGET <b>TIME</b></div>
+  <p class="ds-h">Feito para levar no bolso.</p>
+  <p class="ds-t">No computador você usa tudo normalmente. No celular fica melhor: abra <b>targettime.altatour.online/app</b> e toque em <b>Adicionar à tela de início</b> para usar como aplicativo.</p>
+  <a class="ds-l" href="/">Conheça o Target Time</a>
+</aside>
 <div class="phone" id="app">
 <svg class="tex" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"><defs><pattern id="ln" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><line x1="0" y1="0" x2="0" y2="12" stroke="#D4F542" stroke-opacity=".045" stroke-width="1.5"/></pattern></defs><rect width="390" height="844" fill="url(#ln)"/><g fill="none" stroke="#D4F542" stroke-opacity=".08" stroke-width="1.2"><circle cx="370" cy="110" r="50"/><circle cx="370" cy="110" r="90"/><circle cx="370" cy="110" r="130"/><circle cx="370" cy="110" r="170"/><circle cx="370" cy="110" r="210"/><circle cx="370" cy="110" r="250"/><circle cx="370" cy="110" r="290"/></g><g fill="none" stroke="#F5F3EE" stroke-opacity=".035"><circle cx="-20" cy="780" r="120"/><circle cx="-20" cy="780" r="170"/><circle cx="-20" cy="780" r="220"/></g></svg>
 <svg class="feet" id="feet" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice"></svg>
@@ -545,6 +552,16 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
 .bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
 .bars i{display:block;width:100%;max-width:26px;border-radius:8px;background:var(--lime)}
 .bars span{font:600 10px Inter,sans-serif;color:var(--mut)}
+
+/* computador: coluna do app em tela cheia, sem moldura de celular */
+@media(min-width:520px){body{background:#000}.phone{border-radius:0!important;height:100dvh!important;max-width:480px;box-shadow:-1px 0 0 #1C1C1C,1px 0 0 #1C1C1C!important}}
+
+.deskside{display:none}
+@media(min-width:1100px){.deskside{display:flex;flex-direction:column;gap:14px;position:fixed;top:50%;transform:translateY(-50%);left:max(48px,calc(50% - 240px - 400px));width:330px;color:#fff}
+.ds-brand{font:italic 900 26px/1 Archivo,sans-serif;letter-spacing:-.01em}.ds-brand b{color:var(--lime);font-weight:900}
+.ds-h{margin:14px 0 0;font:italic 900 40px/1.02 Archivo,sans-serif;letter-spacing:-.02em}
+.ds-t{margin:0;color:#A3A3A3;font:400 16px/1.6 Inter,sans-serif}.ds-t b{color:#fff;font-weight:600}
+.ds-l{margin-top:6px;color:var(--lime);font:600 15px Inter,sans-serif;text-decoration:none}.ds-l:hover{text-decoration:underline}}
 .scr{padding-top:calc(max(env(safe-area-inset-top),44px) + 34px)!important}.scr>.hdr{top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));margin-top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));padding-top:calc(max(env(safe-area-inset-top),44px) + 40px)}.demo-chip{position:absolute;left:50%;transform:translateX(-50%);top:max(env(safe-area-inset-top),8px);z-index:40;display:flex;gap:8px;align-items:center;white-space:nowrap;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(22,22,22,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:600 12px Inter,sans-serif;color:#A3A3A3;text-decoration:none}.demo-chip b{background:#D4F542;color:#000;border-radius:999px;padding:4px 10px;font-weight:700}
 </style>
 
@@ -578,7 +595,7 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
     <div class="disp brand" style="font-size:30px"><svg width="48" height="48" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><rect x="56" y="16" width="8" height="10" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="12" stroke-linecap="round"/><line class="hand" x1="60" y1="70" x2="60" y2="44" stroke="#D4F542" stroke-width="5" stroke-linecap="round" opacity=".6"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div>
     <h1 class="disp" style="font-size:36px;line-height:1.05;margin:24px 0 8px">Seu tempo.<br>Sua posição.<br><span class="lime">Seu próximo alvo.</span></h1>
-    <p style="color:var(--soft);margin:0">Ranking verificado de corrida e Hyrox.</p>
+    <p style="color:var(--soft);margin:0">Ranking verificado de corrida.</p>
     <div class="tabs" role="group" aria-label="Acesso"><button data-auth="login" aria-pressed="true">Entrar</button><button data-auth="signup" aria-pressed="false">Criar conta</button></div>
     <form id="f-auth" novalidate>
       <div class="field" id="fld-name" hidden><label class="lbl" for="a-name">Seu nome (aparece no ranking)</label><input id="a-name" maxlength="40" autocomplete="name"></div>
@@ -657,7 +674,7 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
 
 <!-- PERFIL -->
 <section class="scr" id="s-prof">
-  <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="t"></div><div class="r"><button class="rb" id="b-edit" aria-label="Editar perfil"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></div>
+  <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="t"></div><div class="r"><button class="rb" id="b-settings" aria-label="Configurações e sair"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="pf"><div class="av" id="p-av"></div><div style="flex:1;min-width:0"><div class="h2" id="p-name" style="font-size:25px"></div><div class="sub" id="p-box" style="font-size:16px;margin-top:2px"></div></div></div>
   <div style="display:flex;gap:10px;margin-top:18px"><button class="pill2" id="b-edit3b" data-editp="1">Editar perfil</button><button class="pill2" id="b-shareprof">Compartilhar perfil</button></div>
   <div class="tabs bleed" role="group" aria-label="Seção" style="margin-top:20px"><button data-ptab="prog" aria-pressed="true">Progresso</button><button data-ptab="ativ" aria-pressed="false">Atividades</button><button data-ptab="mais" aria-pressed="false">Mais</button></div>
@@ -1705,7 +1722,11 @@ document.addEventListener('click', async e => {
     if (error) { $('#nc-err').textContent = error.message; return; } toast('Desafio criado'); openPanel('admin'); return; }
   if (q('#b-bell')) { openNotifs(); return; }
   if (q('#b-edit') || q('#b-edit2')) { editProfile(); return; }
-  if (q('#b-logout')) { await sb.auth.signOut(); me = profile = null; go('welcome'); return; }
+  if (q('#b-settings')) { openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;margin-bottom:6px">Configurações</div><div class="sub" style="margin-bottom:14px">${esc(me?.email || '')}</div>
+    <div class="list"><button class="li" data-editp="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Editar perfil</span><span class="sub">›</span></button><button class="li" data-gomais="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Notificações, termos e privacidade</span><span class="sub">›</span></button></div>
+    <button class="btn" id="b-logout" style="margin-top:18px;background:#2A1414;color:#FF8A8A">Sair da conta</button><button class="ghost" data-close>Fechar</button>`); return; }
+  if (q('[data-gomais]')) { closeSheet(); ptab = 'mais'; drawProf(); return; }
+  if (q('#b-logout')) { closeSheet(); await sb.auth.signOut(); me = profile = null; go('welcome'); toast('Você saiu da conta'); return; }
   if (el = q('[data-smode]')) { sendMode = el.dataset.smode; drawSend(); return; }
   if (el = q('[data-hxmode]')) { hxMode = el.dataset.hxmode; drawSend(); return; }
   if (el = q('[data-kudo]')) { if (el.disabled) return; const id = el.dataset.kudo, on = el.getAttribute('aria-pressed') === 'true';
