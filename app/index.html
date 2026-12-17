@@ -23,7 +23,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-750x1334.png">
 <title>Target Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;1,800;1,900&family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: atlético, direto, competitivo
    IDEA: um cronômetro de pulso — tudo gira em torno do tempo a bater
@@ -598,6 +598,46 @@ button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
 .btn:active,.go:active,.rb:active,.small:active,.pill2:active,.ck2:active{transform:scale(.97)}
 .btn,.go,.rb,.small,.pill2,.ck2{transition:transform .15s cubic-bezier(.3,1.4,.4,1)}
 .row:active{background:#1C1C1C}
+
+/* ===== marca nova: a linha, a pista, o número ===== */
+.wm{font:900 24px/1 'Big Shoulders Display',sans-serif;font-style:normal;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.wm i{font-style:normal;color:var(--lime);margin:0 1px}
+.bibw{margin-top:18px}
+.bib{position:relative;border-radius:14px;background:#F6F4EE;color:#0B0D10;padding:16px 18px 14px;transform:rotate(-1.2deg);box-shadow:0 16px 34px rgba(0,0,0,.55);overflow:hidden}
+.bh{position:absolute;top:9px;width:10px;height:10px;border-radius:50%;background:#000}.bh.l{left:9px}.bh.r{right:9px}
+.bibtop{display:flex;justify-content:space-between;padding:0 16px;font:700 11px/1 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+.bibmid{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.bibn{font:900 104px/.84 'Big Shoulders Display',sans-serif;letter-spacing:-.01em}
+.bibt{text-align:right;position:relative;z-index:1}
+.bibt b{display:block;font:700 28px/1 'JetBrains Mono',monospace;letter-spacing:-.02em}
+.bibt span{display:block;margin-top:5px;font:500 12px/1 'JetBrains Mono',monospace}
+.bibt em{display:inline-block;margin-top:8px;font:800 11px/1 Inter,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.03em;background:#D4F542;padding:5px 8px;border-radius:5px}
+.bibline{position:absolute;top:0;bottom:0;right:38%;width:2px;background:#D4F542}
+.tale{margin-top:18px;font:500 16px/1.4 Inter,sans-serif;color:#D5DBE1}.tale b{color:#fff}
+.seg2{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#12161B}
+.seg2 button{height:34px;padding:0 16px;border-radius:9px;font:700 13px Inter,sans-serif;color:#8B949E}
+.seg2 button[aria-pressed=true]{background:#fff;color:#000}
+.lanes{position:relative}
+.lane{display:flex;align-items:center;width:100%;height:52px;border-top:1px solid rgba(255,255,255,.07);text-align:left;color:var(--ink)}
+.ltrk{position:relative;flex:1;min-width:0;height:52px;display:block}
+.ltrk .st{position:absolute;left:0;top:16px;height:20px;border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(255,255,255,0),#E9EEF2);opacity:.5;transform-origin:left center;animation:laneRun 1.3s cubic-bezier(.16,.84,.3,1) both}
+.lane.you .st{background:linear-gradient(90deg,rgba(212,245,66,0),#D4F542);opacity:1}
+@keyframes laneRun{from{transform:scaleX(0)}}
+.lnm{position:absolute;inset:0;display:flex;align-items:center;gap:8px;min-width:0;padding-right:10px}
+.lnm em{font:700 11px/1 'JetBrains Mono',monospace;font-style:normal;color:#8B949E;flex:none}
+.lane.you .lnm em{color:var(--lime)}
+.lnm .av{width:28px;height:28px;font-size:11px;flex:none}
+.lnm b{font:700 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px #000}
+.lnm small{font-weight:600;font-size:11px;color:var(--lime)}
+.ltm{width:78px;flex:none;padding-left:14px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.ltm b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.lane.you .ltm b{color:var(--lime)}
+.ltm small{display:block;font-size:10px;color:#8B949E;margin-top:2px}
+.fline{position:absolute;top:-6px;bottom:-6px;right:78px;width:2px;background:#fff;box-shadow:0 0 14px rgba(255,255,255,.7);pointer-events:none}
+.lane:active{background:rgba(255,255,255,.04)}
+.trackw svg{display:block;width:100%;max-width:420px;margin:0 auto}
+.trackw p{margin:2px 0 14px;text-align:center;font:500 14px/1.4 Inter,sans-serif;color:#9AA3AD}
+@media (prefers-reduced-motion:reduce){.ltrk .st{animation:none}}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -653,7 +693,7 @@ button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
 
 <!-- RANKING + FEED -->
 <section class="scr" id="s-rank">
-  <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="disp brand" style="font-size:22px"><svg width="26" height="26" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="13" stroke-linecap="round"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div><div class="r"><button class="rb" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button></div></div>
+  <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="disp brand" style="font-size:22px"><span class="wm">TARGET<i>|</i>TIME</span></div><div class="r"><button class="rb" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button></div></div>
   <div class="sep bleed"></div>
   <div id="start" class="bleed"></div>
   <div class="tabs bleed" role="group" aria-label="Visão" style="margin-top:6px"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="feed" aria-pressed="false">Feed</button></div>
@@ -663,7 +703,7 @@ button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
     <div class="chips" id="sexes" role="group" aria-label="Categoria" style="margin-top:10px"></div>
     <div id="mecard" style="margin:0 18px"></div>
     <div id="coach" style="margin:0 18px"></div>
-    <div class="secrow" style="padding:22px 18px 10px"><span class="h3">Classificação</span><button id="b-trust" class="lnk" style="font-size:14px;min-height:32px">Como validamos?</button></div>
+    <div class="secrow" style="padding:22px 18px 10px"><span class="seg2" id="rview" role="group" aria-label="Forma de ver o ranking"><button data-rv="chegada" aria-pressed="true">Chegada</button><button data-rv="pista" aria-pressed="false">Pista</button></span><button id="b-trust" class="lnk" style="font-size:14px;min-height:32px">Como validamos?</button></div>
     <div id="list" style="display:flex;flex-direction:column;gap:2px;margin:0 18px"></div>
   </div>
   <div id="v-feed" class="bleed" style="display:none;flex-direction:column;margin-top:10px"></div>
@@ -1071,19 +1111,35 @@ async function drawRank(){
   if (yi >= 0) {
     const r = rows[yi], gap = yi > 0 ? r.time_s - rows[yi-1].time_s : 0;
     const sub = yi === 0 ? (rows.length > 1 ? 'Você lidera! O 2º está a ' + fmt(rows[1].time_s - r.time_s) + '.' : 'Você é o primeiro aqui.') : 'Faltam ' + fmt(gap) + ' para passar ' + esc(rows[yi-1].name) + (C.km ? ' · pace alvo ' + paceOf(rows[yi-1].time_s - 1, C.km) : '');
-    const tot = rows.length, pct = Math.max(1, Math.round((yi + 1) / tot * 100));
-    $('#mecard').innerHTML = `<div class="hero2"><div class="h2top"><span>Sua posição · ${C.label}</span>${tot > 4 ? `<em>Top ${pct}%</em>` : ''}</div>
-      <div class="h2mid"><div class="h2pos"><i>#</i>${yi+1}<small>de ${tot}</small></div><div class="h2time"><b>${fmt(r.time_s)}</b>${C.km ? `<span>${paceOf(r.time_s, C.km)}</span>` : ''}</div></div>
-      <div class="h2sub">${sub}</div>
-      <div class="h2act"><button class="go" data-go="send">Bater meu tempo</button><button class="sharebtn" data-story="cat:${cat}:${yi+1}:${r.time_s}:${r.level}" aria-label="Compartilhar nos Stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`;
+    const tot = rows.length;
+    const num = String(yi + 1).padStart(3, '0'), lead = yi === 0;
+    const tale = lead ? (rows.length > 1 ? `${esc(rows[1].name.split(' ')[0])} chegou <b>${talk(rows[1].time_s - r.time_s)}</b> depois de você.` : 'Você é o primeiro nome nesta linha de chegada.') : `Você chegou <b>${talk(gap)}</b> depois de ${esc(rows[yi-1].name.split(' ')[0])}.`;
+    $('#mecard').innerHTML = `<div class="bibw"><div class="bib"><i class="bh l"></i><i class="bh r"></i><div class="bibtop"><span>${esc(C.label)}</span><span>${esc(scope === 'city' ? (profile?.city || '') : scope === 'all' ? 'Brasil' : 'Minha equipe')}</span></div>
+      <div class="bibmid"><div class="bibn">${num}</div><div class="bibt"><b>${fmt(r.time_s)}</b>${C.km ? `<span>${paceOf(r.time_s, C.km)}</span>` : ''}<em>${lead ? 'Você lidera' : 'de ' + tot + ' atletas'}</em></div></div><u class="bibline"></u></div>
+      <div class="tale">${tale}</div>
+      <div class="h2act"><button class="go" data-go="send">${lead ? 'Defender o ' + num : 'Buscar o ' + String(yi).padStart(3, '0')}</button><button class="sharebtn" data-story="cat:${cat}:${yi+1}:${r.time_s}:${r.level}" aria-label="Compartilhar nos Stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`;
   } else {
     $('#mecard').innerHTML = `<div class="hero2"><div class="h2top"><span>${C.label}</span>${rows.length ? `<em>${rows.length} ${rows.length === 1 ? 'atleta' : 'atletas'}</em>` : ''}</div><div class="h1" style="font-size:26px;margin-top:12px">Você ainda não está neste ranking</div><div class="h2sub" style="margin-top:8px">${rows.length ? 'O tempo a bater para entrar no pódio é ' + fmt(rows[Math.min(2, rows.length - 1)].time_s) + '.' : 'Seja o primeiro nome desta lista.'}</div><div class="h2act"><button class="go" data-go="send">Enviar minha corrida</button></div></div>`;
   }
-  const medal = ['#D4F542','#C9D3E6','#E0A96D'];
-  $('#list').innerHTML = rows.length ? rows.map((r,i) => { const you = r.user_id === me.id;
-    return `<button class="row ${i<3?'top3':''} ${you?'you':''}" data-ath="${r.user_id}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div class="av" ${you?'style="background:var(--lime);color:var(--bg)"':''}>${avIn(r.name, r.avatar_url)}</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}${you?' <span class="lime" style="font-size:12px">(você)</span>':''}</div><div class="ver">${lvBadge(r.level)}<span class="vx">· ${esc(r.box_name || srcLabel(r))}</span></div></div><div class="tm">${fmt(r.time_s)}</div></button>`; }).join('')
-    : `<div class="card empty">Ninguém no ranking ainda.<br>Seja o primeiro: envie seu tempo e garanta o topo.</div>`;
+  $$('#rview [data-rv]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rv === rview));
+  if (!rows.length) { $('#list').innerHTML = `<div class="card empty">Ninguém cruzou esta linha ainda.<br>Envie seu tempo e seja o 001.</div>`; return; }
+  const t0 = rows[0].time_s, maxGap = Math.max(30, rows[rows.length - 1].time_s - t0);
+  const lanes = rows.map((r, i) => { const you = r.user_id === me.id, g = r.time_s - t0;
+    return `<button class="lane ${you ? 'you' : ''}" data-ath="${r.user_id}"><span class="ltrk"><i class="st" style="width:${(100 - g / maxGap * 58).toFixed(1)}%;animation-delay:${Math.min(i, 12) * 60}ms"></i><span class="lnm"><em>${String(i + 1).padStart(3, '0')}</em><span class="av">${avIn(r.name, r.avatar_url)}</span><b>${esc(r.name)}${you ? ' <small>(você)</small>' : ''}</b></span></span><span class="ltm"><b>${fmt(r.time_s)}</b><small>${g ? '+' + fmt(g) : 'líder'}</small></span></button>`; }).join('');
+  let track = '';
+  if (rview === 'pista') {
+    const W = 280, H = 330, rad = 96, cx = W / 2, st = H - 2 * rad, per = 2 * st + 2 * Math.PI * rad, ymid = H / 2 + 20, half = st / 2, lap = Math.max(300, maxGap * 1.3);
+    const pt = u => { let d = (u * per) % per; if (d < half) return [cx + rad, ymid + d]; d -= half; if (d < Math.PI * rad) { const a = d / rad; return [cx + rad * Math.cos(a), ymid + half + rad * Math.sin(a)]; } d -= Math.PI * rad; if (d < st) return [cx - rad, ymid + half - d]; d -= st; const a = Math.PI + d / rad; return [cx + rad * Math.cos(a), ymid - half + rad * Math.sin(a)]; };
+    const show = rows.map((r, i) => ({ r, i })).filter(o => o.i < 12 || o.r.user_id === me.id), lab = new Set(show.filter(o => o.i < 5 || o.r.user_id === me.id).map(o => o.i));
+    const dots = show.reverse().map(({ r, i }) => { const you = r.user_id === me.id, [x, y] = pt((r.time_s - t0) / lap), lx = x >= cx ? x + 16 : x - 16;
+      return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${you ? 10 : 7}" fill="${you ? '#D4F542' : '#fff'}" opacity="${you ? 1 : Math.max(.3, .9 - i * .06).toFixed(2)}"/>` + (lab.has(i) ? `<text x="${lx.toFixed(0)}" y="${(y + 4).toFixed(0)}" text-anchor="${x >= cx ? 'start' : 'end'}" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="${you ? '#D4F542' : '#C9D1D9'}">${String(i + 1).padStart(3, '0')} ${esc(r.name.split(' ')[0])}</text>` : ''); }).join('');
+    const ref = yi >= 0 ? rows[yi] : rows[0], [fx, fy] = pt(0);
+    track = `<div class="trackw"><svg viewBox="-74 0 ${W + 148} ${H + 40}" role="img" aria-label="Pista vista de cima com os atletas posicionados pela diferença de tempo"><rect x="${cx - rad}" y="20" width="${2 * rad}" height="${H}" rx="${rad}" fill="none" stroke="#12161B" stroke-width="40"/><rect x="${cx - rad}" y="20" width="${2 * rad}" height="${H}" rx="${rad}" fill="none" stroke="#2A323C" stroke-width="1.5" stroke-dasharray="6 8"/><line x1="${fx - 24}" y1="${fy - 14}" x2="${fx + 24}" y2="${fy - 14}" stroke="#fff" stroke-width="2.5"/>${dots}<text x="${cx}" y="${H / 2 + 4}" text-anchor="middle" font-family="Big Shoulders Display,sans-serif" font-weight="900" font-size="60" fill="#fff">${fmt(ref.time_s)}</text><text x="${cx}" y="${H / 2 + 30}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#D4F542">${yi === 0 && rows[1] ? fmt(rows[1].time_s - ref.time_s) + ' de vantagem' : yi > 0 ? fmt(ref.time_s - t0) + ' atrás do líder' : 'tempo do líder'}</text></svg><p>Se todos largassem juntos hoje, a volta final seria assim.</p></div>`;
+  }
+  $('#list').innerHTML = track + `<div class="lanes">${lanes}<u class="fline"></u></div>`;
 }
+const talk = s => s < 60 ? s + (s === 1 ? ' segundo' : ' segundos') : fmt(s);
+let rview = 'chegada'; try { rview = localStorage.getItem('tt-rview') || 'chegada'; } catch (_) {}
 let athFrom = 'rank';
 async function openAthlete(uid, force){
   closeSheet(); if (uid === me.id && !force) { go('prof'); return; }
@@ -1763,6 +1819,7 @@ document.addEventListener('click', async e => {
     if (error) { $('#nc-err').textContent = error.message; return; } toast('Desafio criado'); openPanel('admin'); return; }
   if (q('#b-bell')) { openNotifs(); return; }
   if (q('#b-edit') || q('#b-edit2')) { editProfile(); return; }
+  if (el = q('[data-rv]')) { rview = el.dataset.rv; try { localStorage.setItem('tt-rview', rview); } catch (_) {} drawRank(); return; }
   if (q('#b-settings')) { openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;margin-bottom:6px">Configurações</div><div class="sub" style="margin-bottom:14px">${esc(me?.email || '')}</div>
     <div class="list"><button class="li" data-editp="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Editar perfil</span><span class="sub">›</span></button><button class="li" data-gomais="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Notificações, termos e privacidade</span><span class="sub">›</span></button></div>
     <button class="btn" id="b-logout" style="margin-top:18px;background:#2A1414;color:#FF8A8A">Sair da conta</button><button class="ghost" data-close>Fechar</button>`); return; }
