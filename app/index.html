@@ -756,6 +756,11 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 .tgrid.clip{max-height:96px;overflow:hidden}
 #nav button{position:relative}
 #nav #chat-n{top:4px;right:calc(50% - 22px)}
+
+/* ===== afiliados ===== */
+.afflink{display:flex;align-items:center;gap:10px;margin-top:12px;padding:6px 6px 6px 14px;border-radius:14px;background:#0B0B0B;box-shadow:inset 0 0 0 1px #2A2A2A}
+.afflink span{flex:1;min-width:0;font:500 13px 'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.afflink .go{height:38px;padding:0 16px;font-size:14px;flex:none}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -946,6 +951,22 @@ const paceOf = (t, km) => { const p = t / km; return Math.floor(p/60) + ':' + St
 
 if (!window.supabase) { document.body.innerHTML = '<p style="color:#fff;padding:30px;font-family:sans-serif">Não foi possível carregar o app. Verifique sua internet e recarregue a página.</p>'; throw new Error('supabase-js não carregou'); }
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
+/* afiliados: guarda o código do link (?ref=) até a pessoa criar a conta */
+try { const rc = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+  if (rc.length >= 3) { if (localStorage.getItem('tt-ref') !== rc) { localStorage.setItem('tt-ref', rc); sb.rpc('ref_click', { p_code: rc }).then(() => {}, () => {}); } history.replaceState(null, '', location.pathname); } } catch (_) {}
+let myAff = [];
+async function affInit(){ if (!me) return;
+  try { const rc = localStorage.getItem('tt-ref'); if (rc && profile) { const { data: okc } = await sb.rpc('claim_ref', { p_code: rc }); if (okc === true || (profile.created_at && Date.now() - new Date(profile.created_at) > 7 * 864e5)) localStorage.removeItem('tt-ref'); } } catch (_) {}
+  const { data } = await sb.rpc('affiliate_stats'); myAff = (Array.isArray(data) ? data : []).filter(a => a.mine); }
+const affLink = c => location.origin + '/?ref=' + c;
+const affNums = a => `<div class="tiles" style="margin-top:12px"><div class="tile"><b>${a.clicks}</b><span>Cliques</span></div><div class="tile"><b>${a.signups}</b><span>Contas criadas</span></div><div class="tile"><b>${a.actives}</b><span>Já correram</span></div></div>`;
+function openAff(){ const a = myAff[0]; if (!a) return;
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Painel de afiliado</div><div class="sub" style="margin-top:2px">${esc(a.name)}${a.active ? '' : ' · link pausado'}</div>
+    <div class="afflink"><span>${esc(affLink(a.code).replace('https://', ''))}</span><button class="go" data-affcopy="${a.code}">Copiar</button></div>
+    <button class="small" data-affshare="${a.code}" style="width:100%;height:46px;margin-top:10px">Compartilhar meu link</button>
+    ${affNums(a)}<div class="sub" style="font-size:13px;margin-top:10px">${a.last30} ${a.last30 === 1 ? 'conta criada' : 'contas criadas'} nos últimos 30 dias. “Já correram” conta quem teve ao menos uma corrida validada.</div>
+    <div class="grp"><h4>Quem entrou pelo seu link</h4>${a.recent.length ? `<div class="list">${a.recent.map(r => `<div class="li"><span style="flex:1;min-width:0"><b>${esc(r.name || 'Atleta')}</b><span class="sub" style="display:block;font-size:13px">${esc(r.city || '')}${r.city ? ' · ' : ''}${ago(r.at)}</span></span><span class="sub" style="font-size:13px;${r.active ? 'color:var(--lime);font-weight:700' : ''}">${r.active ? '✓ já correu' : 'ainda não correu'}</span></div>`).join('')}</div>` : '<div class="card empty">Ninguém ainda. Compartilhe o link nos seus Stories e na bio.</div>'}</div>
+    <button class="ghost" data-close>Fechar</button>`); }
 
 /* pegadas */
 { const N = 22, P = [];
@@ -1062,7 +1083,7 @@ async function loadMe(){
   profile = p; boxes = bx || []; coachOf = (co || []).map(x => x.box_id);
   if (!profile) { obStart(); return; }
   if (profile.city && profile.city !== 'Natal' && !CITIES.includes(profile.city)) CITIES.splice(CITIES.length - 1, 0, profile.city);
-  go(cur === 'auth' || cur === 'onb' ? 'rank' : cur); refreshBell();
+  go(cur === 'auth' || cur === 'onb' ? 'rank' : cur); refreshBell(); affInit();
 }
 let pendingAvatar = null;
 function profileForm(host){
@@ -1375,7 +1396,7 @@ async function drawFeed(){
 const ROOMS = [['geral','Geral','Tudo sobre corrida'],['5k','Sala 5K','Para quem corre ou vai estrear nos 5 km'],['10k','Sala 10K','Treinos, ritmo e provas de 10 km'],['15k','Sala 15K','Rodagem longa e provas de 15 km'],['21k','Sala 21K','Meia maratona: preparo e estratégia']];
 let chatTab = 'rooms', th = null, thCh = null, thPoll = null, thMsgs = [], thFrom = 'chat', myBlocks = null;
 const hm = c => new Date(c).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-async function refreshChatN(){ if (!me) return; const { data } = await sb.rpc('dm_unread'); const b = $('#chat-n'); if (!b) return; if (data > 0) { b.textContent = data > 9 ? '9+' : data; b.hidden = false; } else b.hidden = true; }
+async function refreshChatN(){ if (!me) return; try { if (localStorage.getItem('tt-ref')) affInit(); } catch (_) {} const { data } = await sb.rpc('dm_unread'); const b = $('#chat-n'); if (!b) return; if (data > 0) { b.textContent = data > 9 ? '9+' : data; b.hidden = false; } else b.hidden = true; }
 async function loadBlocks(){ if (myBlocks) return myBlocks; const { data } = await sb.from('blocks').select('blocked').eq('blocker', me.id); return myBlocks = new Set((data || []).map(x => x.blocked)); }
 async function drawChat(){
   const box = $('#chat-body'); $$('#chat-seg [data-ct]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ct === chatTab)); box.innerHTML = spinner;
@@ -2037,7 +2058,7 @@ async function openPanel(kind, tab){
   if (cur !== 'panel') return;
   const S = st || {}, nConf = pend.length + (creq || []).length;
   const repG = []; (reps || []).forEach(r => { const k = r.post_id ? 'p:' + r.post_id : r.comment_id ? 'c:' + r.comment_id : r.room_message_id ? 'm:' + r.room_message_id : 'u:' + r.id; let g = repG.find(x => x.k === k); if (!g) repG.push(g = { k, r, n: 0 }); g.n++; });
-  const tabs = [['resumo','Resumo'],['conferir','Conferir' + (nConf ? ` <em class="cbadge">${nConf}</em>` : '')],['denuncias','Denúncias' + (repG.length ? ` <em class="cbadge">${repG.length}</em>` : '')],['percursos','Percursos'],['desafios','Desafios'],['equipes','Equipes']];
+  const tabs = [['resumo','Resumo'],['conferir','Conferir' + (nConf ? ` <em class="cbadge">${nConf}</em>` : '')],['denuncias','Denúncias' + (repG.length ? ` <em class="cbadge">${repG.length}</em>` : '')],['afiliados','Afiliados'],['percursos','Percursos'],['desafios','Desafios'],['equipes','Equipes']];
   let html = `<div class="ptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-ptabA="${k}" aria-selected="${ptabA === k}">${l}</button>`).join('')}</div>`;
   const forms = adminForms(), cut = forms.indexOf('<div class="grp"><h4>Novo desafio'), routeForm = forms.slice(0, cut), chalForm = forms.slice(cut);
   if (ptabA === 'resumo') {
@@ -2051,6 +2072,15 @@ async function openPanel(kind, tab){
   }
   if (ptabA === 'conferir') {
     html += pendHtml + `<div class="grp"><h4>Pedidos de treinador</h4>${(creq||[]).length ? creq.map(c => `<div class="card" style="padding:14px;margin-bottom:10px"><b>${esc(c.profiles?.name || '')}</b> <span class="sub">· ${esc(c.profiles?.city || '')}</span><div class="sub" style="margin-top:2px">Quer ser treinador da <b style="color:var(--ink)">${esc(c.boxes?.name || '')}</b> (${esc(c.boxes?.city || '')})</div>${c.note ? `<div style="margin-top:8px;font-size:14px;background:#ffffff08;border-radius:10px;padding:8px 10px">${esc(c.note)}</div>` : ''}<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-crok="${c.id}" style="height:42px;font-size:14px">Aprovar</button><button class="small" data-crno="${c.id}" style="height:42px;color:var(--mut)">Recusar</button></div></div>`).join('') : '<div class="card empty" style="padding:14px">Nenhum pedido agora.</div>'}<div class="sub" style="font-size:12px;margin-top:6px">Ao aprovar, a equipe vira parceira e o treinador passa a validar os simulados dos atletas dela.</div></div>`;
+  }
+  if (ptabA === 'afiliados') { const { data: affs } = await sb.rpc('affiliate_stats'); const L = Array.isArray(affs) ? affs : [];
+    html += `<div class="grp"><h4>Novo afiliado</h4><div class="card" style="padding:14px"><div class="sub">Cada influenciador ganha um link próprio. Você acompanha quem clicou, quem criou conta e quem já correu.</div>
+      <div class="field"><label class="lbl" for="af-name">Nome do influenciador</label><input id="af-name" maxlength="60" placeholder="Ana Corredora" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="af-code">Código do link (letras e números)</label><input id="af-code" maxlength="20" placeholder="anacorre" autocomplete="off" autocapitalize="none"></div>
+      <div class="field"><label class="lbl" for="af-email">E-mail da conta dele no app (opcional)</label><input id="af-email" type="email" placeholder="para ele ver o próprio painel" autocomplete="off"></div>
+      <div class="err" id="af-err" role="alert"></div><button class="btn" id="b-affnew" style="margin-top:8px">Criar afiliado</button></div></div>
+      <div class="grp"><h4>Afiliados (${L.length})</h4>${L.length ? L.map(a => `<div class="card" style="padding:14px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><b>${esc(a.name)}</b><div class="sub" style="font-size:13px">${a.active ? '' : 'Pausado · '}${a.linked ? 'vê o próprio painel' : 'sem conta ligada'}</div></div><button class="small" data-afftog="${a.id}" data-on="${a.active ? 1 : 0}" style="color:var(--mut)">${a.active ? 'Pausar' : 'Reativar'}</button></div>
+        <div class="afflink"><span>${esc(affLink(a.code).replace('https://', ''))}</span><button class="go" data-affcopy="${a.code}">Copiar</button></div>${affNums(a)}</div>`).join('') : '<div class="card empty">Nenhum afiliado ainda.</div>'}</div>`;
   }
   if (ptabA === 'denuncias') {
     html += `<div class="grp"><h4>Publicações denunciadas</h4>${repG.length ? repG.map(({ k, r, n }) => { const isP = !!r.post_id, isM = k[0] === 'm' || k[0] === 'u', who = (isM ? r.reported : (isP ? r.posts : r.comments)?.profiles)?.name || 'Atleta';
@@ -2157,7 +2187,7 @@ document.addEventListener('click', async e => {
   if (q('#b-edit') || q('#b-edit2')) { editProfile(); return; }
   if (el = q('[data-rv]')) { closeSheet(); rview = el.dataset.rv; try { localStorage.setItem('tt-rview', rview); } catch (_) {} drawRank(); return; }
   if (q('#b-settings')) { openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;margin-bottom:6px">Configurações</div><div class="sub" style="margin-bottom:14px">${esc(me?.email || '')}</div>
-    <div class="list"><button class="li" data-editp="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Editar perfil</span><span class="sub">›</span></button><button class="li" id="b-shareprof" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Compartilhar perfil</span><span class="sub">›</span></button><button class="li" data-gomais="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">${profile?.is_admin ? 'Painel, notificações e privacidade' : 'Notificações, termos e privacidade'}</span><span class="sub">›</span></button><button class="li" id="b-hidecounts" role="switch" aria-checked="${!!profile.hide_counts}" style="width:100%;text-align:left"><span style="flex:1"><b style="font-weight:600">Ocultar números de curtidas e comentários</b><small class="sub" style="display:block;font-size:13px;margin-top:2px">Você não vê as contagens no feed, e ninguém vê as das suas publicações.</small></span><span class="sw ${profile.hide_counts ? 'on' : ''}"></span></button><button class="li" id="b-sharemap" role="switch" aria-checked="${!!profile.share_map}" style="width:100%;text-align:left"><span style="flex:1"><b style="font-weight:600">Mostrar o mapa das minhas corridas</b><small class="sub" style="display:block;font-size:13px;margin-top:2px">Vale para as próximas corridas. Os outros veem o trajeto sem os primeiros e os últimos 200 m. Desligar apaga os trajetos guardados.</small></span><span class="sw ${profile.share_map ? 'on' : ''}"></span></button></div>
+    <div class="list"><button class="li" data-editp="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Editar perfil</span><span class="sub">›</span></button>${myAff.length ? `<button class="li" id="b-aff" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Painel de afiliado</span><span class="sub">›</span></button>` : ''}<button class="li" id="b-shareprof" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Compartilhar perfil</span><span class="sub">›</span></button><button class="li" data-gomais="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">${profile?.is_admin ? 'Painel, notificações e privacidade' : 'Notificações, termos e privacidade'}</span><span class="sub">›</span></button><button class="li" id="b-hidecounts" role="switch" aria-checked="${!!profile.hide_counts}" style="width:100%;text-align:left"><span style="flex:1"><b style="font-weight:600">Ocultar números de curtidas e comentários</b><small class="sub" style="display:block;font-size:13px;margin-top:2px">Você não vê as contagens no feed, e ninguém vê as das suas publicações.</small></span><span class="sw ${profile.hide_counts ? 'on' : ''}"></span></button><button class="li" id="b-sharemap" role="switch" aria-checked="${!!profile.share_map}" style="width:100%;text-align:left"><span style="flex:1"><b style="font-weight:600">Mostrar o mapa das minhas corridas</b><small class="sub" style="display:block;font-size:13px;margin-top:2px">Vale para as próximas corridas. Os outros veem o trajeto sem os primeiros e os últimos 200 m. Desligar apaga os trajetos guardados.</small></span><span class="sw ${profile.share_map ? 'on' : ''}"></span></button></div>
     <button class="btn" id="b-logout" style="margin-top:18px;background:#2A1414;color:#FF8A8A">Sair da conta</button><button class="ghost" data-close>Fechar</button>`); return; }
   if (q('[data-gomais]')) { closeSheet(); ptab = 'mais'; drawProf(); return; }
   if (q('#b-logout')) { closeSheet(); await sb.auth.signOut(); me = profile = null; go('welcome'); toast('Você saiu da conta'); return; }
@@ -2196,6 +2226,14 @@ document.addEventListener('click', async e => {
   if (el = q('[data-tog]')) { const t = $('#' + el.dataset.tog), open = t.hidden; t.hidden = !open; el.textContent = open ? 'Ocultar' : 'Ver'; el.setAttribute('aria-expanded', open); return; }
   if (el = q('[data-togc]')) { const t = $('#' + el.dataset.togc), open = t.classList.contains('clip'); t.classList.toggle('clip', !open); el.textContent = open ? 'Ver menos' : 'Ver todos'; el.setAttribute('aria-expanded', open); return; }
   if (el = q('[data-meetopen]')) { const m = (window._meets || []).find(x => x.id === el.dataset.meetopen); if (m) openSheet(`<div class="grab"></div><div class="meets" style="margin:6px 0 0">${meetHtml([m], window._meetPres || [])}</div><button class="ghost" data-close>Fechar</button>`); return; }
+  if (q('#b-aff')) { openAff(); return; }
+  if (el = q('[data-affcopy]')) { const u = affLink(el.dataset.affcopy); try { await navigator.clipboard.writeText(u); toast('Link copiado'); } catch (_) { toast(u); } return; }
+  if (el = q('[data-affshare]')) { const u = affLink(el.dataset.affshare); try { if (navigator.share) await navigator.share({ title: 'Target Time', text: 'Vem disputar o ranking de corrida comigo no Target Time', url: u }); else { await navigator.clipboard.writeText(u); toast('Link copiado'); } } catch (_) {} return; }
+  if (q('#b-affnew')) { const n = $('#af-name').value.trim(), c = $('#af-code').value.trim().toLowerCase(), err = $('#af-err');
+    if (n.length < 2) { err.textContent = 'Informe o nome.'; return; } if (!/^[a-z0-9]{3,20}$/.test(c)) { err.textContent = 'O código precisa ter de 3 a 20 letras ou números, sem espaço.'; return; }
+    const { data, error } = await sb.rpc('admin_save_affiliate', { p_name: n, p_code: c, p_email: $('#af-email').value.trim() });
+    if (error || data !== 'ok') { err.textContent = error ? error.message : data; return; } toast('Afiliado criado'); openPanel('admin', 'afiliados'); return; }
+  if (el = q('[data-afftog]')) { const { error } = await sb.rpc('admin_toggle_affiliate', { p_id: el.dataset.afftog, p_active: el.dataset.on !== '1' }); if (error) toast('Não foi possível', true); openPanel('admin', 'afiliados'); return; }
   if (q('#b-newpost')) { newPost(); return; }
   if (q('#b-np')) { const btn = q('#b-np'); if (!pendingPost) { $('#np-err').textContent = 'Escolha uma foto.'; return; }
     btn.disabled = true; btn.textContent = 'Publicando…';

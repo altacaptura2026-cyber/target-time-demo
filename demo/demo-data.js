@@ -167,6 +167,9 @@
   const rpc = async (fn, args) => {
     if (fn === 'challenge_progress') { const c = challenges.find(x => x.id === args?.cid); if (!c) return { data: 0 }; if (c.kind === 'km') return { data: 31.4 }; const b = views.leaderboard().find(r => r.user_id === ME && r.category === c.category); return { data: b ? b.time_s : 0 }; }
     if (fn === 'log_my_numbers') return { data: null, error: null };
+    if (fn === 'ref_click' || fn === 'claim_ref') return { data: false, error: null };
+    if (fn === 'affiliate_stats') return { data: [{ id: 'af1', code: 'lucascorre', name: 'Lucas Andrade', active: true, clicks: 214, signups: 37, last30: 21, actives: 19, mine: true, linked: true, created_at: iso(now - 40 * D),
+      recent: profiles.slice(3, 11).map((u, i) => ({ name: u.name.split(' ')[0], city: u.city, at: iso(now - (i * 2 + 1) * D), active: i % 3 !== 1 })) }], error: null };
     if (fn === 'dm_unread') return { data: dm_messages.filter(m => m.recipient === ME && !m.read_at).length, error: null };
     if (fn === 'dm_thread') { dm_messages.forEach(m => { if (m.sender === args.peer && m.recipient === ME) m.read_at = m.read_at || iso(Date.now()); }); return { data: dm_messages.filter(m => (m.sender === args.peer && m.recipient === ME) || (m.sender === ME && m.recipient === args.peer)).sort((a, b) => a.created_at < b.created_at ? -1 : 1).map(m => ({ id: m.id, sender: m.sender, body: m.body, created_at: m.created_at })), error: null }; }
     if (fn === 'my_conversations') { const by = {}; dm_messages.slice().sort((a, b) => a.created_at < b.created_at ? -1 : 1).forEach(m => { const peer = m.sender === ME ? m.recipient : m.sender; by[peer] = m; });

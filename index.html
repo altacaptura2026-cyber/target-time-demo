@@ -277,5 +277,11 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
   requestAnimationFrame(step);
 })();
 </script>
+<script>
+// afiliados: guarda o código do link (?ref=) para quando a pessoa criar a conta
+try { var rc = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+  if (rc.length >= 3 && localStorage.getItem('tt-ref') !== rc) { localStorage.setItem('tt-ref', rc);
+    fetch('https://nquxfysqwwsuhyoobnfl.supabase.co/rest/v1/rpc/ref_click', { method: 'POST', headers: { apikey: 'sb_publishable_EhfNiEHpfaDcDAZoT38GOQ_j69NlOSp', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: rc }) }).catch(function(){}); } } catch (e) {}
+</script>
 </body>
 </html>
