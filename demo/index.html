@@ -687,6 +687,15 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 .numt.old{opacity:.55}
 .numstory{display:flex;gap:12px;align-items:stretch;margin-top:14px;font:500 14px/1.4 Inter,sans-serif;color:#D5DBE1}
 .numstory i{width:3px;border-radius:2px;background:#fff;flex:none}.numstory b{color:#fff}.numstory b.lime{color:var(--lime)}
+
+/* ===== mapa real ===== */
+.rmap{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.rmap.on{opacity:1}
+.rdot{width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:3px solid #000}
+.rdot.a{background:#D4F542}.rdot.z{background:#fff;border-radius:3px;width:8px;height:20px;border-width:2px}
+.rleg{display:flex;gap:18px;margin-top:10px;font:500 13px Inter,sans-serif;color:var(--mut)}
+.rleg span{display:inline-flex;align-items:center;gap:8px}.rleg .rdot{border-color:#161616}
+.maplibregl-ctrl-attrib{font:400 10px Inter,sans-serif!important}
 .scr{padding-top:calc(max(env(safe-area-inset-top),44px) + 34px)!important}.scr>.hdr{top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));margin-top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));padding-top:calc(max(env(safe-area-inset-top),44px) + 40px)}.demo-chip{position:absolute;left:50%;transform:translateX(-50%);top:max(env(safe-area-inset-top),8px);z-index:40;display:flex;gap:8px;align-items:center;white-space:nowrap;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(22,22,22,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:600 12px Inter,sans-serif;color:#A3A3A3;text-decoration:none}.demo-chip b{background:#D4F542;color:#000;border-radius:999px;padding:4px 10px;font-weight:700}
 </style>
 
@@ -1567,6 +1576,27 @@ function routePath(pts){
   const ox = 160 - (minX + maxX) / 2 * sc, oy = 90 - (minY + maxY) / 2 * sc;
   return pts.map((p,i) => (i ? 'L' : 'M') + (xs[i] * sc + ox).toFixed(1) + ' ' + (ys[i] * sc + oy).toFixed(1)).join(' ');
 }
+/* mapa real (MapLibre + OpenFreeMap); o desenho em SVG fica por baixo como reserva */
+let mlP = null, liveMap = null;
+function loadMap(){ return mlP || (mlP = new Promise((ok, no) => { const V = 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl';
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = V + '.css'; document.head.appendChild(l);
+  const sc = document.createElement('script'); sc.src = V + '.js'; sc.onload = () => ok(window.maplibregl); sc.onerror = () => { mlP = null; no(new Error('mapa')); }; document.head.appendChild(sc); })); }
+async function realMap(el, pts){
+  if (!el || !Array.isArray(pts) || pts.length < 2) return;
+  try { const ml = await loadMap(); if (!el.isConnected) return; if (liveMap) { try { liveMap.remove(); } catch (_) {} liveMap = null; }
+    const ll = pts.map(p => [p[1], p[0]]), b = ll.reduce((b, p) => b.extend(p), new ml.LngLatBounds(ll[0], ll[0]));
+    const holder = document.createElement('div'); holder.className = 'rmap'; el.appendChild(holder);
+    const map = liveMap = new ml.Map({ container: holder, style: 'https://tiles.openfreemap.org/styles/dark', bounds: b, fitBoundsOptions: { padding: 36 }, attributionControl: { compact: true }, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+      locale: { 'CooperativeGesturesHandler.MobileHelpText': 'Use dois dedos para mover o mapa', 'CooperativeGesturesHandler.WindowsHelpText': 'Use Ctrl + rolagem para dar zoom', 'CooperativeGesturesHandler.MacHelpText': 'Use ⌘ + rolagem para dar zoom' } });
+    map.on('load', () => {
+      map.addSource('r', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: ll } } });
+      map.addLayer({ id: 'r-glow', type: 'line', source: 'r', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#D4F542', 'line-width': 12, 'line-opacity': .22, 'line-blur': 4 } });
+      map.addLayer({ id: 'r-line', type: 'line', source: 'r', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#D4F542', 'line-width': 4 } });
+      const dot = c => { const d = document.createElement('div'); d.className = 'rdot ' + c; return d; };
+      new ml.Marker({ element: dot('a') }).setLngLat(ll[0]).addTo(map); new ml.Marker({ element: dot('z') }).setLngLat(ll[ll.length - 1]).addTo(map);
+      holder.classList.add('on'); });
+  } catch (_) { /* sem rede ou sem WebGL: fica o desenho */ }
+}
 const mapSvg = (r, uid) => { const d = routePath(r.ref_points); return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Trajeto do percurso ${esc(r.name)}"><defs><pattern id="g${uid}" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff0d"/></pattern></defs><rect width="320" height="180" fill="url(#g${uid})"/>
   <path d="${d}" fill="none" stroke="#D4F542" stroke-opacity=".25" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path id="p${uid}" d="${d}" fill="none" stroke="#D4F542" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle r="7" fill="#3DDC97" stroke="#0B1120" stroke-width="2"><animateMotion dur="0.01s" fill="freeze" keyPoints="0;0" keyTimes="0;1" calcMode="linear"><mpath href="#p${uid}"/></animateMotion></circle>
@@ -1590,11 +1620,12 @@ async function openRoute(id){
   const { data: b } = await sb.from('route_leaderboard').select('*').eq('route_id', id).order('time_s').limit(50);
   const yi = (b||[]).findIndex(x => x.user_id === me.id), medal = ['#F5C842','#C9D3E6','#E0A96D'];
   openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;line-height:1.1">${esc(r.name)}</div>${r.description ? `<div class="sub" style="margin-top:4px">${esc(r.description)}</div>` : ''}
-  <div class="card mapw" style="margin-top:14px;height:200px;padding:0;overflow:hidden">${mapSvg(r, 'b' + r.id.slice(0,8))}</div>
+  <div class="card mapw" id="rt-map" style="margin-top:14px;height:260px;padding:0;overflow:hidden">${mapSvg(r, 'b' + r.id.slice(0,8))}</div><div class="rleg"><span><i class="rdot a"></i>Largada</span><span><i class="rdot z"></i>Chegada</span></div>
   <div class="sub" style="margin-top:10px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km · ${r.elevation_m} m de subida · ${esc(r.city)}</div>
   <div class="grp"><h4>Ranking do percurso</h4><div class="list">${(b||[]).length ? b.slice(0, 10).map((x,i) => `<div class="li" style="${x.user_id === me.id ? 'background:#24321A' : ''}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1;font-weight:600">${esc(x.name)}${i === 0 ? ' <span style="color:#F5C842">' + crown + '</span>' : ''}${x.user_id === me.id ? ' <span class="lime" style="font-size:12px">(você)</span>' : ''}</div><div class="tm">${fmt(x.time_s)}</div></div>`).join('') : '<div class="li sub">Ninguém correu ainda. A coroa está livre.</div>'}</div></div>
   <button class="btn" data-go="send" style="margin-top:16px">Enviar meu GPX</button>
   ${yi >= 0 ? `<button class="ghost" data-story="route:${encodeURIComponent(r.name)}:${yi+1}:${b[yi].time_s}:${r.distance_m}" style="color:var(--lime)">Compartilhar nos Stories</button>` : ''}<button class="ghost" data-close>Fechar</button>`);
+  realMap($('#rt-map'), r.ref_points);
 }
 
 /* ---------- desafios + liga ---------- */
