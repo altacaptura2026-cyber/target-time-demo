@@ -695,6 +695,41 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 .rleg{display:flex;gap:18px;margin-top:10px;font:500 13px Inter,sans-serif;color:var(--mut)}
 .rleg span{display:inline-flex;align-items:center;gap:8px}.rleg .rdot{border-color:#161616}
 .maplibregl-ctrl-attrib{font:400 10px Inter,sans-serif!important}
+
+/* ===== conversas ===== */
+.crow{width:100%;text-align:left;gap:14px;align-items:center}
+.crow b{display:block;font-size:16px}
+.cprev{display:block;font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtag{width:46px;height:46px;border-radius:14px;background:#D4F542;color:#000;display:flex;align-items:center;justify-content:center;font:900 18px 'Big Shoulders Display',Impact,sans-serif;flex:none}
+.cun{display:inline-block;margin-top:4px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--lime);color:#000;font:700 12px/20px Inter,sans-serif;text-align:center}
+#th-title{font-size:19px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw;color:var(--ink)}
+.thl{flex:1 0 auto;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:14px 14px 10px}
+.thday{align-self:center;margin:12px 0 8px;font:600 12px Inter,sans-serif;color:var(--mut)}
+.thempty{align-self:center;margin:auto 0;padding:60px 20px;text-align:center;color:var(--mut);font:500 15px Inter,sans-serif}
+.cmsg{display:flex;gap:8px;align-items:flex-end;max-width:86%}
+.cmsg.mine{align-self:flex-end}
+.cmsg .av{width:30px;height:30px;font-size:10px;flex:none}
+.bub{display:block;text-align:left;background:#1C1C1E;border-radius:18px 18px 18px 6px;padding:9px 13px 7px;color:var(--ink);font:400 16px/1.38 Inter,sans-serif;overflow-wrap:anywhere;min-width:64px}
+.bub b{display:block;font:700 13px Inter,sans-serif;color:var(--lime);margin-bottom:2px}
+.bub span{white-space:pre-wrap}
+.bub small{display:block;text-align:right;font:500 11px Inter,sans-serif;opacity:.55;margin-top:2px}
+.cmsg.mine .bub{background:var(--lime);color:#000;border-radius:18px 18px 6px 18px}
+#s-thread>.hdr{background:rgba(0,0,0,.86);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+.thin{position:sticky;bottom:-24px;display:flex;gap:8px;margin-bottom:-24px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.thin input{flex:1;min-width:0;height:48px;border-radius:24px;border:0;background:#1C1C1E;color:var(--ink);padding:0 18px;font:400 16px Inter,sans-serif}
+.thgo{width:48px;height:48px;border-radius:50%;background:var(--lime);color:#000;display:flex;align-items:center;justify-content:center;flex:none}
+/* ===== treinos marcados ===== */
+.meets{margin:4px 18px 6px}
+.meets h4{margin:0 0 10px;font:700 13px Inter,sans-serif;color:var(--mut)}
+.meet{display:flex;gap:14px;padding:16px;border-radius:20px;background:#161616;margin-bottom:10px;box-shadow:inset 3px 0 0 var(--lime)}
+.meetd{width:54px;flex:none;text-align:center;background:#F6F4EE;color:#0B0D10;border-radius:12px;padding:8px 0 7px;align-self:flex-start}
+.meetd b{display:block;font:900 30px/.9 'Big Shoulders Display',Impact,sans-serif}
+.meetd span{display:block;font:700 12px Inter,sans-serif;margin-top:3px}
+.meett{font:900 22px/1.05 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase}
+.meeta{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.meeta .small{height:42px}.meeta .small.on{background:var(--lime);color:#000;border-color:var(--lime)}
+.meetw{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:var(--ink)}
+.meetw .kst .av{width:26px;height:26px;font-size:9px}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -750,7 +785,7 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 
 <!-- RANKING + FEED -->
 <section class="scr" id="s-rank">
-  <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="disp brand" style="font-size:22px"><span class="wm">TARGET<i>|</i>TIME</span></div><div class="r"><button class="rb" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button></div></div>
+  <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="disp brand" style="font-size:22px"><span class="wm">TARGET<i>|</i>TIME</span></div><div class="r"><button class="rb" id="b-chat" aria-label="Conversas"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.5z"/></svg><span class="badge" id="chat-n" hidden></span></button><button class="rb" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button></div></div>
   <div class="sep bleed"></div>
   <div id="start" class="bleed"></div>
   <div class="tabs bleed" role="group" aria-label="Visão" style="margin-top:6px"><button data-view="rank" aria-pressed="true">Ranking</button><button data-view="feed" aria-pressed="false">Feed</button></div>
@@ -771,6 +806,20 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
   <div class="hdr"><div class="l"><button class="rb" id="ath-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div class="t">Atleta</div><div class="r"></div></div>
   <div class="sep bleed"></div>
   <div id="ath-body"></div>
+</section>
+
+<!-- CONVERSAS -->
+<section class="scr" id="s-chat">
+  <div class="hdr"><div class="l"><button class="rb" id="chat-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div class="t">Conversas</div><div class="r"></div></div>
+  <div class="sep bleed"></div>
+  <div style="padding:18px 18px 0"><span class="seg2" id="chat-seg" role="group" aria-label="Tipo de conversa" style="display:grid"><button data-ct="rooms" aria-pressed="true">Salas</button><button data-ct="dm" aria-pressed="false">Mensagens</button></span></div>
+  <div id="chat-body" style="padding:14px 18px 0"></div>
+</section>
+<section class="scr" id="s-thread">
+  <div class="hdr"><div class="l"><button class="rb" id="th-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><button class="t" id="th-title"></button><div class="r"><button class="rb" id="th-menu" aria-label="Mais opções" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></div>
+  <div class="sep bleed"></div>
+  <div class="thl" id="th-list" aria-live="polite"></div>
+  <form class="thin" id="th-form"><input id="th-in" maxlength="1000" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button class="thgo" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </section>
 
 <!-- CORRIDA -->
@@ -902,6 +951,7 @@ const MAIN = ['rank','prof','send','chal','routes'];
 const TABS = ['rank','routes','send','chal','prof'];
 function go(id){
   const prev = cur; cur = id;
+  if (prev === 'thread' && id !== 'thread') thStop();
   const a = TABS.indexOf(prev), b = TABS.indexOf(id), dir = a > -1 && b > -1 && a !== b ? (b > a ? 'fromR' : 'fromL') : '';
   $$('.scr').forEach(s => { const on = s.id === 's-' + id; s.classList.toggle('on', on); s.classList.remove('fromR','fromL','scrolled'); if (on && dir) s.classList.add(dir); });
   const navOn = MAIN.includes(id) || id === 'panel';
@@ -924,7 +974,7 @@ addEventListener('resize', () => { if ($('#nav').classList.contains('on')) moveP
 document.addEventListener('scroll', e => { const t = e.target; if (t.classList && t.classList.contains('scr')) t.classList.toggle('scrolled', t.scrollTop > 6); }, true);
 /* deslizar da borda para voltar (telas de detalhe) */
 { let sx = 0, sy = 0, el = null, dx = 0, lock = null;
-  const backOf = { act: () => go(actFrom || 'rank'), ath: () => go(athFrom || 'rank') };
+  const backOf = { act: () => go(actFrom || 'rank'), ath: () => go(athFrom || 'rank'), chat: () => go('rank'), thread: () => thBack() };
   document.addEventListener('touchstart', e => { const t = e.touches[0]; if (!backOf[cur] || t.clientX - $('.phone').getBoundingClientRect().left > 28) return; el = $('#s-' + cur); sx = t.clientX; sy = t.clientY; dx = 0; lock = null; }, { passive: true });
   document.addEventListener('touchmove', e => { if (!el) return; const t = e.touches[0]; dx = Math.max(0, t.clientX - sx);
     if (lock === null && (Math.abs(dx) > 8 || Math.abs(t.clientY - sy) > 8)) lock = Math.abs(dx) > Math.abs(t.clientY - sy);
@@ -1218,7 +1268,7 @@ let rview = 'chegada'; try { rview = localStorage.getItem('tt-rview') || 'chegad
 let athFrom = 'rank';
 async function openAthlete(uid, force){
   closeSheet(); if (uid === me.id && !force) { go('prof'); return; }
-  if (cur !== 'ath' && cur !== 'act') athFrom = cur; go('ath');
+  if (cur !== 'ath' && cur !== 'act' && cur !== 'thread') athFrom = cur; go('ath');
   const body = $('#ath-body');
   body.innerHTML = `<div class="ath-top"><span class="sk" style="width:112px;height:112px;border-radius:50%"></span><span class="sk" style="width:60%;height:24px;margin-top:16px"></span><span class="sk" style="width:40%;height:14px;margin-top:10px"></span></div><span class="sk" style="height:84px;margin-top:20px;border-radius:20px"></span>${spinner}`;
   const [{ data: p }, { data: rs }, { data: all }] = await Promise.all([
@@ -1232,7 +1282,7 @@ async function openAthlete(uid, force){
   if (cur !== 'ath') return;
   best.forEach((r, i) => r._pos = pos[i]);
   const med = ['#F5C842','#C9D3E6','#E0A96D'];
-  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}</div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div></div>
+  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}</div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div>${uid !== me.id ? `<button class="small" data-dm="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 22px">Enviar mensagem</button>` : ''}</div>
     <div class="ath-st"><div><b>${best.length}</b><span>Recordes</span></div><div><b>${runs}</b><span>Corridas</span></div><div><b>${pos.length ? '#' + Math.min(...pos) : '–'}</b><span>Melhor posição</span></div></div>
     <div class="act-sec"><h4>Recordes</h4><div class="card" style="padding:4px 18px">${best.length ? best.sort((a, b) => (catOf(a.category).km || 99) - (catOf(b.category).km || 99)).map((r, i) => { const ps = r._pos;
       return `<button class="recrow" data-act="${r.result_id}" style="width:100%;text-align:left"><span class="recmed" style="background:${ps <= 3 ? med[ps - 1] : '#2A2A2A'};color:${ps <= 3 ? '#0B1120' : 'var(--ink)'}">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">${esc(catOf(r.category).label)}</b><span class="sub" style="display:block;font-size:14px">#${ps} em ${esc(r.city)} · ${lvBadge(r.level)}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`; }).join('') : '<div class="sub" style="padding:14px 0">Ainda sem tempos no ranking.</div>'}</div></div>
@@ -1262,6 +1312,9 @@ async function drawFeed(){
   const [{ data: rs, error }, { data: ps }] = await Promise.all([
     sb.from('results').select(`id, user_id, category, time_s, level, source, event, created_at, profiles!results_user_id_fkey(${PF})`).eq('status','aprovado').neq('level','pessoal').order('created_at', { ascending: false }).limit(40),
     sb.from('posts').select(`id, user_id, photo_url, caption, created_at, profiles(${PF})`).order('created_at', { ascending: false }).limit(40)]);
+  const { data: meets } = await sb.from('meetups').select('id, title, starts_at, place, note, route_id, routes(name, distance_m)').gte('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at').limit(5);
+  let pres = []; if ((meets || []).length) { const { data } = await sb.from('meetup_presence').select('meetup_id, user_id, profiles(name, avatar_url)').in('meetup_id', meets.map(m => m.id)); pres = data || []; }
+  window._meetPres = pres;
   if (error) { box.innerHTML = `<div class="card empty">Não foi possível carregar o feed.</div>`; return; }
   const rids = rs.map(r => r.id), pids = (ps || []).map(x => x.id); let kud = [], lik = [], com = [];
   await Promise.all([
@@ -1273,7 +1326,7 @@ async function drawFeed(){
   const items = rs.map(r => ({ t: 'r', at: r.created_at, r })).concat((ps || []).map(x => ({ t: 'p', at: x.created_at, r: x }))).sort((a, b) => b.at.localeCompare(a.at));
   const head = (r, you, menu) => `<div class="who"><button data-ath="${r.user_id}" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left"><div class="av" ${you?'style="background:var(--lime);color:#000"':''}>${avIn(r.profiles?.name, r.profiles?.avatar_url)}</div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.profiles?.name)}</b><div class="sub" style="font-size:14px">${ago(r.created_at)}${r.profiles?.city ? ' · ' + esc(r.profiles.city) : ''}</div></div></button>${menu}</div>`;
   const bar = (kind, id, n, on, nc, hid, you) => `<div class="act"><button data-${kind === 'r' ? 'kudo' : 'like'}="${id}" aria-pressed="${on}" ${kind === 'r' && you ? 'disabled style="opacity:.4"' : ''} aria-label="Curtir">${HEART(on)}${!hid && n ? `<span>${n}</span>` : ''}</button><button data-com="${kind}:${id}" aria-label="Comentários">${BUBBLE}${!hid && nc ? `<span>${nc}</span>` : ''}</button></div>`;
-  box.innerHTML = `<button class="compose" id="b-newpost"><span class="av" style="background:var(--lime);color:#000">${avIn(profile.name, profile.avatar_url)}</span><span>Postar uma foto da corrida</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>` + (items.length ? items.map(({ t, r }) => { const you = r.user_id === me.id, hid = hideN(r.profiles);
+  box.innerHTML = `<button class="compose" id="b-newpost"><span class="av" style="background:var(--lime);color:#000">${avIn(profile.name, profile.avatar_url)}</span><span>Postar uma foto da corrida</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>` + ((meets || []).length ? `<div class="meets"><h4>Treinos marcados</h4>${meetHtml(meets, pres)}</div>` : '') + (items.length ? items.map(({ t, r }) => { const you = r.user_id === me.id, hid = hideN(r.profiles);
     if (t === 'p') { const n = lik.filter(k => k.post_id === r.id).length, on = lik.some(k => k.post_id === r.id && k.user_id === me.id), nc = com.filter(c => c.post_id === r.id).length;
       return `<article class="post">${head(r, you, `<button class="pmenu" data-pmenu="${r.id}" data-own="${you ? 1 : 0}" aria-label="Mais opções">${DOTS}</button>`)}<img class="pphoto" src="${esc(r.photo_url)}" alt="Foto publicada por ${esc(r.profiles?.name || 'atleta')}" loading="lazy">${r.caption ? `<p class="pcap">${esc(r.caption)}</p>` : ''}${bar('p', r.id, n, on, nc, hid, you)}</article>`; }
     const n = kud.filter(k => k.result_id === r.id).length, on = kud.some(k => k.result_id === r.id && k.user_id === me.id), nc = com.filter(c => c.result_id === r.id).length, C = catOf(r.category);
@@ -1283,6 +1336,66 @@ async function drawFeed(){
     </button><div class="lvtag">${lvBadge(r.level)}</div>${bar('r', r.id, n, on, nc, hid, you)}</article>`; }).join('')
     : '<div class="card empty" style="margin:12px 18px 0">Ainda não há nada por aqui. Poste a primeira foto ou envie uma corrida.</div>');
 }
+/* ---------- conversas: salas e mensagens diretas ---------- */
+const ROOMS = [['geral','Geral','Tudo sobre corrida'],['5k','Sala 5K','Para quem corre ou vai estrear nos 5 km'],['10k','Sala 10K','Treinos, ritmo e provas de 10 km'],['15k','Sala 15K','Rodagem longa e provas de 15 km'],['21k','Sala 21K','Meia maratona: preparo e estratégia']];
+let chatTab = 'rooms', th = null, thCh = null, thPoll = null, thMsgs = [], thFrom = 'chat', myBlocks = null;
+const hm = c => new Date(c).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+async function refreshChatN(){ if (!me) return; const { data } = await sb.rpc('dm_unread'); const b = $('#chat-n'); if (!b) return; if (data > 0) { b.textContent = data > 9 ? '9+' : data; b.hidden = false; } else b.hidden = true; }
+async function loadBlocks(){ if (myBlocks) return myBlocks; const { data } = await sb.from('blocks').select('blocked').eq('blocker', me.id); return myBlocks = new Set((data || []).map(x => x.blocked)); }
+async function drawChat(){
+  const box = $('#chat-body'); $$('#chat-seg [data-ct]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ct === chatTab)); box.innerHTML = spinner;
+  if (chatTab === 'rooms') {
+    const blk = await loadBlocks();
+    const last = await Promise.all(ROOMS.map(([id]) => sb.from('room_messages').select('user_id, body, created_at, profiles(name)').eq('room', id).order('id', { ascending: false }).limit(1)));
+    if (cur !== 'chat' || chatTab !== 'rooms') return;
+    box.innerHTML = `<div class="list">${ROOMS.map(([id, name, sub], i) => { const m = (last[i].data || [])[0], ok = m && !blk.has(m.user_id);
+      return `<button class="li crow" data-room="${id}"><span class="rtag">${id === 'geral' ? '#' : id.toUpperCase()}</span><span style="flex:1;min-width:0"><b>${name}</b><span class="sub cprev">${ok ? esc((m.profiles?.name || '').split(' ')[0]) + ': ' + esc(m.body) : sub}</span></span>${ok ? `<span class="sub" style="font-size:12px;flex:none">${ago(m.created_at)}</span>` : ''}</button>`; }).join('')}</div>
+      <p class="sub" style="font-size:13px;margin:14px 2px 0">As salas são abertas a todos os atletas. Respeito sempre: mensagens ofensivas podem ser denunciadas e apagadas.</p>`;
+  } else {
+    const { data, error } = await sb.rpc('my_conversations'); if (cur !== 'chat' || chatTab !== 'dm') return;
+    box.innerHTML = error ? '<div class="card empty">Não foi possível carregar as mensagens.</div>' : (data || []).length ? `<div class="list">${data.map(c => `<button class="li crow" data-dm="${c.peer}" data-dmn="${esc(c.name)}"><span class="av" style="width:46px;height:46px;flex:none">${avIn(c.name, c.avatar_url)}</span><span style="flex:1;min-width:0"><b>${esc(c.name)}</b><span class="sub cprev" ${c.unread ? 'style="color:var(--ink);font-weight:600"' : ''}>${c.mine ? 'Você: ' : ''}${esc(c.body)}</span></span><span style="flex:none;text-align:right"><span class="sub" style="font-size:12px;display:block">${ago(c.created_at)}</span>${c.unread ? `<span class="cun">${c.unread}</span>` : ''}</span></button>`).join('')}</div>`
+      : '<div class="card empty">Nenhuma conversa ainda. Abra o perfil de um atleta e toque em “Enviar mensagem”.</div>';
+  }
+}
+function thStop(){ if (thCh) { try { sb.removeChannel(thCh); } catch (_) {} thCh = null; } clearInterval(thPoll); thPoll = null; th = null; refreshChatN(); }
+function thBack(){ const to = thFrom; go(to === 'ath' ? 'ath' : 'chat'); if (to !== 'ath') drawChat(); }
+async function openThread(kind, id, name){
+  if (cur !== 'thread') thFrom = cur === 'ath' ? 'ath' : 'chat';
+  go('thread'); th = { kind, id, name }; thMsgs = [];
+  $('#th-title').textContent = name; $('#th-menu').hidden = kind !== 'dm'; $('#th-list').innerHTML = spinner; $('#th-in').value = '';
+  $('#th-in').placeholder = kind === 'room' ? 'Mensagem para a sala' : 'Mensagem para ' + name.split(' ')[0];
+  await thLoad(true);
+  if (!th || th.id !== id) return;
+  try { thCh = sb.channel('th-' + kind + '-' + id).on('postgres_changes', { event: '*', schema: 'public', table: kind === 'room' ? 'room_messages' : 'dm_messages', filter: kind === 'room' ? 'room=eq.' + id : 'recipient=eq.' + me.id }, () => thLoad()).subscribe(); } catch (_) {}
+  thPoll = setInterval(() => { if (document.visibilityState === 'visible') thLoad(); }, 12000);
+}
+async function thLoad(first){
+  if (!th) return; const t = th; let rows = [];
+  if (t.kind === 'room') { const blk = await loadBlocks(); const { data } = await sb.from('room_messages').select('id, user_id, body, created_at, profiles(name, avatar_url)').eq('room', t.id).order('id', { ascending: false }).limit(80);
+    rows = (data || []).filter(m => !blk.has(m.user_id)).reverse().map(m => ({ id: m.id, sender: m.user_id, body: m.body, created_at: m.created_at, name: m.profiles?.name, av: m.profiles?.avatar_url })); }
+  else { const { data } = await sb.rpc('dm_thread', { peer: t.id }); rows = data || []; }
+  if (th !== t) return;
+  if (!first && rows.length === thMsgs.length && (rows[rows.length - 1] || {}).id === (thMsgs[thMsgs.length - 1] || {}).id) return;
+  thMsgs = rows; const sc = $('#s-thread'), near = first || sc.scrollHeight - sc.scrollTop - sc.clientHeight < 140; let day = '';
+  $('#th-list').innerHTML = rows.length ? rows.map((m, i) => { const mine = m.sender === me.id, d = new Date(m.created_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }), sep = d !== day ? `<div class="thday">${d}</div>` : ''; day = d;
+    const head = t.kind === 'room' && !mine && (i === 0 || rows[i - 1].sender !== m.sender || sep);
+    return `${sep}<div class="cmsg ${mine ? 'mine' : ''}">${t.kind === 'room' && !mine ? (head ? `<button class="av" data-ath="${m.sender}">${avIn(m.name, m.av)}</button>` : '<span class="av" style="visibility:hidden"></span>') : ''}<button class="bub" data-msg="${m.id}">${head ? `<b>${esc(m.name || 'Atleta')}</b>` : ''}<span>${esc(m.body)}</span><small>${hm(m.created_at)}</small></button></div>`; }).join('')
+    : `<div class="thempty">${t.kind === 'room' ? 'Ninguém falou aqui ainda. Puxe o assunto.' : 'Comece a conversa com ' + esc(t.name.split(' ')[0]) + '.'}</div>`;
+  if (near) sc.scrollTop = sc.scrollHeight;
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'th-form') return; e.preventDefault();
+  const inp = $('#th-in'), v = inp.value.trim(); if (!v || !th) return; inp.value = '';
+  const { error } = th.kind === 'room' ? await sb.from('room_messages').insert({ room: th.id, user_id: me.id, body: v }) : await sb.from('dm_messages').insert({ sender: me.id, recipient: th.id, body: v });
+  if (error) { inp.value = v; toast(/row-level security/i.test(error.message) ? 'Não é possível enviar mensagem para este atleta.' : 'Não foi possível enviar: ' + error.message, true); return; }
+  const sc = $('#s-thread'); await thLoad(); sc.scrollTop = sc.scrollHeight; inp.focus();
+});
+/* ---------- treinos marcados ---------- */
+const meetHtml = (ms, pres) => ms.map(m => { const who = pres.filter(x => x.meetup_id === m.id), on = who.some(x => x.user_id === me.id), d = new Date(m.starts_at);
+  return `<article class="meet"><div class="meetd"><b>${d.getDate()}</b><span>${d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</span></div><div style="flex:1;min-width:0"><div class="meett">${esc(m.title)}</div>
+    <div class="sub" style="font-size:14px;margin-top:3px">${d.toLocaleDateString('pt-BR', { weekday: 'long' })}, ${hm(m.starts_at)}${m.routes ? ' · ' + esc(m.routes.name) + ' (' + (m.routes.distance_m / 1000).toFixed(1).replace('.', ',') + ' km)' : ''}</div>
+    ${m.place ? `<div class="sub" style="font-size:14px;margin-top:2px">Encontro: ${esc(m.place)}</div>` : ''}${m.note ? `<p class="pcap" style="margin-top:8px;font-size:14px">${esc(m.note)}</p>` : ''}
+    <div class="meeta"><button class="small ${on ? 'on' : ''}" data-meet="${m.id}" aria-pressed="${on}">${on ? '✓ Presença marcada' : 'Marcar presença'}</button>${who.length ? `<button class="meetw" data-meetwho="${m.id}"><span class="kst">${who.slice(0, 3).map(x => `<span class="av">${avIn(x.profiles?.name, x.profiles?.avatar_url)}</span>`).join('')}</span>${who.length} ${who.length === 1 ? 'vai' : 'vão'}</button>` : '<span class="sub" style="font-size:13px">Seja o primeiro</span>'}</div></div></article>`; }).join('');
 /* ---------- feed: nova foto ---------- */
 let pendingPost = null;
 function newPost(){
@@ -1493,7 +1606,7 @@ async function drawStart(){
 }
 
 /* ---------- notificações ---------- */
-async function refreshBell(){ if (!me) return; const { count } = await sb.from('notifications').select('id', { count:'exact', head:true }).eq('user_id', me.id).eq('read', false); const b = $('#bell-n'); b.hidden = !count; b.textContent = count > 9 ? '9+' : count; }
+async function refreshBell(){ if (!me) return; refreshChatN(); const { count } = await sb.from('notifications').select('id', { count:'exact', head:true }).eq('user_id', me.id).eq('read', false); const b = $('#bell-n'); b.hidden = !count; b.textContent = count > 9 ? '9+' : count; }
 async function openNotifs(){
   openSheet('<div class="grab"></div>' + spinner);
   const { data } = await sb.from('notifications').select('*').eq('user_id', me.id).order('created_at', { ascending:false }).limit(40);
@@ -1871,10 +1984,11 @@ async function openPanel(kind, tab){
     sb.rpc('admin_stats'), sb.from('box_coaches').select('box_id, user_id, profiles(name)'),
     sb.from('coach_requests').select('id, note, created_at, box_id, profiles(name, city), boxes(name, city)').eq('status', 'pendente').order('created_at'),
     sb.from('routes').select('id, name, distance_m, active').order('created_at'), sb.from('challenges').select('id, title, ends_at, active, sponsor').order('created_at', { ascending:false }),
-    sb.from('reports').select('id, created_at, post_id, comment_id, posts(photo_url, caption, profiles(name)), comments(body, profiles(name))').order('created_at', { ascending:false }).limit(200)]);
+    sb.from('reports').select('id, created_at, post_id, comment_id, room_message_id, reported_user, excerpt, posts(photo_url, caption, profiles(name)), comments(body, profiles(name)), reported:profiles!reports_reported_user_fkey(name)').order('created_at', { ascending:false }).limit(200)]);
+  const { data: pmeets } = await sb.from('meetups').select('id, title, starts_at').gte('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at').limit(20);
   if (cur !== 'panel') return;
   const S = st || {}, nConf = pend.length + (creq || []).length;
-  const repG = []; (reps || []).forEach(r => { const k = r.post_id ? 'p:' + r.post_id : 'c:' + r.comment_id; let g = repG.find(x => x.k === k); if (!g) repG.push(g = { k, r, n: 0 }); g.n++; });
+  const repG = []; (reps || []).forEach(r => { const k = r.post_id ? 'p:' + r.post_id : r.comment_id ? 'c:' + r.comment_id : r.room_message_id ? 'm:' + r.room_message_id : 'u:' + r.id; let g = repG.find(x => x.k === k); if (!g) repG.push(g = { k, r, n: 0 }); g.n++; });
   const tabs = [['resumo','Resumo'],['conferir','Conferir' + (nConf ? ` <em class="cbadge">${nConf}</em>` : '')],['denuncias','Denúncias' + (repG.length ? ` <em class="cbadge">${repG.length}</em>` : '')],['percursos','Percursos'],['desafios','Desafios'],['equipes','Equipes']];
   let html = `<div class="ptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-ptabA="${k}" aria-selected="${ptabA === k}">${l}</button>`).join('')}</div>`;
   const forms = adminForms(), cut = forms.indexOf('<div class="grp"><h4>Novo desafio'), routeForm = forms.slice(0, cut), chalForm = forms.slice(cut);
@@ -1891,11 +2005,19 @@ async function openPanel(kind, tab){
     html += pendHtml + `<div class="grp"><h4>Pedidos de treinador</h4>${(creq||[]).length ? creq.map(c => `<div class="card" style="padding:14px;margin-bottom:10px"><b>${esc(c.profiles?.name || '')}</b> <span class="sub">· ${esc(c.profiles?.city || '')}</span><div class="sub" style="margin-top:2px">Quer ser treinador da <b style="color:var(--ink)">${esc(c.boxes?.name || '')}</b> (${esc(c.boxes?.city || '')})</div>${c.note ? `<div style="margin-top:8px;font-size:14px;background:#ffffff08;border-radius:10px;padding:8px 10px">${esc(c.note)}</div>` : ''}<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-crok="${c.id}" style="height:42px;font-size:14px">Aprovar</button><button class="small" data-crno="${c.id}" style="height:42px;color:var(--mut)">Recusar</button></div></div>`).join('') : '<div class="card empty" style="padding:14px">Nenhum pedido agora.</div>'}<div class="sub" style="font-size:12px;margin-top:6px">Ao aprovar, a equipe vira parceira e o treinador passa a validar os simulados dos atletas dela.</div></div>`;
   }
   if (ptabA === 'denuncias') {
-    html += `<div class="grp"><h4>Publicações denunciadas</h4>${repG.length ? repG.map(({ k, r, n }) => { const isP = !!r.post_id, who = (isP ? r.posts : r.comments)?.profiles?.name || 'Atleta';
-      return `<div class="card" style="padding:14px;margin-bottom:10px"><div style="display:flex;gap:12px;align-items:flex-start">${isP && r.posts?.photo_url ? `<img src="${esc(r.posts.photo_url)}" alt="Foto denunciada" style="width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none">` : ''}<div style="flex:1;min-width:0"><b>${isP ? 'Foto' : 'Comentário'} de ${esc(who)}</b><div class="sub" style="font-size:13px;margin-top:2px">${n} ${n === 1 ? 'denúncia' : 'denúncias'} · ${ago(r.created_at)}</div>${(isP ? r.posts?.caption : r.comments?.body) ? `<div style="margin-top:8px;font-size:14px;background:#ffffff08;border-radius:10px;padding:8px 10px;overflow-wrap:anywhere">${esc(isP ? r.posts.caption : r.comments.body)}</div>` : ''}</div></div>
-      <div style="display:flex;gap:8px;margin-top:12px"><button class="small" data-repdel="${k}" style="height:42px;flex:1;color:#FF8A8A;border-color:#FF8A8A55">Apagar</button><button class="small" data-repign="${k}" style="height:42px;flex:1;color:var(--mut)">Ignorar</button></div></div>`; }).join('') : '<div class="card empty">Nenhuma denúncia. Tudo em ordem.</div>'}</div>`;
+    html += `<div class="grp"><h4>Publicações denunciadas</h4>${repG.length ? repG.map(({ k, r, n }) => { const isP = !!r.post_id, isM = k[0] === 'm' || k[0] === 'u', who = (isM ? r.reported : (isP ? r.posts : r.comments)?.profiles)?.name || 'Atleta';
+      return `<div class="card" style="padding:14px;margin-bottom:10px"><div style="display:flex;gap:12px;align-items:flex-start">${isP && r.posts?.photo_url ? `<img src="${esc(r.posts.photo_url)}" alt="Foto denunciada" style="width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none">` : ''}<div style="flex:1;min-width:0"><b>${isP ? 'Foto' : k[0] === 'm' ? 'Mensagem na sala' : k[0] === 'u' ? 'Mensagem direta' : 'Comentário'} de ${esc(who)}</b><div class="sub" style="font-size:13px;margin-top:2px">${n} ${n === 1 ? 'denúncia' : 'denúncias'} · ${ago(r.created_at)}</div>${(isM ? r.excerpt : isP ? r.posts?.caption : r.comments?.body) ? `<div style="margin-top:8px;font-size:14px;background:#ffffff08;border-radius:10px;padding:8px 10px;overflow-wrap:anywhere">${esc(isM ? r.excerpt : isP ? r.posts.caption : r.comments.body)}</div>` : ''}</div></div>
+      <div style="display:flex;gap:8px;margin-top:12px">${k[0] === 'u' ? '' : `<button class="small" data-repdel="${k}" style="height:42px;flex:1;color:#FF8A8A;border-color:#FF8A8A55">Apagar</button>`}<button class="small" data-repign="${k}" style="height:42px;flex:1;color:var(--mut)">Ignorar</button></div></div>`; }).join('') : '<div class="card empty">Nenhuma denúncia. Tudo em ordem.</div>'}</div>`;
   }
   if (ptabA === 'percursos') {
+    html += `<div class="grp"><h4>Marcar treino no feed</h4><div class="card" style="padding:14px"><div class="sub">Libere um percurso para um treino em grupo. Ele aparece no topo do feed e os atletas marcam presença.</div>
+      <div class="field"><label class="lbl" for="mt-title">Nome do treino</label><input id="mt-title" maxlength="80" placeholder="Longão de sábado" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="mt-route">Percurso</label><select id="mt-route"><option value="">Sem percurso definido</option>${(allR || []).filter(r => r.active).map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select></div>
+      <div class="field"><label class="lbl" for="mt-when">Dia e horário</label><input id="mt-when" type="datetime-local"></div>
+      <div class="field"><label class="lbl" for="mt-place">Ponto de encontro</label><input id="mt-place" maxlength="140" placeholder="Em frente ao quiosque 12" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="mt-note">Recado (opcional)</label><input id="mt-note" maxlength="400" placeholder="Ritmo leve, todos os níveis" autocomplete="off"></div>
+      <div class="err" id="mt-err" role="alert"></div><button class="btn" id="b-meet" style="margin-top:8px">Marcar treino</button></div>
+      ${(pmeets || []).length ? `<div class="list" style="margin-top:10px">${pmeets.map(m => `<div class="li"><div style="flex:1;min-width:0"><b>${esc(m.title)}</b><div class="sub" style="font-size:12px">${new Date(m.starts_at).toLocaleString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div></div><button class="small" data-delmeet="${m.id}" style="color:#FF8A8A;border-color:#FF8A8A55">Apagar</button></div>`).join('')}</div>` : ''}</div>`;
     html += routeForm + `<div class="grp"><h4>Percursos cadastrados</h4><div class="list">${(allR||[]).map(r => `<div class="li"><div style="flex:1"><b>${esc(r.name)}</b><div class="sub" style="font-size:12px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km</div></div><button class="small" data-ract="${r.id}" data-v="${r.active ? 0 : 1}" style="${r.active ? 'color:var(--ok);border-color:var(--ok)' : ''}">${r.active ? '✓ Ativo' : 'Ativar'}</button></div>`).join('') || '<div class="li sub">Nenhum percurso ainda.</div>'}</div></div>`;
   }
   if (ptabA === 'desafios') {
@@ -1993,6 +2115,32 @@ document.addEventListener('click', async e => {
   if (q('#b-logout')) { closeSheet(); await sb.auth.signOut(); me = profile = null; go('welcome'); toast('Você saiu da conta'); return; }
   if (el = q('[data-smode]')) { sendMode = el.dataset.smode; drawSend(); return; }
   if (el = q('[data-hxmode]')) { hxMode = el.dataset.hxmode; drawSend(); return; }
+  if (q('#b-chat')) { go('chat'); drawChat(); return; }
+  if (q('#chat-back')) { go('rank'); return; }
+  if (q('#th-back')) { thBack(); return; }
+  if (el = q('[data-ct]')) { chatTab = el.dataset.ct; drawChat(); return; }
+  if (el = q('[data-room]')) { const r = ROOMS.find(x => x[0] === el.dataset.room); openThread('room', r[0], r[1]); return; }
+  if (el = q('[data-dm]')) { closeSheet(); openThread('dm', el.dataset.dm, el.dataset.dmn || 'Atleta'); return; }
+  if (q('#th-title') && th && th.kind === 'dm') { openAthlete(th.id); return; }
+  if (q('#th-menu') && th) { openSheet(`<div class="grab"></div><div class="list"><button class="li" data-ath="${th.id}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Ver perfil</span></button><button class="li" data-block="${th.id}" data-bn="${esc(th.name)}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Bloquear ${esc(th.name.split(' ')[0])}</span></button></div><button class="ghost" data-close>Cancelar</button>`); return; }
+  if (el = q('[data-msg]')) { if (!th) return; const m = thMsgs.find(x => String(x.id) === el.dataset.msg); if (!m) return; const mine = m.sender === me.id, room = th.kind === 'room', nm = esc(((room ? m.name : th.name) || 'Atleta').split(' ')[0]);
+    openSheet(`<div class="grab"></div><div class="list">${mine || (room && profile?.is_admin) ? `<button class="li" data-delmsg="${m.id}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Apagar mensagem</span></button>` : ''}${mine ? '' : `${room ? `<button class="li" data-dm="${m.sender}" data-dmn="${esc(m.name || 'Atleta')}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Conversar com ${nm}</span></button>` : ''}<button class="li" data-repmsg="${m.id}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Denunciar mensagem</span></button><button class="li" data-block="${m.sender}" data-bn="${nm}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Bloquear ${nm}</span></button>`}</div><button class="ghost" data-close>Cancelar</button>`); return; }
+  if (el = q('[data-delmsg]')) { const { error } = await sb.from(th.kind === 'room' ? 'room_messages' : 'dm_messages').delete().eq('id', +el.dataset.delmsg); closeSheet(); if (error) toast('Não foi possível apagar', true); thMsgs = []; thLoad(); return; }
+  if (el = q('[data-repmsg]')) { const m = thMsgs.find(x => String(x.id) === el.dataset.repmsg); if (!m || !th) return;
+    const { error } = await sb.from('reports').insert({ reporter: me.id, reported_user: m.sender, excerpt: m.body.slice(0, 600), ...(th.kind === 'room' ? { room_message_id: m.id } : {}) }); closeSheet(); toast(error ? 'Não foi possível enviar' : 'Denúncia enviada. Vamos analisar.', !!error); return; }
+  if (el = q('[data-block]')) { const id = el.dataset.block; const { error } = await sb.from('blocks').insert({ blocker: me.id, blocked: id }); closeSheet();
+    if (error && !/duplicate/i.test(error.message)) { toast('Não foi possível bloquear', true); return; } (await loadBlocks()).add(id); toast('Atleta bloqueado. Você não recebe mais mensagens dele.');
+    if (th && th.kind === 'dm' && th.id === id) { go('chat'); drawChat(); } else { thMsgs = []; thLoad(); } return; }
+  if (el = q('[data-meet]')) { const id = el.dataset.meet, on = el.getAttribute('aria-pressed') === 'true'; el.disabled = true;
+    const { error } = on ? await sb.from('meetup_presence').delete().eq('meetup_id', id).eq('user_id', me.id) : await sb.from('meetup_presence').insert({ meetup_id: id, user_id: me.id });
+    if (error) toast('Não foi possível: ' + error.message, true); else toast(on ? 'Presença desmarcada' : 'Presença marcada. Nos vemos lá!'); drawFeed(); return; }
+  if (el = q('[data-meetwho]')) { const who = (window._meetPres || []).filter(x => x.meetup_id === el.dataset.meetwho);
+    openSheet(`<div class="grab"></div><div class="disp" style="font-size:22px">Quem vai</div><div class="list" style="margin-top:10px">${who.map(x => `<button class="li" data-ath="${x.user_id}" style="width:100%;text-align:left"><span class="av" style="width:38px;height:38px">${avIn(x.profiles?.name, x.profiles?.avatar_url)}</span><span style="flex:1;font-weight:600">${esc(x.profiles?.name || 'Atleta')}</span></button>`).join('')}</div><button class="ghost" data-close>Fechar</button>`); return; }
+  if (q('#b-meet')) { const t = $('#mt-title').value.trim(), w = $('#mt-when').value, err = $('#mt-err');
+    if (t.length < 3) { err.textContent = 'Dê um nome ao treino.'; return; } if (!w || new Date(w) < new Date()) { err.textContent = 'Escolha um dia e horário no futuro.'; return; }
+    const { error } = await sb.from('meetups').insert({ title: t, starts_at: new Date(w).toISOString(), route_id: $('#mt-route').value || null, place: $('#mt-place').value.trim() || null, note: $('#mt-note').value.trim() || null, created_by: me.id });
+    if (error) { err.textContent = 'Não foi possível marcar: ' + error.message; return; } toast('Treino marcado. Já aparece no feed.'); openPanel('admin', 'percursos'); return; }
+  if (el = q('[data-delmeet]')) { const { error } = await sb.from('meetups').delete().eq('id', el.dataset.delmeet); toast(error ? 'Não foi possível apagar' : 'Treino apagado', !!error); openPanel('admin', 'percursos'); return; }
   if (q('#b-newpost')) { newPost(); return; }
   if (q('#b-np')) { const btn = q('#b-np'); if (!pendingPost) { $('#np-err').textContent = 'Escolha uma foto.'; return; }
     btn.disabled = true; btn.textContent = 'Publicando…';
@@ -2034,8 +2182,8 @@ document.addEventListener('click', async e => {
     if (await insertResult({ category:'hyrox', time_s:t2, level:'pessoal', status:'aprovado', source:'manual' }, 'Salvo no seu perfil (não entra no ranking).')) go('prof'); return; }
   if (el = q('[data-delres]')) { const { error } = await sb.from('results').delete().eq('id', el.dataset.delres); if (error) toast(error.message, true); else toast('Envio cancelado'); drawProf(); return; }
   if (el = q('[data-panel]')) { openPanel(el.dataset.panel); return; }
-  if (el = q('[data-repdel]') || q('[data-repign]')) { const del = el.dataset.repdel != null, [k, id] = (del ? el.dataset.repdel : el.dataset.repign).split(':'), col = k === 'p' ? 'post_id' : 'comment_id'; el.disabled = true;
-    const { error } = del ? await sb.from(k === 'p' ? 'posts' : 'comments').delete().eq('id', id) : await sb.from('reports').delete().eq(col, id);
+  if (el = q('[data-repdel]') || q('[data-repign]')) { const del = el.dataset.repdel != null, [k, id] = (del ? el.dataset.repdel : el.dataset.repign).split(':'), col = ({ p: 'post_id', c: 'comment_id', m: 'room_message_id', u: 'id' })[k]; el.disabled = true;
+    const { error } = del ? await sb.from(({ p: 'posts', c: 'comments', m: 'room_messages' })[k]).delete().eq('id', id) : await sb.from('reports').delete().eq(col, id);
     toast(error ? 'Não foi possível: ' + error.message : del ? 'Publicação apagada' : 'Denúncia ignorada', !!error); openPanel('admin', 'denuncias'); return; }
   if (el = q('[data-ptabA]')) { openPanel('admin', el.dataset.ptaba); return; }
   if (el = q('[data-review]')) { const id = el.dataset.review, ok = el.dataset.ok === '1'; let nt = null, reason = null;

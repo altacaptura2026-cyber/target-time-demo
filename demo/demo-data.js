@@ -103,7 +103,22 @@
   posts.forEach(x => addC('post_id', x.id)); results.slice(0, 8).forEach(r => { if (rnd() < .6) addC('result_id', r.id); });
   const number_history = [[ '5k', 27, 120], ['5k', 9, 80], ['5k', 3, 40], ['5k', 1, 0.2], ['10k', 12, 60], ['10k', 1, 4], ['21k', 1, 16]].map(([category, pos, d], i) => ({ id: i, user_id: ME, category, city: 'Natal', pos, time_s: 0, created_at: iso(now - d * D) }));
   results.forEach(r => r.profiles.hide_counts = false);
-  const tables = { profiles, boxes, results, kudos, routes, route_results, challenges, challenge_members, notifications, posts, post_likes, comments, number_history, reports: [{ id: 1, created_at: iso(now - 3 * H), post_id: 'p2', comment_id: null, posts: posts[1], comments: null }, { id: 2, created_at: iso(now - 5 * H), post_id: null, comment_id: comments[0].id, posts: null, comments: comments[0] }], box_coaches: [], coach_requests: [], push_subscriptions: [] };
+  const M = 60000, pn = i => { const u = profiles[i % profiles.length]; return { user_id: u.id, profiles: { name: u.name, avatar_url: u.avatar_url } }; };
+  let mid = 0; const rm = (room, i, min, body) => ({ id: ++mid, room, ...pn(i), body, created_at: iso(now - min * M) });
+  const room_messages = [
+    rm('geral', 3, 300, 'Bom dia, galera! Alguém vai na Meia de Natal?'), rm('geral', 5, 290, 'Eu vou! Primeira meia da vida.'), rm('geral', 7, 44, 'Dica: hidratação a cada 5 km nesse calor.'),
+    rm('5k', 2, 200, 'Quem treina na Via Costeira de manhã?'), rm('5k', 4, 190, 'Eu, terça e quinta às 5h30.'), rm('5k', 6, 185, 'Posso colar? Estou tentando baixar de 27 min.'), rm('5k', 4, 180, 'Claro! A gente faz tiro de 400 m na quinta.'), rm('5k', 9, 22, 'Fiz 24:50 hoje. Sub-25 saiu!'), rm('5k', 2, 20, 'Monstro! Parabéns.'),
+    rm('10k', 8, 500, 'Qual pace vocês seguram nos 10?'), rm('10k', 10, 480, 'Entre 5:10 e 5:20. Ainda sofrendo no km 8.'),
+    rm('15k', 11, 900, 'Longão de 15 no domingo, saída do Parque das Dunas.'),
+    rm('21k', 12, 1400, 'Planilha de 12 semanas para a meia: alguém tem uma boa?'), rm('21k', 13, 1300, 'Tenho a que usei ano passado. Te mando por mensagem.')];
+  const dm_messages = [[uid('u', 4), 'in', 190, 'E aí, Lucas! Bora treinar quinta?'], [uid('u', 4), 'out', 185, 'Bora! Que horas?'], [uid('u', 4), 'in', 180, '5h30 na Via Costeira. Tiro de 400 m.'],
+    [uid('u', 2), 'in', 30, 'Parabéns pelo 001 no 5K! Semana que vem eu busco.'], [uid('u', 9), 'out', 2000, 'Valeu pela dica do tênis!']]
+    .map(([peer, dir, min, body]) => ({ id: ++mid, sender: dir === 'in' ? peer : ME, recipient: dir === 'in' ? ME : peer, body, created_at: iso(now - min * M), read_at: peer === uid('u', 2) ? null : iso(now) }));
+  const sat = new Date(now + D); while (sat.getDay() !== 6) sat.setDate(sat.getDate() + 1); sat.setHours(5, 30, 0, 0); const sun = new Date(sat.getTime() + 4 * D); sun.setHours(6, 0, 0, 0);
+  const meetups = [{ id: 'm1', title: 'Longão de sábado', starts_at: sat.toISOString(), place: 'Em frente ao Parque das Dunas', note: 'Ritmo leve, todos os níveis. Tem água no km 5.', route_id: 'rt1', routes: { name: 'Via Costeira 5K', distance_m: 5000 } },
+    { id: 'm2', title: 'Subida da ponte', starts_at: sun.toISOString(), place: 'Pé da ponte, lado da Redinha', note: null, route_id: 'rt2', routes: { name: 'Ponte Newton Navarro', distance_m: 4200 } }];
+  const meetup_presence = []; meetups.forEach((m, k) => profiles.slice(1, k ? 5 : 13).forEach(u => meetup_presence.push({ meetup_id: m.id, user_id: u.id, profiles: { name: u.name, avatar_url: u.avatar_url } })));
+  const tables = { room_messages, dm_messages, meetups, meetup_presence, blocks: [], profiles, boxes, results, kudos, routes, route_results, challenges, challenge_members, notifications, posts, post_likes, comments, number_history, reports: [{ id: 1, created_at: iso(now - 3 * H), post_id: 'p2', comment_id: null, posts: posts[1], comments: null }, { id: 2, created_at: iso(now - 5 * H), post_id: null, comment_id: comments[0].id, posts: null, comments: comments[0] }], box_coaches: [], coach_requests: [], push_subscriptions: [] };
 
   const get = (row, path) => path.split('.').reduce((o, k) => o == null ? o : o[k], row);
   const toast = msg => { try { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('bad'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600); } catch (e) {} };
@@ -127,6 +142,11 @@
     };
     function run() {
       if (st.op !== 'select') { const T = tables[name];
+        if (st.op === 'insert' && name === 'room_messages') { T.push({ id: Date.now(), created_at: new Date().toISOString(), ...st.payload, profiles: { name: P(ME).name, avatar_url: P(ME).avatar_url } }); return { data: null, error: null }; }
+        if (st.op === 'insert' && name === 'dm_messages') { T.push({ id: Date.now(), created_at: new Date().toISOString(), read_at: null, ...st.payload }); return { data: null, error: null }; }
+        if (st.op === 'insert' && name === 'meetup_presence') { T.push({ ...st.payload, profiles: { name: P(ME).name, avatar_url: P(ME).avatar_url } }); return { data: null, error: null }; }
+        if (st.op === 'insert' && name === 'blocks') { T.push({ ...st.payload }); return { data: null, error: null }; }
+        if (st.op === 'delete' && ['room_messages','dm_messages','meetup_presence'].includes(name)) { for (let i = T.length - 1; i >= 0; i--) if (st.filters.every(f => f(T[i]))) T.splice(i, 1); return { data: null, error: null }; }
         if (name === 'post_likes' || name === 'kudos') { if (st.op === 'insert') T.push({ ...st.payload }); else if (st.op === 'delete') { for (let i = T.length - 1; i >= 0; i--) if (st.filters.every(f => f(T[i]))) T.splice(i, 1); } return { data: null, error: null }; }
         if (name === 'comments' && st.op === 'insert') { T.push({ id: 'cx' + Date.now(), created_at: new Date().toISOString(), ...st.payload, profiles: { name: P(ME).name, avatar_url: P(ME).avatar_url } }); return { data: null, error: null }; }
         if (name === 'profiles' && st.op === 'update') { Object.assign(P(ME), st.payload); return { data: null, error: null }; }
@@ -147,6 +167,10 @@
   const rpc = async (fn, args) => {
     if (fn === 'challenge_progress') { const c = challenges.find(x => x.id === args?.cid); if (!c) return { data: 0 }; if (c.kind === 'km') return { data: 31.4 }; const b = views.leaderboard().find(r => r.user_id === ME && r.category === c.category); return { data: b ? b.time_s : 0 }; }
     if (fn === 'log_my_numbers') return { data: null, error: null };
+    if (fn === 'dm_unread') return { data: dm_messages.filter(m => m.recipient === ME && !m.read_at).length, error: null };
+    if (fn === 'dm_thread') { dm_messages.forEach(m => { if (m.sender === args.peer && m.recipient === ME) m.read_at = m.read_at || iso(Date.now()); }); return { data: dm_messages.filter(m => (m.sender === args.peer && m.recipient === ME) || (m.sender === ME && m.recipient === args.peer)).sort((a, b) => a.created_at < b.created_at ? -1 : 1).map(m => ({ id: m.id, sender: m.sender, body: m.body, created_at: m.created_at })), error: null }; }
+    if (fn === 'my_conversations') { const by = {}; dm_messages.slice().sort((a, b) => a.created_at < b.created_at ? -1 : 1).forEach(m => { const peer = m.sender === ME ? m.recipient : m.sender; by[peer] = m; });
+      return { data: Object.entries(by).filter(([peer]) => !tables.blocks.some(b => b.blocked === peer)).map(([peer, m]) => ({ peer, name: P(peer).name, avatar_url: P(peer).avatar_url, body: m.body, mine: m.sender === ME, created_at: m.created_at, unread: dm_messages.filter(x => x.sender === peer && x.recipient === ME && !x.read_at).length })).sort((a, b) => a.created_at < b.created_at ? 1 : -1), error: null }; }
     if (fn === 'get_track') { const r = results.find(x => x.id === args?.rid); if (!r || r.source !== 'gps') return { data: null, error: null }; const mine = r.user_id === ME, all = path(-5.835, -35.186, 44, -.00085, -.00035); return { data: { pts: mine ? all : all.slice(3, -3), mine }, error: null }; }
     if (fn === 'save_track') return { data: true, error: null };
     if (fn === 'admin_stats') { const mo = results.filter(r => new Date(r.created_at).getMonth() === new Date().getMonth());
@@ -157,7 +181,7 @@
     toast(DEMO_MSG); return { data: null, error: null };
   };
   window.supabase = { createClient: () => ({
-    from: query, rpc,
+    from: query, rpc, channel: () => { const c = { on: () => c, subscribe: () => c }; return c; }, removeChannel: () => {},
     auth: { getUser: async () => ({ data: { user } }), getSession: async () => ({ data: { session: { user } } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
       signOut: async () => { location.href = '/app/'; return {}; }, signInWithPassword: async () => ({ data: { user }, error: null }), signUp: async () => ({ data: { user }, error: null }),
       resetPasswordForEmail: async () => ({ error: null }), updateUser: async () => { toast(DEMO_MSG); return { error: null }; } },
