@@ -1091,7 +1091,7 @@ function obGo(i){
   if (st === 'goals') body.innerHTML = `<h2>O que te traz ao Target Time?</h2><p class="lead">Escolha todas as opções que combinam com você.</p><div class="ol">${[['recordes','Bater meus próprios recordes'],['ranking','Brigar pelo topo do ranking da cidade'],['prova','Treinar para uma prova'],['equipe','Representar a minha equipe'],['habito','Criar o hábito de correr']].map(([v,t]) => card(`data-obgoal="${v}"`, ob.goals.includes(v), `<b>${t}</b>`)).join('')}</div>`;
   if (st === 'level') body.innerHTML = `<h2>Em que fase você está na corrida?</h2><p class="lead">Do primeiro 5K ao pódio, todo mundo tem um próximo alvo aqui.</p><div class="ol">${[['iniciante','Iniciante','Estou começando ou voltando a correr.'],['intermediario','Intermediário','Corro com frequência e quero baixar meus tempos.'],['avancado','Avançado','Treino forte e corro provas com regularidade.'],['profissional','Profissional','Sou atleta profissional ou de elite.']].map(([v,t,d]) => card(`data-oblevel="${v}"`, ob.level === v, `<b>${t}</b><small>${d}</small>`)).join('')}</div>`;
   if (st === 'perfil') { body.innerHTML = `<h2>Onde você corre?</h2><p class="lead">Seu nome e sua cidade definem em qual ranking você aparece. A equipe soma pontos na Liga.</p><div id="onb-host"></div>`; profileForm($('#onb-host')); nx.textContent = 'Salvar e continuar'; }
-  if (st === 'priv') body.innerHTML = `<div class="ob-center" style="padding-top:30px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h2 style="margin-top:18px">Seu trajeto fica com você</h2><p class="lead">Usamos o GPS do relógio só para conferir o seu tempo. Ninguém vê por onde você correu, onde começou ou onde terminou.</p>
+  if (st === 'priv') body.innerHTML = `<div class="ob-center" style="padding-top:30px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h2 style="margin-top:18px">Seu trajeto fica com você</h2><p class="lead">Usamos o GPS do relógio só para conferir o seu tempo. Ninguém vê por onde você correu, a não ser que você escolha mostrar o mapa das suas corridas. Mesmo assim, a largada e a chegada ficam escondidas.</p>
     <svg viewBox="0 0 340 200" style="width:100%;border-radius:16px;background:#1C2433" role="img" aria-label="Mapa com o trajeto oculto"><g stroke="#3A4558" stroke-width="7">${[40,95,150,205,260,305].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="200"/>`).join('')}${[45,100,155].map(y => `<line x1="0" y1="${y}" x2="340" y2="${y}"/>`).join('')}</g><rect x="98" y="52" width="48" height="96" fill="#1F5A4E"/><path d="M0 30 L30 18 H110 V60 L120 70 V110 L140 125 L150 140 H215" fill="none" stroke="#D4F542" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 0"/><path d="M215 140 H290" stroke="#6B6B6B" stroke-width="9" stroke-linecap="round"/><circle cx="215" cy="140" r="10" fill="#D4F542"/><circle cx="290" cy="140" r="10" fill="#6B6B6B"/><rect x="232" y="88" width="40" height="34" rx="7" fill="#E6E6E6"/><path d="M243 105c4-6 14-6 18 0-4 6-14 6-18 0zM242 113l20-16" stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
     <p class="ob-note" style="text-align:center">No ranking aparecem só o seu nome, a sua cidade, a sua equipe e o seu tempo.</p></div>`;
 
@@ -1428,12 +1428,17 @@ async function openAct(id){
   body.innerHTML = `<button class="act-h" data-ath="${r.user_id}" style="width:100%;text-align:left"><span class="av" ${you ? 'style="background:var(--lime);color:#000"' : ''}>${avIn(r.profiles?.name, r.profiles?.avatar_url)}</span><span style="min-width:0"><b style="font-size:17px">${esc(r.profiles?.name || '')}</b><span class="sub" style="display:block;font-size:14px">${wtxt}${city ? ' · ' + esc(city) : ''}</span></span></button>
     <div class="act-t">${r.level === 'oficial' ? 'Prova oficial · ' : ''}${esc(C.label)}</div><div style="margin-top:10px">${r.status === 'pendente' ? '<span class="lvtag">Aguardando validação</span>' : r.status === 'rejeitado' ? '<span class="lvtag" style="color:#FF8A8A">Recusado</span>' : '<span class="lvtag" style="margin:0">' + lvBadge(r.level) + '</span>'}</div>
     <div class="act-g">${stats.map(([l, v, u]) => `<div><span>${l}</span><b>${v}${u ? '<small>' + u + '</small>' : ''}</b></div>`).join('')}</div>
+    <div id="act-map"></div>
     ${spl}
     <div class="act-sec"><h4>Como este tempo foi conferido</h4><div class="card" style="padding:6px 16px">${how}</div></div>
     <div class="act-sec" style="display:flex;align-items:center;gap:12px"><div class="kst">${(kd || []).slice(0, 3).map(k => `<span class="av">${avIn(k.profiles?.name, k.profiles?.avatar_url)}</span>`).join('')}</div><span class="sub" style="flex:1;font-size:15px">${kn ? kn + (kn === 1 ? ' deu kudos' : ' deram kudos') : you ? 'Ainda sem kudos' : 'Seja o primeiro a dar kudos'}</span>
     <button class="small" data-com="r:${r.id}" style="height:44px">Comentar</button>${you ? '' : `<button class="small" data-kudo="${r.id}" aria-pressed="${mine}" style="height:44px;${mine ? 'color:var(--lime);border-color:var(--lime)' : ''}">${mine ? 'Kudos dado' : 'Dar kudos'}</button>`}</div>
     ${you && actStory ? '<button class="btn" id="act-story" style="margin-top:22px">Compartilhar nos Stories</button>' : ''}
     <div style="height:30px"></div>`;
+  sb.rpc('get_track', { rid: id }).then(({ data: tk }) => { const box = $('#act-map');
+    if (!box || cur !== 'act' || !tk || !Array.isArray(tk.pts) || tk.pts.length < 2) return;
+    box.innerHTML = `<div class="act-sec"><h4>Mapa</h4><div class="card mapw" id="act-mapc" style="height:260px;padding:0;overflow:hidden">${mapSvg({ name: 'da corrida', ref_points: tk.pts }, 'act')}</div><div class="sub" style="font-size:13px;margin-top:8px">${tk.mine ? (profile.share_map ? 'Você vê o trajeto inteiro. Os outros atletas não veem os primeiros e os últimos 200 m.' : 'Só você vê este mapa.') : 'A largada e a chegada ficam escondidas para proteger o atleta.'}</div></div>`;
+    realMap($('#act-mapc'), tk.pts, !tk.mine); });
 }
 
 /* ---------- coach do próximo alvo ---------- */
@@ -1554,6 +1559,12 @@ document.addEventListener('change', async e => {
       <div style="margin-top:8px">${res.checks.map(c => `<div class="chk2">${okIcon(c.ok)}${esc(c.name)}</div>`).join('')}</div>
       ${res.approved ? `${res.results.length ? `<div class="lbl" style="margin-top:10px">Entraram no ranking</div>${res.results.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10"><b>${catOf(r.category).label}</b><span class="tm">${fmt(r.time_s)}</span></div>`).join('')}` : ''}${(res.routes||[]).length ? `<div class="lbl" style="margin-top:10px">Percursos oficiais</div>${res.routes.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10"><b>${esc(r.name)} ${r.king ? '<span class="king" style="height:22px">'+crown+' Rei</span>' : '#' + r.position}</b><span class="tm">${fmt(r.time_s)}</span></div>`).join('')}` : ''}<button class="btn" ${res.results.length ? `data-gocat="${res.results[0].category}"` : 'data-goroutes="1"'} style="margin-top:14px">Ver minha posição</button>`
       : '<div class="err">Esse treino não passou na validação, então não entrou no ranking.</div>'}</div>`;
+    if (res.approved && profile.share_map && (res.results || []).length) { try {
+      const all = [], re = /<trkpt[^>]*>/g; let m;
+      while ((m = re.exec(gpx))) { const la = /lat="([-\d.]+)"/.exec(m[0]), lo = /lon="([-\d.]+)"/.exec(m[0]); if (la && lo) all.push([+(+la[1]).toFixed(5), +(+lo[1]).toFixed(5)]); }
+      const st = Math.max(1, Math.ceil(all.length / 300)), pts = all.filter((_, i) => i % st === 0 || i === all.length - 1);
+      if (pts.length >= 10) await sb.rpc('save_track', { rids: res.results.map(r => r.id), pts });
+    } catch (_) { /* o mapa é opcional: a corrida já está validada */ } }
     if (res.approved) { toast('Corrida validada! Você está no ranking.'); refreshBell(); }
   } catch (err) { out.innerHTML = `<div class="err">Não foi possível enviar: ${esc(err.message)}</div>`; }
   e.target.value = '';
@@ -1581,7 +1592,7 @@ let mlP = null, liveMap = null;
 function loadMap(){ return mlP || (mlP = new Promise((ok, no) => { const V = 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl';
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = V + '.css'; document.head.appendChild(l);
   const sc = document.createElement('script'); sc.src = V + '.js'; sc.onload = () => ok(window.maplibregl); sc.onerror = () => { mlP = null; no(new Error('mapa')); }; document.head.appendChild(sc); })); }
-async function realMap(el, pts){
+async function realMap(el, pts, noEnds){
   if (!el || !Array.isArray(pts) || pts.length < 2) return;
   try { const ml = await loadMap(); if (!el.isConnected) return; if (liveMap) { try { liveMap.remove(); } catch (_) {} liveMap = null; }
     const ll = pts.map(p => [p[1], p[0]]), b = ll.reduce((b, p) => b.extend(p), new ml.LngLatBounds(ll[0], ll[0]));
@@ -1593,7 +1604,7 @@ async function realMap(el, pts){
       map.addLayer({ id: 'r-glow', type: 'line', source: 'r', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#D4F542', 'line-width': 12, 'line-opacity': .22, 'line-blur': 4 } });
       map.addLayer({ id: 'r-line', type: 'line', source: 'r', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#D4F542', 'line-width': 4 } });
       const dot = c => { const d = document.createElement('div'); d.className = 'rdot ' + c; return d; };
-      new ml.Marker({ element: dot('a') }).setLngLat(ll[0]).addTo(map); new ml.Marker({ element: dot('z') }).setLngLat(ll[ll.length - 1]).addTo(map);
+      if (!noEnds) new ml.Marker({ element: dot('a') }).setLngLat(ll[0]).addTo(map); if (!noEnds) new ml.Marker({ element: dot('z') }).setLngLat(ll[ll.length - 1]).addTo(map);
       holder.classList.add('on'); });
   } catch (_) { /* sem rede ou sem WebGL: fica o desenho */ }
 }
@@ -1979,7 +1990,7 @@ document.addEventListener('click', async e => {
   if (q('#b-edit') || q('#b-edit2')) { editProfile(); return; }
   if (el = q('[data-rv]')) { rview = el.dataset.rv; try { localStorage.setItem('tt-rview', rview); } catch (_) {} drawRank(); return; }
   if (q('#b-settings')) { openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;margin-bottom:6px">Configurações</div><div class="sub" style="margin-bottom:14px">${esc(me?.email || '')}</div>
-    <div class="list"><button class="li" data-editp="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Editar perfil</span><span class="sub">›</span></button><button class="li" data-gomais="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Notificações, termos e privacidade</span><span class="sub">›</span></button><button class="li" id="b-hidecounts" role="switch" aria-checked="${!!profile.hide_counts}" style="width:100%;text-align:left"><span style="flex:1"><b style="font-weight:600">Ocultar números de curtidas e comentários</b><small class="sub" style="display:block;font-size:13px;margin-top:2px">Você não vê as contagens no feed, e ninguém vê as das suas publicações.</small></span><span class="sw ${profile.hide_counts ? 'on' : ''}"></span></button></div>
+    <div class="list"><button class="li" data-editp="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Editar perfil</span><span class="sub">›</span></button><button class="li" data-gomais="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Notificações, termos e privacidade</span><span class="sub">›</span></button><button class="li" id="b-hidecounts" role="switch" aria-checked="${!!profile.hide_counts}" style="width:100%;text-align:left"><span style="flex:1"><b style="font-weight:600">Ocultar números de curtidas e comentários</b><small class="sub" style="display:block;font-size:13px;margin-top:2px">Você não vê as contagens no feed, e ninguém vê as das suas publicações.</small></span><span class="sw ${profile.hide_counts ? 'on' : ''}"></span></button><button class="li" id="b-sharemap" role="switch" aria-checked="${!!profile.share_map}" style="width:100%;text-align:left"><span style="flex:1"><b style="font-weight:600">Mostrar o mapa das minhas corridas</b><small class="sub" style="display:block;font-size:13px;margin-top:2px">Vale para as próximas corridas. Os outros veem o trajeto sem os primeiros e os últimos 200 m. Desligar apaga os trajetos guardados.</small></span><span class="sw ${profile.share_map ? 'on' : ''}"></span></button></div>
     <button class="btn" id="b-logout" style="margin-top:18px;background:#2A1414;color:#FF8A8A">Sair da conta</button><button class="ghost" data-close>Fechar</button>`); return; }
   if (q('[data-gomais]')) { closeSheet(); ptab = 'mais'; drawProf(); return; }
   if (q('#b-logout')) { closeSheet(); await sb.auth.signOut(); me = profile = null; go('welcome'); toast('Você saiu da conta'); return; }
@@ -2007,6 +2018,8 @@ document.addEventListener('click', async e => {
   if (el = q('[data-delcom]')) { const { error } = await sb.from('comments').delete().eq('id', el.dataset.delcom); toast(error ? 'Não foi possível apagar' : 'Comentário apagado', !!error); if (comCtx) openComments(comCtx.kind, comCtx.id); else closeSheet(); return; }
   if (el = q('[data-report]')) { const [k, id] = el.dataset.report.split(':');
     const { error } = await sb.from('reports').insert({ reporter: me.id, [k === 'p' ? 'post_id' : 'comment_id']: id }); closeSheet(); toast(error ? 'Não foi possível enviar' : 'Denúncia enviada. Vamos analisar.', !!error); return; }
+  if (q('#b-sharemap')) { const v = !profile.share_map; const { error } = await sb.from('profiles').update({ share_map: v }).eq('id', me.id);
+    if (error) { toast('Não foi possível salvar', true); return; } profile.share_map = v; closeSheet(); toast(v ? 'Mapa ligado para as próximas corridas' : 'Mapa desligado e trajetos apagados'); return; }
   if (q('#b-hidecounts')) { const v = !profile.hide_counts; const { error } = await sb.from('profiles').update({ hide_counts: v }).eq('id', me.id);
     if (error) { toast('Não foi possível salvar', true); return; } profile.hide_counts = v; closeSheet(); toast(v ? 'Números de curtidas e comentários ocultos' : 'Números visíveis de novo'); if (cur === 'rank' && view === 'feed') drawFeed(); return; }
   if (el = q('[data-kudo]')) { if (el.disabled) return; const id = el.dataset.kudo, on = el.getAttribute('aria-pressed') === 'true';
