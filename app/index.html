@@ -415,7 +415,7 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 
 /* ===== coach e previsões ===== */
 .coach{margin-top:12px;background:#161616;border-radius:20px;padding:16px 18px}
-.coach .top{display:flex;align-items:center;gap:10px}
+.coach .ctop{display:flex;align-items:center;gap:12px;text-align:left}
 .coach .tg{width:36px;height:36px;border-radius:50%;background:rgba(212,245,66,.12);color:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
 .coach .sr{margin-top:12px;gap:22px}.coach .sr b{font-size:21px}
 .coach .tip{margin-top:12px;font-size:14px;color:#D4D4D4;background:#1F1F1F;border-radius:12px;padding:10px 12px;line-height:1.4}
@@ -528,7 +528,7 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
 .scr.on.fromL{animation:tabL .38s cubic-bezier(.2,.8,.2,1)}
 @keyframes tabR{from{opacity:0;transform:translateX(28px)}}
 @keyframes tabL{from{opacity:0;transform:translateX(-28px)}}
-.scr>.hdr{position:sticky;top:calc(-1 * max(env(safe-area-inset-top),44px));z-index:15;margin:calc(-1 * max(env(safe-area-inset-top),44px)) -20px 0;padding:calc(max(env(safe-area-inset-top),44px) + 6px) 20px 14px;transition:background-color .25s,box-shadow .25s}
+.scr>.hdr{position:sticky;top:calc(-1 * max(env(safe-area-inset-top),14px));z-index:15;margin:calc(-1 * max(env(safe-area-inset-top),14px)) 0 0;padding:calc(max(env(safe-area-inset-top),14px) + 6px) 18px 14px;transition:background-color .25s,box-shadow .25s}
 .scr.scrolled>.hdr{background:rgba(0,0,0,.62);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 1px 0 rgba(255,255,255,.07)}
 .scr.scrolled>.hdr+.sep{opacity:0}
 .scr.swiping{transition:none!important;animation:none!important;box-shadow:-20px 0 40px rgba(0,0,0,.6)}
@@ -539,7 +539,7 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
 .ptabs{display:flex;gap:6px;overflow-x:auto;margin:14px -20px 18px;padding:0 20px;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}
 .ptabs button{flex:none;height:38px;padding:0 16px;border-radius:999px;background:#161616;color:var(--mut);font:600 14px Inter,sans-serif;border:0;display:flex;align-items:center;gap:6px}
 .ptabs button[aria-selected=true]{background:var(--lime);color:#000}
-.pbadge{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#FF5A5A;color:#fff;font-size:12px;display:inline-grid;place-items:center}
+.cbadge{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#FF5A5A;color:#fff;font-size:12px;display:inline-grid;place-items:center}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi{background:#161616;border-radius:20px;padding:16px 16px 14px}
 .kpi b{display:block;font:italic 900 34px/1 Archivo,sans-serif;letter-spacing:-.02em}
@@ -561,6 +561,43 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
 .ds-h{margin:14px 0 0;font:italic 900 40px/1.02 Archivo,sans-serif;letter-spacing:-.02em}
 .ds-t{margin:0;color:#A3A3A3;font:400 16px/1.6 Inter,sans-serif}.ds-t b{color:#fff;font-weight:600}
 .ds-l{margin-top:6px;color:var(--lime);font:600 15px Inter,sans-serif;text-decoration:none}.ds-l:hover{text-decoration:underline}}
+
+/* ===== revisão de detalhes ===== */
+.hero2{margin-top:16px;padding:20px;border-radius:24px;background:radial-gradient(120% 90% at 0% 0%,rgba(212,245,66,.13),rgba(212,245,66,0) 60%),#161616;box-shadow:inset 0 0 0 1px rgba(212,245,66,.16)}
+.h2top{display:flex;justify-content:space-between;align-items:center;font:600 13px Inter,sans-serif;color:var(--mut)}
+.h2top em{font-style:normal;font-weight:700;color:var(--lime);background:rgba(212,245,66,.12);padding:5px 10px;border-radius:999px;font-size:12px}
+.h2mid{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}
+.h2pos{font:italic 900 72px/.82 Archivo,sans-serif;letter-spacing:-.04em;color:var(--lime);display:flex;align-items:flex-end}
+.h2pos i{font-size:38px;font-style:italic;margin-right:2px;line-height:1.05}
+.h2pos small{font:600 13px/1 Inter,sans-serif;letter-spacing:0;color:var(--mut);margin:0 0 4px 8px;font-style:normal}
+.h2time{text-align:right}
+.h2time b{display:block;font:800 34px/1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.h2time span{display:block;margin-top:6px;font:600 14px Inter,sans-serif;color:var(--mut)}
+.h2sub{margin-top:16px;font:500 15px/1.4 Inter,sans-serif;color:#D4D4D4}
+.h2act{display:flex;gap:10px;margin-top:16px}
+.h2act .go{flex:1;height:50px;padding:0 20px;font-size:16px}
+.h2act .sharebtn{width:50px;height:50px;border-radius:50%;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ver .vx{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.row .tm{font-variant-numeric:tabular-nums}
+.donepill{margin-top:12px;height:40px;border-radius:999px;background:rgba(212,245,66,.12);color:var(--lime);font:700 13px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.steps3{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:8px}
+.steps3 li{display:flex;align-items:center;gap:12px;font:500 15px/1.35 Inter,sans-serif;color:#D4D4D4}
+.steps3 b{width:28px;height:28px;border-radius:50%;background:rgba(212,245,66,.14);color:var(--lime);font:800 13px Inter,sans-serif;display:grid;place-items:center;flex:none}
+.start2{background:#161616;border-radius:22px;padding:16px;margin-top:14px;flex:none}
+.s2h{display:flex;justify-content:space-between;align-items:baseline}.s2h b{font-size:17px}.s2h span{font:600 13px Inter,sans-serif;color:var(--mut)}
+.ck2{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#1F1F1F;border-radius:16px;padding:12px;color:var(--ink)}
+.ck2+.ck2,.start2 details .ck2{margin-top:8px}
+.ck2 .ico{width:40px;height:40px;border-radius:12px;background:rgba(212,245,66,.12);color:var(--lime);display:flex;align-items:center;justify-content:center;flex:none}
+.ck2 b{display:block;font-size:15px}.ck2 small{display:block;font-size:13px;color:var(--mut);margin-top:1px}
+.ck2>svg{color:#6E6E6E;flex:none}
+.start2 summary{list-style:none;cursor:pointer;margin-top:12px;font:600 14px Inter,sans-serif;color:var(--mut);text-align:center}
+.start2 summary::-webkit-details-marker{display:none}
+.start2 details[open] summary{display:none}
+.tiles.pstats{margin-top:16px}
+button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
+.btn:active,.go:active,.rb:active,.small:active,.pill2:active,.ck2:active{transform:scale(.97)}
+.btn,.go,.rb,.small,.pill2,.ck2{transition:transform .15s cubic-bezier(.3,1.4,.4,1)}
+.row:active{background:#1C1C1C}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -675,13 +712,13 @@ nav{isolation:isolate}nav button{position:relative;z-index:1}
   <div class="hdr"><div class="l"><button class="rb" data-go="send" aria-label="Enviar tempo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="t"></div><div class="r"><button class="rb" id="b-settings" aria-label="Configurações e sair"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="pf"><div class="av" id="p-av"></div><div style="flex:1;min-width:0"><div class="h2" id="p-name" style="font-size:25px"></div><div class="sub" id="p-box" style="font-size:16px;margin-top:2px"></div></div></div>
   <div style="display:flex;gap:10px;margin-top:18px"><button class="pill2" id="b-edit3b" data-editp="1">Editar perfil</button><button class="pill2" id="b-shareprof">Compartilhar perfil</button></div>
+  <div class="tiles pstats" id="p-stats"><div class="tile"><b>–</b><span>Recordes</span></div><div class="tile"><b>–</b><span>Percursos</span></div><div class="tile"><b>–</b><span>Desafios</span></div></div>
   <div class="tabs bleed" role="group" aria-label="Seção" style="margin-top:20px"><button data-ptab="prog" aria-pressed="true">Progresso</button><button data-ptab="ativ" aria-pressed="false">Atividades</button><button data-ptab="mais" aria-pressed="false">Mais</button></div>
   <div id="pt-prog" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
     <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Este mês</span><span class="sub" style="font-size:14px">Corrida</span></div><div class="sr" id="p-month"><div><span>Distância</span><b>–</b></div><div><span>Corridas</span><b>–</b></div><div><span>Tempo</span><b>–</b></div></div><div class="sub" style="font-size:13px;margin-top:18px">Últimas 12 semanas</div><div id="p-chart"></div></div>
     <div class="card" style="padding:18px 18px 8px"><div class="h3" style="font-size:20px">Previsões de desempenho</div><div class="sub" style="font-size:14px;margin-top:2px">Seu tempo projetado para a próxima prova</div><div id="p-pred" style="margin-top:6px"></div></div>
     <div class="card" style="padding:18px 18px 8px"><div class="h3" style="font-size:20px">Melhores marcas</div><div id="p-best" style="margin-top:6px"></div></div>
     <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Coleção de troféus</span><span class="sub" id="tro-n" style="font-size:14px"></span></div><div class="tgrid" id="p-tro"></div></div>
-    <div class="tiles" id="p-stats"><div class="tile"><b>–</b><span>Recordes</span></div><div class="tile"><b>–</b><span>Percursos</span></div><div class="tile"><b>–</b><span>Desafios</span></div></div>
   </div>
   <div id="pt-ativ" style="display:none;flex-direction:column">
     <div class="grp"><h4>Aguardando validação</h4><div class="list" id="p-pend"></div></div>
@@ -1013,7 +1050,7 @@ async function drawRank(){
   if (view === 'feed') return drawFeed();
   $('#cats').innerHTML = CATS.map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}${c.soon ? ' <span style="font-size:10px;opacity:.7;font-weight:700">EM BREVE</span>' : ''}</button>`).join('');
   const myBox = boxes.find(b => b.id === profile?.box_id);
-  $('#scopes').innerHTML = [['city', profile?.city || 'Minha cidade'], ['all','Brasil'], ['box', myBox ? myBox.name : 'Minha equipe']].map(([id,l]) => `<button data-sc="${id}" aria-pressed="${id===scope}">${esc(l)}</button>`).join('');
+  $('#scopes').innerHTML = [['city', profile?.city || 'Minha cidade'], ['all','Brasil'], ['box', 'Minha equipe']].map(([id,l]) => `<button data-sc="${id}" aria-pressed="${id===scope}">${esc(l)}</button>`).join('');
   $('#sexes').innerHTML = [['all','Geral'],['homem','Masculino'],['mulher','Feminino']].map(([v,t]) => `<button class="chip" data-sx="${v}" aria-pressed="${v===sexf}" style="height:34px;font-size:13px;padding:0 14px">${t}</button>`).join('');
   const C = catOf(cat);
   if (C.soon) {
@@ -1034,13 +1071,17 @@ async function drawRank(){
   if (yi >= 0) {
     const r = rows[yi], gap = yi > 0 ? r.time_s - rows[yi-1].time_s : 0;
     const sub = yi === 0 ? (rows.length > 1 ? 'Você lidera! O 2º está a ' + fmt(rows[1].time_s - r.time_s) + '.' : 'Você é o primeiro aqui.') : 'Faltam ' + fmt(gap) + ' para passar ' + esc(rows[yi-1].name) + (C.km ? ' · pace alvo ' + paceOf(rows[yi-1].time_s - 1, C.km) : '');
-    $('#mecard').innerHTML = `<div class="me"><div class="ringic"><svg class="r" viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="none" stroke="#333" stroke-width="5"/><circle cx="29" cy="29" r="25" fill="none" stroke="#D4F542" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(8, Math.round(100 - yi / Math.max(1, rows.length) * 100))} 100" transform="rotate(-90 29 29)"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c0-2 1-3 3-3l4-6 3 2c1 .7 2 1 3 1h2c1.5 0 3 1.5 3 3v3H3z"/><path d="M3 19h18"/></svg></div><div><div>Sua posição · ${C.label}</div><div class="disp" style="font-size:28px;line-height:1.15">#${yi+1} · ${fmt(r.time_s)}</div><div class="sub" style="font-size:14px">${sub}</div></div><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;position:relative;z-index:1"><button class="go" data-go="send">Bater tempo</button><button class="sharebtn" data-story="cat:${cat}:${yi+1}:${r.time_s}:${r.level}" aria-label="Compartilhar nos Stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`;
+    const tot = rows.length, pct = Math.max(1, Math.round((yi + 1) / tot * 100));
+    $('#mecard').innerHTML = `<div class="hero2"><div class="h2top"><span>Sua posição · ${C.label}</span>${tot > 4 ? `<em>Top ${pct}%</em>` : ''}</div>
+      <div class="h2mid"><div class="h2pos"><i>#</i>${yi+1}<small>de ${tot}</small></div><div class="h2time"><b>${fmt(r.time_s)}</b>${C.km ? `<span>${paceOf(r.time_s, C.km)}</span>` : ''}</div></div>
+      <div class="h2sub">${sub}</div>
+      <div class="h2act"><button class="go" data-go="send">Bater meu tempo</button><button class="sharebtn" data-story="cat:${cat}:${yi+1}:${r.time_s}:${r.level}" aria-label="Compartilhar nos Stories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button></div></div>`;
   } else {
-    $('#mecard').innerHTML = `<div class="me"><div class="ringic"><svg class="r" viewBox="0 0 58 58"><circle cx="29" cy="29" r="25" fill="none" stroke="#333" stroke-width="5"/><circle cx="29" cy="29" r="25" fill="none" stroke="#D4F542" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 29 29)"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c0-2 1-3 3-3l4-6 3 2c1 .7 2 1 3 1h2c1.5 0 3 1.5 3 3v3H3z"/><path d="M3 19h18"/></svg></div><div><div>${C.label}</div><div class="disp" style="font-size:22px;line-height:1.2">Fora do ranking</div><div class="sub" style="font-size:14px">Envie uma corrida para entrar</div></div><button class="go" data-go="send">Enviar</button></div>`;
+    $('#mecard').innerHTML = `<div class="hero2"><div class="h2top"><span>${C.label}</span>${rows.length ? `<em>${rows.length} ${rows.length === 1 ? 'atleta' : 'atletas'}</em>` : ''}</div><div class="h1" style="font-size:26px;margin-top:12px">Você ainda não está neste ranking</div><div class="h2sub" style="margin-top:8px">${rows.length ? 'O tempo a bater para entrar no pódio é ' + fmt(rows[Math.min(2, rows.length - 1)].time_s) + '.' : 'Seja o primeiro nome desta lista.'}</div><div class="h2act"><button class="go" data-go="send">Enviar minha corrida</button></div></div>`;
   }
   const medal = ['#D4F542','#C9D3E6','#E0A96D'];
   $('#list').innerHTML = rows.length ? rows.map((r,i) => { const you = r.user_id === me.id;
-    return `<button class="row ${i<3?'top3':''} ${you?'you':''}" data-ath="${r.user_id}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div class="av" ${you?'style="background:var(--lime);color:var(--bg)"':''}>${avIn(r.name, r.avatar_url)}</div><div style="flex:1"><div style="font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}${you?' <span class="lime" style="font-size:12px">(você)</span>':''}</div><div class="ver">${lvBadge(r.level)} · ${esc(srcLabel(r))}${r.box_name ? ' · ' + esc(r.box_name) : ''}</div></div><div class="tm">${fmt(r.time_s)}</div></button>`; }).join('')
+    return `<button class="row ${i<3?'top3':''} ${you?'you':''}" data-ath="${r.user_id}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div class="av" ${you?'style="background:var(--lime);color:var(--bg)"':''}>${avIn(r.name, r.avatar_url)}</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}${you?' <span class="lime" style="font-size:12px">(você)</span>':''}</div><div class="ver">${lvBadge(r.level)}<span class="vx">· ${esc(r.box_name || srcLabel(r))}</span></div></div><div class="tm">${fmt(r.time_s)}</div></button>`; }).join('')
     : `<div class="card empty">Ninguém no ranking ainda.<br>Seja o primeiro: envie seu tempo e garanta o topo.</div>`;
 }
 let athFrom = 'rank';
@@ -1223,9 +1264,9 @@ function coachCard(rows, yi, C){
   const me_ = rows[yi];
   if (yi === 0) { if (rows.length < 2) return '';
     const lead = rows[1].time_s - me_.time_s;
-    return `<div class="coach"><div class="top"><span class="tg">${TGT}</span><div><b style="font-size:16px">Defenda a liderança</b><div class="sub" style="font-size:13px">${esc(rows[1].name)} está a ${fmt(lead)} de você</div></div></div><div class="tip">Para abrir mais vantagem, o próximo passo é <b>${fmt(me_.time_s - Math.max(5, Math.round(me_.time_s * .01)))}</b>: cerca de 1% mais rápido, ou ${paceOf(me_.time_s * .99, C.km)}.</div></div>`; }
+    return `<div class="coach"><div class="ctop"><span class="tg">${TGT}</span><div><b style="font-size:16px">Defenda a liderança</b><div class="sub" style="font-size:13px">${esc(rows[1].name)} está a ${fmt(lead)} de você</div></div></div><div class="tip">Para abrir mais vantagem, o próximo passo é <b>${fmt(me_.time_s - Math.max(5, Math.round(me_.time_s * .01)))}</b>: cerca de 1% mais rápido, ou ${paceOf(me_.time_s * .99, C.km)}.</div></div>`; }
   const t = rows[yi - 1], goal = t.time_s - 1, gap = me_.time_s - goal, perKm = gap / C.km;
-  return `<div class="coach"><div class="top"><span class="tg">${TGT}</span><div style="min-width:0"><b style="font-size:16px">Próximo alvo: ${esc(t.name)}</b><div class="sub" style="font-size:13px">${yi}º lugar · ${fmt(t.time_s)}</div></div></div>
+  return `<div class="coach"><div class="ctop"><span class="tg">${TGT}</span><div style="min-width:0"><b style="font-size:16px">Próximo alvo: ${esc(t.name)}</b><div class="sub" style="font-size:13px">${yi}º lugar · ${fmt(t.time_s)}</div></div></div>
     <div class="sr"><div><span>Faltam</span><b>${fmt(gap)}</b></div><div><span>Seu ritmo</span><b>${paceOf(me_.time_s, C.km).replace('/km','')}</b></div><div><span>Ritmo alvo</span><b style="color:var(--lime)">${paceOf(goal, C.km).replace('/km','')}</b></div></div>
     <div class="tip">Corte <b>${perKm < 1 ? '1 segundo' : Math.ceil(perKm) + ' segundos'} por km</b> e o ${yi}º lugar é seu.</div></div>`;
 }
@@ -1257,8 +1298,9 @@ async function drawStart(){
     { done: (nch||0) > 0, ico: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>', t: 'Entre em um desafio', d: 'Escolha um desafio aberto do mês.', act: 'data-go="chal"' }];
   const n = items.filter(x => x.done).length;
   if (n === items.length) { host.innerHTML = ''; return; }
-  host.innerHTML = `<div class="block" style="background:#0E0E0E;margin-bottom:6px"><div class="h1" style="font-size:27px">Continue nesse ritmo!</div><div class="prog">${items.map(x => `<i class="${x.done?'on':''}"></i>`).join('')}<em>${n}/${items.length}</em></div>
-  ${items.map(x => `<button class="ck ${x.done?'done':''}" ${x.done ? 'disabled' : x.act}><span class="ckd">${x.done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>' : ''}</span><span class="box">${x.done ? '' : '<span class="ico">' + x.ico + '</span>'}<span style="flex:1"><b>${x.t}</b>${x.done ? '' : '<small>' + x.d + '</small>'}</span>${x.done ? '' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}</span></button>`).join('')}</div>`;
+  const todo = items.filter(x => !x.done), nx = todo[0];
+  const row = x => `<button class="ck2" ${x.act}><span class="ico">${x.ico}</span><span style="flex:1;min-width:0"><b>${x.t}</b><small>${x.d}</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+  host.innerHTML = `<div class="start2"><div class="s2h"><b>Complete seu começo</b><span>${n} de ${items.length}</span></div><div class="prog" style="margin:10px 0 12px">${items.map(x => `<i class="${x.done?'on':''}"></i>`).join('')}</div>${row(nx)}${todo.length > 1 ? `<details><summary>Ver os outros ${todo.length - 1} ${todo.length - 1 === 1 ? 'passo' : 'passos'}</summary>${todo.slice(1).map(row).join('')}</details>` : ''}</div>`;
 }
 
 /* ---------- primeiro contato: carrossel ---------- */
@@ -1287,7 +1329,8 @@ function drawSend(){
   if (sendMode !== 'run') { const C = catOf(sendMode);
     body.innerHTML = `<div class="card empty" style="padding:22px 18px"><div class="disp" style="font-size:22px;color:var(--ink)">${C.label} em breve</div><div class="sub" style="margin-top:6px">Ainda não dá para enviar tempos de ${C.label}. Estamos preparando a validação para que o ranking seja tão confiável quanto o da corrida.</div><button class="btn" data-smode="run" style="margin-top:16px">Enviar uma corrida</button></div>`; return; }
   if (sendMode === 'run') {
-    body.innerHTML = `<div class="lvcard"><span class="lvdot" style="background:#D4F542">2</span><div><b>Corrida validada pelo GPS</b><div class="sub">Envie o arquivo GPX do treino. Checamos distância, ritmo humano e GPS contínuo, e seus melhores 5K, 10K e 21K entram no ranking na hora.</div></div></div>
+    body.innerHTML = `<div class="h1" style="font-size:26px;margin-top:6px">Envie sua corrida</div><div class="sub" style="font-size:15px;margin-top:4px">Um arquivo vale para tudo: seus melhores 5K, 10K e 21K dentro do treino entram no ranking na hora.</div>
+    <ol class="steps3"><li><b>1</b><span>Exporte o GPX do relógio ou do app</span></li><li><b>2</b><span>Escolha o arquivo aqui</span></li><li><b>3</b><span>Conferimos pelo GPS e você entra no ranking</span></li></ol>
     <label class="drop" for="gpx"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D4F542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><div style="font-weight:700;margin-top:8px">Escolher arquivo GPX</div><div class="sub">do Garmin, Strava, Coros, Polar, Amazfit…</div></label>
     <input type="file" id="gpx" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
     <div id="gpx-res"></div>
@@ -1398,7 +1441,7 @@ async function drawChal(){
     if (cur !== 'chal' || ctab !== 'league') return;
     const L = (lg||[]).filter(x => x.points > 0 || x.box_id === profile.box_id).slice(0, 10), max = Math.max(1, ...L.map(x => x.points)), medal = ['#F5C842','#C9D3E6','#E0A96D'];
     const month = new Date().toLocaleDateString('pt-BR', { month: 'long' });
-    $('#league').innerHTML = `<div class="h2" style="text-transform:capitalize">Liga de ${esc(month)}</div><div class="sub" style="font-size:15px;margin-top:4px">Cada tempo validado no ranking vale 10 pontos para a equipe do atleta, e cada percurso corrido vale 5.</div>
+    $('#league').innerHTML = `<div class="h2">Liga de ${esc(month)}</div><div class="sub" style="font-size:15px;margin-top:4px">Cada tempo validado no ranking vale 10 pontos para a equipe do atleta, e cada percurso corrido vale 5.</div>
     <div class="card" style="padding:6px 16px;margin-top:16px">${L.length ? L.map((x,i) => `<div class="lg ${x.box_id === profile.box_id ? 'mine' : ''}" style="padding:12px 0"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:15px;${x.box_id === profile.box_id ? 'color:var(--lime)' : ''}">${esc(x.name)}</b><span class="tm" style="font-size:15px">${x.points} pts</span></div><div class="b"><i style="width:${Math.round(x.points/max*100)}%"></i></div></div></div>`).join('') : '<div class="empty" style="padding:24px 8px">Nenhuma equipe pontuou este mês ainda. O primeiro tempo validado já coloca a sua equipe na frente.</div>'}</div>
     ${profile.box_id ? '' : '<button class="btn" data-editp="1" style="margin-top:16px">Escolher minha equipe</button>'}`;
     return;
@@ -1424,7 +1467,7 @@ async function drawChal(){
     return `<div class="cc" style="${done ? 'box-shadow:inset 0 0 0 2px var(--lime)' : ''}">${medalSvg(badge, c.sponsor ? '#F5C842' : '#D4F542', c.sponsor ? '#D9A92A' : '#A9CC1E')}
     <div class="h3">${esc(c.title)}</div>
     <div class="sub">${esc(c.description || goal)}<br>${dBR(c.starts_at || today)} a ${dBR(c.ends_at)} · ${n} participante${n === 1 ? '' : 's'}${c.sponsor ? '<br><span style="color:var(--gold);font-weight:700">Patrocínio ' + esc(c.sponsor) + '</span>' : ''}</div>
-    ${joined ? `<div class="bar"><i style="width:${Math.round(pct*100)}%"></i></div><div style="font-size:13px;margin-top:8px;font-weight:700;color:${done ? 'var(--lime)' : 'var(--soft)'}">${done ? 'Concluído!' : esc(txt)}</div><button class="small" data-leave="${c.id}" style="margin-top:12px;height:40px;color:var(--mut)">Sair</button>` : `<button class="btn" data-join="${c.id}">Participar</button>`}</div>`; }).join('');
+    ${joined ? `<div class="bar"><i style="width:${Math.round(pct*100)}%"></i></div><div style="font-size:13px;margin-top:8px;font-weight:700;color:${done ? 'var(--lime)' : 'var(--soft)'}">${done ? 'Concluído!' : esc(txt)}</div>${done ? '<div class="donepill">✓ Conquistado</div>' : `<button class="small" data-leave="${c.id}" style="margin-top:12px;height:40px;color:var(--mut)">Sair do desafio</button>`}` : `<button class="btn" data-join="${c.id}">Participar</button>`}</div>`; }).join('');
 }
 
 /* ---------- Stories ---------- */
@@ -1578,6 +1621,7 @@ async function drawProf(){
   R.forEach(x => { const i = Math.floor((w0 - x.at) / 6048e5) + 1; const idx = x.at >= w0 ? 11 : 11 - i; if (idx >= 0 && idx < 12) wk[idx] += x.km; });
   const mx = Math.max(3, ...wk), W = 320, H = 130, px = i => 14 + i * (W - 66) / 11, py = v => 104 - v / mx * 88;
   const months = []; for (let i = 0; i < 12; i++) { const d = new Date(w0); d.setDate(d.getDate() - (11 - i) * 7); const m = d.toLocaleDateString('pt-BR', { month:'short' }).replace('.','').toUpperCase(); if (!months.length || months[months.length-1].m !== m) months.push({ m, i }); }
+  for (let k = months.length - 2; k >= 0; k--) if (months[k+1].i - months[k].i < 3) months.splice(k, 1);
   $('#p-chart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Quilômetros por semana nas últimas 12 semanas"><g stroke="#2A2A2A"><line x1="10" x2="${W-44}" y1="16" y2="16"/><line x1="10" x2="${W-44}" y1="60" y2="60"/></g>
     <text x="${W-36}" y="20" fill="#A3A3A3" font-size="11">${Math.round(mx)} km</text><text x="${W-36}" y="64" fill="#A3A3A3" font-size="11">${Math.round(mx/2)} km</text><text x="${W-36}" y="108" fill="#A3A3A3" font-size="11">0 km</text>
     <polyline fill="none" stroke="#D4F542" stroke-width="3" stroke-linejoin="round" points="${wk.map((v,i) => px(i) + ',' + py(v)).join(' ')}"/>
@@ -1615,7 +1659,7 @@ async function openPanel(kind, tab){
     sb.from('routes').select('id, name, distance_m, active').order('created_at'), sb.from('challenges').select('id, title, ends_at, active, sponsor').order('created_at', { ascending:false })]);
   if (cur !== 'panel') return;
   const S = st || {}, nConf = pend.length + (creq || []).length;
-  const tabs = [['resumo','Resumo'],['conferir','Conferir' + (nConf ? ` <em class="pbadge">${nConf}</em>` : '')],['percursos','Percursos'],['desafios','Desafios'],['equipes','Equipes']];
+  const tabs = [['resumo','Resumo'],['conferir','Conferir' + (nConf ? ` <em class="cbadge">${nConf}</em>` : '')],['percursos','Percursos'],['desafios','Desafios'],['equipes','Equipes']];
   let html = `<div class="ptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-ptabA="${k}" aria-selected="${ptabA === k}">${l}</button>`).join('')}</div>`;
   const forms = adminForms(), cut = forms.indexOf('<div class="grp"><h4>Novo desafio'), routeForm = forms.slice(0, cut), chalForm = forms.slice(cut);
   if (ptabA === 'resumo') {
