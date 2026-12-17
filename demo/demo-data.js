@@ -22,7 +22,7 @@
     'Henrique Dantas', 'Isabela Maia', 'João Pedro Galvão', 'Karina Fontes', 'Leonardo Pires', 'Mariana Tavares', 'Nicolas Rocha', 'Olívia Cunha',
     'Pedro Henrique Lopes', 'Rafaela Moura', 'Samuel Teixeira', 'Tatiane Borges', 'Vinícius Câmara', 'Yasmin Queiroz', 'Arthur Melo', 'Beatriz Farias'];
   const fem = n => /a$|Yasmin|Isabela|Beatriz|Olívia|Karina/.test(n.split(' ')[0]);
-  const profiles = [{ id: ME, name: 'Lucas Andrade', city: 'Natal', box_id: 'bx1', is_admin: false, sex: 'homem', sports: ['corrida'], goals: ['bater_recorde'], level: 'intermediario', avatar_url: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D4F542%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237FA312%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%22%20font-style%3D%22italic%22%20font-weight%3D%22900%22%20font-size%3D%2252%22%20fill%3D%22%23000%22%3ELA%3C/text%3E%3C/svg%3E', terms_accepted_at: iso(now - 20 * D), created_at: iso(now - 20 * D) }];
+  const profiles = [{ id: ME, name: 'Lucas Andrade', city: 'Natal', box_id: 'bx1', is_admin: false, sex: 'homem', sports: ['corrida'], goals: ['bater_recorde'], level: 'intermediario', hide_counts: false, avatar_url: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D4F542%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237FA312%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%2278%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%22%20font-style%3D%22italic%22%20font-weight%3D%22900%22%20font-size%3D%2252%22%20fill%3D%22%23000%22%3ELA%3C/text%3E%3C/svg%3E', terms_accepted_at: iso(now - 20 * D), created_at: iso(now - 20 * D) }];
   names.forEach((n, i) => profiles.push({ id: uid('u', i), name: n, city: i % 7 === 6 ? 'Parnamirim' : 'Natal', box_id: i % 7 === 6 ? 'bx4' : pick(['bx1', 'bx2', 'bx3', 'bx5', null]), is_admin: false, sex: fem(n) ? 'mulher' : 'homem', avatar_url: null, created_at: iso(now - (30 + i) * D) }));
   const P = id => profiles.find(p => p.id === id);
 
@@ -89,7 +89,21 @@
     route_leaderboard: () => best(route_results, r => r.route_id + r.user_id),
     league_month: () => boxes.map(b => { const ids = profiles.filter(p => p.box_id === b.id).map(p => p.id); return { box_id: b.id, name: b.name, city: b.city, partner: b.partner, points: results.filter(r => ids.includes(r.user_id)).length * 10 + route_results.filter(r => ids.includes(r.user_id)).length * 5, athletes: ids.length }; })
   };
-  const tables = { profiles, boxes, results, kudos, routes, route_results, challenges, challenge_members, notifications, box_coaches: [], coach_requests: [], push_subscriptions: [] };
+  const pf = id => { const p = P(id); return { name: p.name, city: p.city, avatar_url: p.avatar_url, hide_counts: false }; };
+  const art = (c1, c2) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="800" fill="url(#g)"/><path d="M0 620 Q200 520 400 600 T800 560 V800 H0Z" fill="rgba(0,0,0,.35)"/><circle cx="620" cy="180" r="70" fill="rgba(255,255,255,.55)"/></svg>`);
+  const posts = [
+    { id: 'p1', user_id: uid('u', 1), photo_url: '/app/hero-socio.jpg', caption: 'Largada da Meia de Natal. Que prova!', created_at: iso(now - 2 * H) },
+    { id: 'p2', user_id: uid('u', 2), photo_url: art('#F7A548', '#7A2E8E'), caption: 'Nascer do sol na Via Costeira, 10 km antes do trabalho.', created_at: iso(now - 26 * H) },
+    { id: 'p3', user_id: ME, photo_url: art('#2B6CB0', '#0B132B'), caption: 'Treino de tiro na chuva. Sub-24 está chegando.', created_at: iso(now - 50 * H) }
+  ].map(x => ({ ...x, profiles: pf(x.user_id) }));
+  const post_likes = []; posts.forEach(x => profiles.forEach(p => { if (p.id !== x.user_id && rnd() < .5) post_likes.push({ post_id: x.id, user_id: p.id }); }));
+  const says = ['Voou!', 'Que ritmo, parabéns!', 'Semana que vem eu busco esse tempo.', 'Bora treinar junto?', 'Monstro demais.'];
+  const comments = []; let cid = 0;
+  const addC = (key, id) => { const n = 1 + Math.floor(rnd() * 3); for (let i = 0; i < n; i++) { const u = pick(profiles.slice(1)); comments.push({ id: 'c' + (++cid), user_id: u.id, [key]: id, body: pick(says), created_at: iso(now - rnd() * 40 * H), profiles: { name: u.name, avatar_url: u.avatar_url } }); } };
+  posts.forEach(x => addC('post_id', x.id)); results.slice(0, 8).forEach(r => { if (rnd() < .6) addC('result_id', r.id); });
+  const number_history = [[ '5k', 27, 120], ['5k', 9, 80], ['5k', 3, 40], ['5k', 1, 0.2], ['10k', 12, 60], ['10k', 1, 4], ['21k', 1, 16]].map(([category, pos, d], i) => ({ id: i, user_id: ME, category, city: 'Natal', pos, time_s: 0, created_at: iso(now - d * D) }));
+  results.forEach(r => r.profiles.hide_counts = false);
+  const tables = { profiles, boxes, results, kudos, routes, route_results, challenges, challenge_members, notifications, posts, post_likes, comments, number_history, reports: [], box_coaches: [], coach_requests: [], push_subscriptions: [] };
 
   const get = (row, path) => path.split('.').reduce((o, k) => o == null ? o : o[k], row);
   const toast = msg => { try { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('bad'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600); } catch (e) {} };
@@ -112,7 +126,11 @@
       then(res, rej) { return Promise.resolve(run()).then(res, rej); }
     };
     function run() {
-      if (st.op !== 'select') { if (name !== 'kudos' && name !== 'notifications' && name !== 'challenge_members') toast(DEMO_MSG); return { data: st.single ? st.payload : null, error: null }; }
+      if (st.op !== 'select') { const T = tables[name];
+        if (name === 'post_likes' || name === 'kudos') { if (st.op === 'insert') T.push({ ...st.payload }); else if (st.op === 'delete') { for (let i = T.length - 1; i >= 0; i--) if (st.filters.every(f => f(T[i]))) T.splice(i, 1); } return { data: null, error: null }; }
+        if (name === 'comments' && st.op === 'insert') { T.push({ id: 'cx' + Date.now(), created_at: new Date().toISOString(), ...st.payload, profiles: { name: P(ME).name, avatar_url: P(ME).avatar_url } }); return { data: null, error: null }; }
+        if (name === 'profiles' && st.op === 'update') { Object.assign(P(ME), st.payload); return { data: null, error: null }; }
+        if (name !== 'notifications' && name !== 'challenge_members' && name !== 'reports') toast(DEMO_MSG); return { data: st.single ? st.payload : null, error: null }; }
       let rows = (views[name] ? views[name]() : tables[name] || []).filter(r => st.filters.every(f => f(r)));
       if (st.order) { const [c, asc] = st.order; rows = rows.slice().sort((a, b) => (get(a, c) > get(b, c) ? 1 : get(a, c) < get(b, c) ? -1 : 0) * (asc ? 1 : -1)); }
       const count = rows.length;
@@ -127,6 +145,7 @@
   const user = { id: ME, email: 'demo@targettime.app', user_metadata: { name: 'Lucas Andrade' } };
   const rpc = async (fn, args) => {
     if (fn === 'challenge_progress') { const c = challenges.find(x => x.id === args?.cid); if (!c) return { data: 0 }; if (c.kind === 'km') return { data: 31.4 }; const b = views.leaderboard().find(r => r.user_id === ME && r.category === c.category); return { data: b ? b.time_s : 0 }; }
+    if (fn === 'log_my_numbers') return { data: null, error: null };
     if (fn === 'admin_stats') { const mo = results.filter(r => new Date(r.created_at).getMonth() === new Date().getMonth());
       return { data: { athletes: profiles.length, new_7d: 4, new_30d: 11, results_month: mo.length, results_total: results.length, active_month: new Set(mo.map(r => r.user_id)).size, pending: 0, teams: boxes.length, routes: routes.length, challenges: challenges.length, members: challenge_members.length, push: 9,
         cities: [{ city: 'Natal', n: profiles.filter(p => p.city === 'Natal').length }, { city: 'Parnamirim', n: profiles.filter(p => p.city === 'Parnamirim').length }],

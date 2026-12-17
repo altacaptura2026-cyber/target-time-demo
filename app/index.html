@@ -646,12 +646,52 @@ button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
 .numt b{display:block;font:900 52px/.9 'Big Shoulders Display',sans-serif}
 .numt span{display:block;margin-top:6px;font:700 10px/1.2 'JetBrains Mono',monospace;text-transform:uppercase}
 .numt.on:nth-child(1){transform:rotate(-1.5deg)}.numt.on:nth-child(2){transform:rotate(1deg)}.numt.on:nth-child(3){transform:rotate(-.6deg)}
+
+/* abertura: o rastro chega na linha */
+.sp2{display:flex;flex-direction:column;align-items:center}
+.sp2-m{position:relative;width:150px;height:150px}
+.sp2-s{position:absolute;left:0;top:60px;width:94px;height:30px;border-radius:0 15px 15px 0;background:linear-gradient(90deg,rgba(212,245,66,0),#D4F542);transform-origin:left center;animation:sp2s .75s .15s cubic-bezier(.16,.84,.3,1) both}
+.sp2-l{position:absolute;left:94px;top:27px;width:7px;height:96px;border-radius:4px;background:#fff;animation:sp2l .5s .7s ease-out both}
+@keyframes sp2s{from{transform:translateX(-160px) scaleX(.3);opacity:0}}
+@keyframes sp2l{0%{box-shadow:0 0 0 rgba(255,255,255,0)}40%{box-shadow:0 0 40px rgba(255,255,255,.95)}100%{box-shadow:0 0 10px rgba(255,255,255,.35)}}
+.sp2-w{font-size:44px;margin-top:6px;animation:sp2w .7s 1s cubic-bezier(.2,.8,.2,1) both}
+.sp2-t{margin-top:12px;font:500 15px Inter,sans-serif;color:#8B949E;animation:sp2w .6s 1.35s ease both}
+@keyframes sp2w{from{opacity:0;transform:translateY(10px);filter:blur(8px)}}
+.splash.quick .sp2-s,.splash.quick .sp2-l{animation-duration:.01s;animation-delay:0s}.splash.quick .sp2-w{animation-delay:.15s}.splash.quick .sp2-t{animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.sp2 *{animation:none!important}}
+.wl-logo .wm,.auth .wm{display:block}
+
+/* ===== feed social ===== */
+.compose{display:flex;align-items:center;gap:12px;width:calc(100% - 36px);margin:14px 18px;padding:12px 14px;border-radius:18px;background:#161616;color:var(--mut);font:600 15px Inter,sans-serif;text-align:left}
+.compose .av{width:36px;height:36px;font-size:12px;flex:none}.compose>span:nth-child(2){flex:1}.compose svg{color:var(--lime)}
+.post .who{gap:8px}
+.pmenu{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mut);flex:none}
+.pphoto{display:block;width:calc(100% + 36px);margin:14px -18px 0;max-height:520px;object-fit:cover;background:#111}
+.pcap{margin:12px 0 0;font:400 15px/1.45 Inter,sans-serif;color:#E5E5E5;white-space:pre-wrap;overflow-wrap:anywhere}
+.post .act{justify-content:flex-start;gap:8px;border-top:0;margin-top:8px}
+.post .act button{min-width:56px;justify-content:flex-start;padding:0 6px}
+.post .act button span{font:600 14px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.npdrop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-top:14px;min-height:190px;border-radius:18px;border:1.5px dashed #3A3A3A;cursor:pointer;overflow:hidden;text-align:center}
+.npdrop.has{border:0;min-height:0}.npdrop img{display:block;width:100%;max-height:360px;object-fit:cover}
+textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 16px;color:var(--ink);font:400 16px/1.4 Inter,sans-serif;resize:none}
+.com{display:flex;gap:10px;padding:12px 0;border-top:1px solid #232323;align-items:flex-start}
+.com:first-child{border-top:0}
+.com .av{width:34px;height:34px;font-size:11px;flex:none}
+.com b{font-size:14px}.com p{margin:2px 0 0;font:400 15px/1.4 Inter,sans-serif;color:#E5E5E5;overflow-wrap:anywhere}
+.comin{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 4px;background:#161616}
+.comin input{flex:1;min-width:0;height:50px;border-radius:25px;border:0;background:#232323;color:var(--ink);padding:0 18px;font:400 16px Inter,sans-serif}.comin .go{flex:none;height:50px}
+.sw{width:46px;height:28px;border-radius:14px;background:#3A3A3A;position:relative;flex:none;transition:background-color .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.3,1.4,.4,1)}
+.sw.on{background:var(--lime)}.sw.on::after{transform:translateX(18px)}
+.numt.old{opacity:.55}
+.numstory{display:flex;gap:12px;align-items:stretch;margin-top:14px;font:500 14px/1.4 Inter,sans-serif;color:#D5DBE1}
+.numstory i{width:3px;border-radius:2px;background:#fff;flex:none}.numstory b{color:#fff}.numstory b.lime{color:var(--lime)}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
 <!-- PRIMEIRO CONTATO -->
 <section class="scr" id="s-welcome">
-  <div class="wl-logo"><div class="disp brand" style="font-size:30px"><svg width="48" height="48" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><rect x="56" y="16" width="8" height="10" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="12" stroke-linecap="round"/><line class="hand" x1="60" y1="70" x2="60" y2="44" stroke="#D4F542" stroke-width="5" stroke-linecap="round" opacity=".6"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div></div>
+  <div class="wl-logo"><div class="wm" style="font-size:40px">TARGET<i>|</i>TIME</div></div>
   <div class="wl-track" id="wl-track"><div class="wl-slide hero"><div class="wl-photo" style="background-image:url('hero-socio.jpg')"></div><div class="wl-copy">Cada segundo conta.<br>Agora ele vale posição.<small>O ranking de corrida de Natal, conferido pelo GPS do seu relógio.</small></div></div><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1760315972424-1637530daead?w=900&q=70&auto=format&fit=crop')"></div>
       <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Início</b><i></i></div><div class="mb"><div style="font-size:12px;font-weight:800">Corrida 5K · Natal</div>
   <div class="mrow"><span class="p" style="color:#F5C842">1</span><span class="a">AL</span><span class="n">Ana Lima</span><span class="t">19:42</span></div>
@@ -676,7 +716,7 @@ button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
 <section class="scr" id="s-auth">
   <div class="hdr"><div class="l"><button class="rb" data-go="welcome" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><div class="t"></div><div class="r"></div></div>
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-    <div class="disp brand" style="font-size:30px"><svg width="48" height="48" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="44" y="6" width="32" height="12" rx="4" fill="#D4F542"/><rect x="56" y="16" width="8" height="10" fill="#D4F542"/><path d="M60 26a44 44 0 1 1-31 13" stroke="#D4F542" stroke-width="12" stroke-linecap="round"/><line class="hand" x1="60" y1="70" x2="60" y2="44" stroke="#D4F542" stroke-width="5" stroke-linecap="round" opacity=".6"/><path class="chk" d="M40 74l14 16 34-44" stroke="#F5F3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TARGET <span class="tt">TIME</span></span></div>
+    <div class="wm" style="font-size:40px">TARGET<i>|</i>TIME</div>
     <h1 class="disp" style="font-size:36px;line-height:1.05;margin:24px 0 8px">Seu tempo.<br>Sua posição.<br><span class="lime">Seu próximo alvo.</span></h1>
     <p style="color:var(--soft);margin:0">Ranking verificado de corrida.</p>
     <div class="tabs" role="group" aria-label="Acesso"><button data-auth="login" aria-pressed="true">Entrar</button><button data-auth="signup" aria-pressed="false">Criar conta</button></div>
@@ -1151,11 +1191,18 @@ async function drawNumbers(best, o = {}){
   const box = $(o.box || '#p-nums'); if (!box) return; const scr = o.scr || 'prof', mine = !o.scr;
   const cats = ['5k','10k','21k'], by = Object.fromEntries((best || []).map(r => [r.category, r]));
   const pos = await Promise.all(cats.map(c => by[c] ? sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category', c).eq('city', by[c].city).lt('time_s', by[c].time_s).then(x => (x.count || 0) + 1) : null));
+  let hist = [];
+  if (mine) { await sb.rpc('log_my_numbers'); const { data } = await sb.from('number_history').select('category, pos, city, created_at').eq('user_id', me.id).order('created_at', { ascending: false }).limit(60); hist = data || []; }
   if (cur !== scr) return;
   if ($('#nums-n') && mine) $('#nums-n').textContent = pos.filter(Boolean).length + ' de 3';
   box.innerHTML = cats.map((c, i) => { const r = by[c], C = catOf(c);
     return r ? `<button class="numt on" data-act="${r.result_id}"><i class="bh l"></i><i class="bh r"></i><b>${String(pos[i]).padStart(3, '0')}</b><span>${C.short.replace('Meia','21K')} · ${fmt(r.time_s)}</span></button>`
       : `<button class="numt" ${mine ? 'data-go="send"' : 'disabled'}><b>–––</b><span>${C.short.replace('Meia','21K')} · ${mine ? 'conquistar' : 'sem número'}</span></button>`; }).join('');
+  if (mine && hist.length) { const seen = new Set(), old = [];
+    hist.forEach(h => { const i = cats.indexOf(h.category), k = h.category + h.pos; if (i < 0 || seen.has(k) || (by[h.category] && pos[i] === h.pos && by[h.category].city === h.city)) return; seen.add(k); old.push(h); });
+    if (old.length) box.innerHTML += old.slice(0, 6).map(h => `<div class="numt old"><b>${String(h.pos).padStart(3, '0')}</b><span>${catOf(h.category).short.replace('Meia','21K')} · ${new Date(h.created_at).toLocaleDateString('pt-BR', { month:'short' }).replace('.','')}</span></div>`).join('');
+    const firsts = {}; hist.forEach(h => firsts[h.category] = h); const up = cats.map((c, i) => by[c] && firsts[c] && firsts[c].pos > pos[i] ? { c, from: firsts[c].pos, to: pos[i] } : null).filter(Boolean).sort((a, b) => (b.from - b.to) - (a.from - a.to))[0];
+    if (up) box.insertAdjacentHTML('afterend', `<div class="numstory"><i></i><span>De <b>${String(up.from).padStart(3, '0')}</b> para <b class="lime">${String(up.to).padStart(3, '0')}</b> no ${catOf(up.c).short.replace('Meia','21K')}. Seu rastro está chegando na linha.</span></div>`); }
 }
 const talk = s => s < 60 ? s + (s === 1 ? ' segundo' : ' segundos') : fmt(s);
 let rview = 'chegada'; try { rview = localStorage.getItem('tt-rview') || 'chegada'; } catch (_) {}
@@ -1196,22 +1243,65 @@ function openTrust(){
 }
 
 /* ---------- feed ---------- */
+const HEART = on => `<svg width="24" height="24" viewBox="0 0 24 24" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2z"/></svg>`;
+const BUBBLE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.5z"/></svg>';
+const DOTS = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+const hideN = owner => !!(profile?.hide_counts || owner?.hide_counts);
 async function drawFeed(){
   const box = $('#v-feed'); box.innerHTML = spinner;
-  const { data: rs, error } = await sb.from('results').select('id, user_id, category, time_s, level, source, event, created_at, profiles!results_user_id_fkey(name, city, avatar_url)').eq('status','aprovado').neq('level','pessoal').order('created_at', { ascending: false }).limit(40);
+  const PF = 'name, city, avatar_url, hide_counts';
+  const [{ data: rs, error }, { data: ps }] = await Promise.all([
+    sb.from('results').select(`id, user_id, category, time_s, level, source, event, created_at, profiles!results_user_id_fkey(${PF})`).eq('status','aprovado').neq('level','pessoal').order('created_at', { ascending: false }).limit(40),
+    sb.from('posts').select(`id, user_id, photo_url, caption, created_at, profiles(${PF})`).order('created_at', { ascending: false }).limit(40)]);
   if (error) { box.innerHTML = `<div class="card empty">Não foi possível carregar o feed.</div>`; return; }
-  const ids = rs.map(r => r.id); let kud = [];
-  if (ids.length) { const { data } = await sb.from('kudos').select('result_id, user_id').in('result_id', ids); kud = data || []; }
+  const rids = rs.map(r => r.id), pids = (ps || []).map(x => x.id); let kud = [], lik = [], com = [];
+  await Promise.all([
+    rids.length ? sb.from('kudos').select('result_id, user_id').in('result_id', rids).then(({ data }) => kud = data || []) : 0,
+    pids.length ? sb.from('post_likes').select('post_id, user_id').in('post_id', pids).then(({ data }) => lik = data || []) : 0,
+    rids.length ? sb.from('comments').select('result_id').in('result_id', rids).then(({ data }) => com = com.concat(data || [])) : 0,
+    pids.length ? sb.from('comments').select('post_id').in('post_id', pids).then(({ data }) => com = com.concat(data || [])) : 0]);
   if (cur !== 'rank' || view !== 'feed') return;
-  box.innerHTML = rs.length ? rs.map(r => { const n = kud.filter(k => k.result_id === r.id).length, on = kud.some(k => k.result_id === r.id && k.user_id === me.id), you = r.user_id === me.id, C = catOf(r.category);
-    const d = new Date(r.created_at), when = ago(r.created_at), city = r.profiles?.city ? ' · ' + esc(r.profiles.city) : '';
-    return `<article class="post"><button class="who" data-ath="${r.user_id}" style="width:100%;text-align:left"><div class="av" ${you?'style="background:var(--lime);color:#000"':''}>${avIn(r.profiles?.name, r.profiles?.avatar_url)}</div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.profiles?.name)}</b><div class="sub" style="font-size:14px">${when}${city}</div></div></button>
+  const items = rs.map(r => ({ t: 'r', at: r.created_at, r })).concat((ps || []).map(x => ({ t: 'p', at: x.created_at, r: x }))).sort((a, b) => b.at.localeCompare(a.at));
+  const head = (r, you, menu) => `<div class="who"><button data-ath="${r.user_id}" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left"><div class="av" ${you?'style="background:var(--lime);color:#000"':''}>${avIn(r.profiles?.name, r.profiles?.avatar_url)}</div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.profiles?.name)}</b><div class="sub" style="font-size:14px">${ago(r.created_at)}${r.profiles?.city ? ' · ' + esc(r.profiles.city) : ''}</div></div></button>${menu}</div>`;
+  const bar = (kind, id, n, on, nc, hid, you) => `<div class="act"><button data-${kind === 'r' ? 'kudo' : 'like'}="${id}" aria-pressed="${on}" ${kind === 'r' && you ? 'disabled style="opacity:.4"' : ''} aria-label="Curtir">${HEART(on)}${!hid && n ? `<span>${n}</span>` : ''}</button><button data-com="${kind}:${id}" aria-label="Comentários">${BUBBLE}${!hid && nc ? `<span>${nc}</span>` : ''}</button></div>`;
+  box.innerHTML = `<button class="compose" id="b-newpost"><span class="av" style="background:var(--lime);color:#000">${avIn(profile.name, profile.avatar_url)}</span><span>Postar uma foto da corrida</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>` + (items.length ? items.map(({ t, r }) => { const you = r.user_id === me.id, hid = hideN(r.profiles);
+    if (t === 'p') { const n = lik.filter(k => k.post_id === r.id).length, on = lik.some(k => k.post_id === r.id && k.user_id === me.id), nc = com.filter(c => c.post_id === r.id).length;
+      return `<article class="post">${head(r, you, `<button class="pmenu" data-pmenu="${r.id}" data-own="${you ? 1 : 0}" aria-label="Mais opções">${DOTS}</button>`)}<img class="pphoto" src="${esc(r.photo_url)}" alt="Foto publicada por ${esc(r.profiles?.name || 'atleta')}" loading="lazy">${r.caption ? `<p class="pcap">${esc(r.caption)}</p>` : ''}${bar('p', r.id, n, on, nc, hid, you)}</article>`; }
+    const n = kud.filter(k => k.result_id === r.id).length, on = kud.some(k => k.result_id === r.id && k.user_id === me.id), nc = com.filter(c => c.result_id === r.id).length, C = catOf(r.category);
+    return `<article class="post">${head(r, you, '')}
     <button data-act="${r.id}" style="display:block;width:100%;text-align:left"><div class="h2" style="margin-top:14px">${r.level === 'oficial' ? 'Prova oficial · ' + C.label : C.label + ' validada'}</div>
     <div class="sr">${C.km ? `<div><span>Distância</span><b>${String(C.km.toFixed(C.km % 1 ? 2 : 0)).replace('.', ',')} km</b></div><div><span>Ritmo</span><b>${paceOf(r.time_s, C.km)}</b></div>` : ''}<div><span>Tempo</span><b>${fmt(r.time_s)}</b></div></div>
-    </button><div class="lvtag">${lvBadge(r.level)}</div>
-    <div class="sub" style="font-size:14px;margin-top:12px">${n ? n + (n === 1 ? ' deu kudos' : ' deram kudos') : 'Seja o primeiro a dar kudos'}</div>
-    <div class="act"><button data-kudo="${r.id}" aria-pressed="${on}" ${you?'disabled style="opacity:.4"':''} aria-label="Dar kudos"><svg width="24" height="24" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${n || ''}</button><button data-ath="${r.user_id}" aria-label="Ver atleta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21V11M12 21V5M16 21v-7"/></svg></button></div></article>`; }).join('')
-    : '<div class="card empty" style="margin:0 18px">Ainda não há tempos validados. Os primeiros aparecem aqui.</div>';
+    </button><div class="lvtag">${lvBadge(r.level)}</div>${bar('r', r.id, n, on, nc, hid, you)}</article>`; }).join('')
+    : '<div class="card empty" style="margin:12px 18px 0">Ainda não há nada por aqui. Poste a primeira foto ou envie uma corrida.</div>');
+}
+/* ---------- feed: nova foto ---------- */
+let pendingPost = null;
+function newPost(){
+  pendingPost = null;
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Nova foto</div><input type="file" id="np-file" accept="image/*" hidden>
+    <label class="npdrop" for="np-file" id="np-prev"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D4F542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Escolher foto</b><span class="sub">Da largada, da chegada, do treino</span></label>
+    <div class="field"><label class="lbl" for="np-cap">Legenda (opcional)</label><textarea id="np-cap" maxlength="500" rows="3" placeholder="Como foi a corrida?"></textarea></div>
+    <div class="err" id="np-err" role="alert"></div><button class="btn" id="b-np" style="margin-top:8px">Publicar</button><button class="ghost" data-close>Cancelar</button>`);
+}
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'np-file' || !e.target.files[0]) return;
+  const im = new Image(); im.src = URL.createObjectURL(e.target.files[0]);
+  try { await im.decode(); } catch (_) { $('#np-err').textContent = 'Não consegui abrir essa foto.'; return; }
+  const k = Math.min(1, 1440 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  pendingPost = await new Promise(r => c.toBlob(r, 'image/jpeg', .84)); $('#np-err').textContent = '';
+  $('#np-prev').innerHTML = `<img src="${c.toDataURL('image/jpeg', .6)}" alt="Prévia da foto">`; $('#np-prev').classList.add('has');
+});
+/* ---------- feed: comentários ---------- */
+let comCtx = null;
+async function openComments(kind, id){
+  comCtx = { kind, id }; const col = kind === 'r' ? 'result_id' : 'post_id';
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:22px">Comentários</div><div id="com-list" style="margin-top:8px">${spinner}</div>
+    <div class="comin"><input id="com-in" maxlength="500" placeholder="Escreva um comentário" autocomplete="off" aria-label="Comentário"><button class="go" id="b-com">Enviar</button></div>`);
+  const { data, error } = await sb.from('comments').select('id, user_id, body, created_at, profiles(name, avatar_url)').eq(col, id).order('created_at').limit(200);
+  if (!$('#com-list')) return;
+  $('#com-list').innerHTML = error ? '<div class="sub">Não foi possível carregar.</div>' : (data || []).length ? data.map(c => `<div class="com"><button class="av" data-ath="${c.user_id}">${avIn(c.profiles?.name, c.profiles?.avatar_url)}</button><div style="flex:1;min-width:0"><b>${esc(c.profiles?.name || '')}</b> <span class="sub" style="font-size:12px">${ago(c.created_at)}</span><p>${esc(c.body)}</p></div><button class="pmenu" data-cmenu="${c.id}" data-own="${c.user_id === me.id ? 1 : 0}" aria-label="Mais opções">${DOTS}</button></div>`).join('') : '<div class="sub" style="padding:14px 0">Seja o primeiro a comentar.</div>';
+  const l = $('#sheet-in'); l.scrollTop = l.scrollHeight;
 }
 
 /* ---------- puxar para atualizar ---------- */
@@ -1329,7 +1419,7 @@ async function openAct(id){
     ${spl}
     <div class="act-sec"><h4>Como este tempo foi conferido</h4><div class="card" style="padding:6px 16px">${how}</div></div>
     <div class="act-sec" style="display:flex;align-items:center;gap:12px"><div class="kst">${(kd || []).slice(0, 3).map(k => `<span class="av">${avIn(k.profiles?.name, k.profiles?.avatar_url)}</span>`).join('')}</div><span class="sub" style="flex:1;font-size:15px">${kn ? kn + (kn === 1 ? ' deu kudos' : ' deram kudos') : you ? 'Ainda sem kudos' : 'Seja o primeiro a dar kudos'}</span>
-    ${you ? '' : `<button class="small" data-kudo="${r.id}" aria-pressed="${mine}" style="height:44px;${mine ? 'color:var(--lime);border-color:var(--lime)' : ''}">${mine ? 'Kudos dado' : 'Dar kudos'}</button>`}</div>
+    <button class="small" data-com="r:${r.id}" style="height:44px">Comentar</button>${you ? '' : `<button class="small" data-kudo="${r.id}" aria-pressed="${mine}" style="height:44px;${mine ? 'color:var(--lime);border-color:var(--lime)' : ''}">${mine ? 'Kudos dado' : 'Dar kudos'}</button>`}</div>
     ${you && actStory ? '<button class="btn" id="act-story" style="margin-top:22px">Compartilhar nos Stories</button>' : ''}
     <div style="height:30px"></div>`;
 }
@@ -1847,12 +1937,36 @@ document.addEventListener('click', async e => {
   if (q('#b-edit') || q('#b-edit2')) { editProfile(); return; }
   if (el = q('[data-rv]')) { rview = el.dataset.rv; try { localStorage.setItem('tt-rview', rview); } catch (_) {} drawRank(); return; }
   if (q('#b-settings')) { openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;margin-bottom:6px">Configurações</div><div class="sub" style="margin-bottom:14px">${esc(me?.email || '')}</div>
-    <div class="list"><button class="li" data-editp="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Editar perfil</span><span class="sub">›</span></button><button class="li" data-gomais="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Notificações, termos e privacidade</span><span class="sub">›</span></button></div>
+    <div class="list"><button class="li" data-editp="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Editar perfil</span><span class="sub">›</span></button><button class="li" data-gomais="1" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Notificações, termos e privacidade</span><span class="sub">›</span></button><button class="li" id="b-hidecounts" role="switch" aria-checked="${!!profile.hide_counts}" style="width:100%;text-align:left"><span style="flex:1"><b style="font-weight:600">Ocultar números de curtidas e comentários</b><small class="sub" style="display:block;font-size:13px;margin-top:2px">Você não vê as contagens no feed, e ninguém vê as das suas publicações.</small></span><span class="sw ${profile.hide_counts ? 'on' : ''}"></span></button></div>
     <button class="btn" id="b-logout" style="margin-top:18px;background:#2A1414;color:#FF8A8A">Sair da conta</button><button class="ghost" data-close>Fechar</button>`); return; }
   if (q('[data-gomais]')) { closeSheet(); ptab = 'mais'; drawProf(); return; }
   if (q('#b-logout')) { closeSheet(); await sb.auth.signOut(); me = profile = null; go('welcome'); toast('Você saiu da conta'); return; }
   if (el = q('[data-smode]')) { sendMode = el.dataset.smode; drawSend(); return; }
   if (el = q('[data-hxmode]')) { hxMode = el.dataset.hxmode; drawSend(); return; }
+  if (q('#b-newpost')) { newPost(); return; }
+  if (q('#b-np')) { const btn = q('#b-np'); if (!pendingPost) { $('#np-err').textContent = 'Escolha uma foto.'; return; }
+    btn.disabled = true; btn.textContent = 'Publicando…';
+    try { const path = me.id + '/' + Date.now() + '.jpg';
+      const { error: ue } = await sb.storage.from('posts').upload(path, pendingPost, { contentType: 'image/jpeg', cacheControl: '31536000' }); if (ue) throw ue;
+      const { error } = await sb.from('posts').insert({ user_id: me.id, photo_url: sb.storage.from('posts').getPublicUrl(path).data.publicUrl, caption: $('#np-cap').value.trim() || null }); if (error) throw error;
+      pendingPost = null; closeSheet(); toast('Foto publicada'); drawFeed();
+    } catch (err) { $('#np-err').textContent = 'Não foi possível publicar: ' + (err.message || err); btn.disabled = false; btn.textContent = 'Publicar'; }
+    return; }
+  if (el = q('[data-like]')) { const id = el.dataset.like, on = el.getAttribute('aria-pressed') === 'true';
+    const { error } = on ? await sb.from('post_likes').delete().eq('user_id', me.id).eq('post_id', id) : await sb.from('post_likes').insert({ user_id: me.id, post_id: id });
+    if (error) toast('Não foi possível: ' + error.message, true); drawFeed(); return; }
+  if (el = q('[data-com]')) { const [k, id] = el.dataset.com.split(':'); openComments(k, id); return; }
+  if (q('#b-com')) { const v = $('#com-in').value.trim(); if (!v || !comCtx) return;
+    const { error } = await sb.from('comments').insert({ user_id: me.id, body: v, [comCtx.kind === 'r' ? 'result_id' : 'post_id']: comCtx.id });
+    if (error) { toast('Não foi possível comentar: ' + error.message, true); return; } openComments(comCtx.kind, comCtx.id); if (cur === 'rank' && view === 'feed') drawFeed(); return; }
+  if (el = q('[data-pmenu]') || q('[data-cmenu]')) { const isP = el.dataset.pmenu != null, id = isP ? el.dataset.pmenu : el.dataset.cmenu, own = el.dataset.own === '1' || profile?.is_admin;
+    openSheet(`<div class="grab"></div><div class="list">${own ? `<button class="li" data-del${isP ? 'post' : 'com'}="${id}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Apagar ${isP ? 'foto' : 'comentário'}</span></button>` : ''}<button class="li" data-report="${isP ? 'p' : 'c'}:${id}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Denunciar</span></button></div><button class="ghost" data-close>Cancelar</button>`); return; }
+  if (el = q('[data-delpost]')) { const { error } = await sb.from('posts').delete().eq('id', el.dataset.delpost); closeSheet(); toast(error ? 'Não foi possível apagar' : 'Foto apagada', !!error); drawFeed(); return; }
+  if (el = q('[data-delcom]')) { const { error } = await sb.from('comments').delete().eq('id', el.dataset.delcom); toast(error ? 'Não foi possível apagar' : 'Comentário apagado', !!error); if (comCtx) openComments(comCtx.kind, comCtx.id); else closeSheet(); return; }
+  if (el = q('[data-report]')) { const [k, id] = el.dataset.report.split(':');
+    const { error } = await sb.from('reports').insert({ reporter: me.id, [k === 'p' ? 'post_id' : 'comment_id']: id }); closeSheet(); toast(error ? 'Não foi possível enviar' : 'Denúncia enviada. Vamos analisar.', !!error); return; }
+  if (q('#b-hidecounts')) { const v = !profile.hide_counts; const { error } = await sb.from('profiles').update({ hide_counts: v }).eq('id', me.id);
+    if (error) { toast('Não foi possível salvar', true); return; } profile.hide_counts = v; closeSheet(); toast(v ? 'Números de curtidas e comentários ocultos' : 'Números visíveis de novo'); if (cur === 'rank' && view === 'feed') drawFeed(); return; }
   if (el = q('[data-kudo]')) { if (el.disabled) return; const id = el.dataset.kudo, on = el.getAttribute('aria-pressed') === 'true';
     const { error } = on ? await sb.from('kudos').delete().eq('user_id', me.id).eq('result_id', id) : await sb.from('kudos').insert({ user_id: me.id, result_id: id });
     if (error) toast('Não foi possível: ' + error.message, true); if (cur === 'act') openAct(id); else drawFeed(); return; }
@@ -1891,17 +2005,7 @@ loadMe();
   let quick = false; try { quick = !!sessionStorage.getItem('tt_sp'); sessionStorage.setItem('tt_sp', '1'); } catch (e) {}
   if (quick) sp.classList.add('quick');
   ph.classList.add('booting');
-  sp.innerHTML = `<div class="sp-glow"></div><div class="sp-stage"><div class="sp-mark"><svg viewBox="96 96 320 320" aria-hidden="true">
-    <defs><filter id="spb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
-    <g class="sp-ring">
-      <circle cx="256" cy="272" r="97" fill="none" stroke="#D4F542" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="86.1 100" transform="rotate(272 256 272)" class="sp-bloom" filter="url(#spb)"/>
-      <circle cx="256" cy="272" r="97" fill="none" stroke="#D4F542" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="86.1 100" transform="rotate(272 256 272)"/>
-      <circle cx="256" cy="272" r="97" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" pathLength="100" transform="rotate(272 256 272)" class="sp-sweep"/>
-      <rect x="216" y="112" width="80" height="30" rx="15" fill="#D4F542"/><rect x="245" y="136" width="22" height="34" rx="4" fill="#D4F542"/>
-    </g>
-    <path d="M208 282L240 318L326 212" fill="none" stroke="#F5F5F2" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="sp-check"/>
-  </svg></div></div>
-  <div class="sp-word"><div class="nm">TARGET <span>TIME</span></div><div class="tg">Cada segundo vale posição.</div></div>`;
+  sp.innerHTML = `<div class="sp2"><div class="sp2-m"><i class="sp2-s"></i><i class="sp2-l"></i></div><div class="wm sp2-w">TARGET<i>|</i>TIME</div><div class="sp2-t">Cruze a linha.</div></div>`;
   let gone = false; const leave = () => { if (gone) return; gone = true; sp.classList.add('out'); ph.classList.remove('booting'); setTimeout(() => sp.remove(), 650); };
   sp.addEventListener('click', leave);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(leave, 900); else setTimeout(leave, quick ? 1300 : 2750); }
