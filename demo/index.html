@@ -1066,7 +1066,7 @@ const OB_SPORTS = [{"id": "corrida", "t": "Corrida de rua", "ic": "<svg viewBox=
 const OB_STEPS = ['sports','sex','goals','level','perfil','priv','watch','notif','email','friends','pro','hello'];
 const ob = { i: 0, sports: ['corrida'], sex: null, goals: [], level: null, city: '' };
 function obStart(){ ob.i = 0; go('onb'); obGo(0); }
-window.ttPreview = { onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on'), athlete: uid => openAthlete(uid, true), story: (spec, extra, prof) => { if (prof && !profile) profile = prof; return openStory(spec, extra); } };
+window.ttPreview = { panel: (k, t) => openPanel(k, t), onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on'), athlete: uid => openAthlete(uid, true), story: (spec, extra, prof) => { if (prof && !profile) profile = prof; return openStory(spec, extra); } };
 function obGo(i){
   ob.i = Math.max(0, Math.min(OB_STEPS.length - 1, i)); const st = OB_STEPS[ob.i], body = $('#onb-body'), nx = $('#ob-next');
   const saved = ob.i > OB_STEPS.indexOf('perfil');
@@ -1828,18 +1828,21 @@ async function openPanel(kind, tab){
     ${r.level === 'oficial' ? `<div class="sub" style="margin-top:8px;font-size:13px">Confira o tempo no site de resultados da cronometragem da prova.</div><div class="field" style="margin-top:8px"><label class="lbl" for="fix-${r.id}">Tempo oficial (corrija se diferente)</label><input id="fix-${r.id}" value="${fmt(r.time_s)}" inputmode="numeric"></div>` : ''}
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-review="${r.id}" data-ok="1" style="height:44px;font-size:15px">Aprovar</button><button class="small" data-review="${r.id}" data-ok="0" style="color:#FF8A8A;border-color:#FF8A8A55;flex:none">Recusar</button></div></div>`).join('') : '<div class="card empty">Nada pendente. Tudo em dia.</div>') + '</div>';
   if (kind !== 'admin') { body.innerHTML = pendHtml; return; }
-  const [{ data: st }, { data: coaches }, { data: creq }, { data: allR }, { data: allC }] = await Promise.all([
+  const [{ data: st }, { data: coaches }, { data: creq }, { data: allR }, { data: allC }, { data: reps }] = await Promise.all([
     sb.rpc('admin_stats'), sb.from('box_coaches').select('box_id, user_id, profiles(name)'),
     sb.from('coach_requests').select('id, note, created_at, box_id, profiles(name, city), boxes(name, city)').eq('status', 'pendente').order('created_at'),
-    sb.from('routes').select('id, name, distance_m, active').order('created_at'), sb.from('challenges').select('id, title, ends_at, active, sponsor').order('created_at', { ascending:false })]);
+    sb.from('routes').select('id, name, distance_m, active').order('created_at'), sb.from('challenges').select('id, title, ends_at, active, sponsor').order('created_at', { ascending:false }),
+    sb.from('reports').select('id, created_at, post_id, comment_id, posts(photo_url, caption, profiles(name)), comments(body, profiles(name))').order('created_at', { ascending:false }).limit(200)]);
   if (cur !== 'panel') return;
   const S = st || {}, nConf = pend.length + (creq || []).length;
-  const tabs = [['resumo','Resumo'],['conferir','Conferir' + (nConf ? ` <em class="cbadge">${nConf}</em>` : '')],['percursos','Percursos'],['desafios','Desafios'],['equipes','Equipes']];
+  const repG = []; (reps || []).forEach(r => { const k = r.post_id ? 'p:' + r.post_id : 'c:' + r.comment_id; let g = repG.find(x => x.k === k); if (!g) repG.push(g = { k, r, n: 0 }); g.n++; });
+  const tabs = [['resumo','Resumo'],['conferir','Conferir' + (nConf ? ` <em class="cbadge">${nConf}</em>` : '')],['denuncias','Denúncias' + (repG.length ? ` <em class="cbadge">${repG.length}</em>` : '')],['percursos','Percursos'],['desafios','Desafios'],['equipes','Equipes']];
   let html = `<div class="ptabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-ptabA="${k}" aria-selected="${ptabA === k}">${l}</button>`).join('')}</div>`;
   const forms = adminForms(), cut = forms.indexOf('<div class="grp"><h4>Novo desafio'), routeForm = forms.slice(0, cut), chalForm = forms.slice(cut);
   if (ptabA === 'resumo') {
     const wk = S.weekly || [], mx = Math.max(1, ...wk.map(w => w.n));
     html += `<div class="kpis">${kpi(S.athletes ?? '–', 'Atletas', S.new_7d ? `+${S.new_7d} na semana` : '')}${kpi(S.active_month ?? '–', 'Correram no mês')}${kpi(S.results_month ?? '–', 'Tempos no mês', S.results_total ? `${S.results_total} no total` : '')}${kpi(S.challenges ?? '–', 'Desafios ativos', S.members ? `${S.members} inscrições` : '')}${kpi(S.routes ?? '–', 'Percursos ativos')}${kpi(S.push ?? '–', 'Com avisos ligados')}</div>
+      ${repG.length ? `<button class="card attn" data-ptabA="denuncias"><b>${repG.length} ${repG.length === 1 ? 'publicação denunciada' : 'publicações denunciadas'}</b><span>Veja e decida: apagar ou ignorar</span></button>` : ''}
       ${nConf ? `<button class="card attn" data-ptabA="conferir"><b>${nConf} ${nConf === 1 ? 'item espera' : 'itens esperam'} sua conferência</b><span>Provas oficiais e pedidos de treinador</span></button>` : ''}
       <div class="grp"><h4>Cadastros por semana</h4><div class="card" style="padding:18px"><div class="bars">${wk.length ? wk.map(w => `<div title="${w.n}"><i style="height:${Math.max(6, w.n / mx * 100)}%"></i><span>${new Date(w.w + 'T12:00').toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' })}</span></div>`).join('') : '<div class="sub">Sem cadastros nas últimas semanas.</div>'}</div></div></div>
       <div class="grp"><h4>Cidades com mais atletas</h4><div class="list">${(S.cities || []).map(c => `<div class="li"><div style="flex:1;font-weight:600">${esc(c.city)}</div><b>${c.n}</b></div>`).join('') || '<div class="li sub">Ainda sem atletas.</div>'}</div></div>
@@ -1847,6 +1850,11 @@ async function openPanel(kind, tab){
   }
   if (ptabA === 'conferir') {
     html += pendHtml + `<div class="grp"><h4>Pedidos de treinador</h4>${(creq||[]).length ? creq.map(c => `<div class="card" style="padding:14px;margin-bottom:10px"><b>${esc(c.profiles?.name || '')}</b> <span class="sub">· ${esc(c.profiles?.city || '')}</span><div class="sub" style="margin-top:2px">Quer ser treinador da <b style="color:var(--ink)">${esc(c.boxes?.name || '')}</b> (${esc(c.boxes?.city || '')})</div>${c.note ? `<div style="margin-top:8px;font-size:14px;background:#ffffff08;border-radius:10px;padding:8px 10px">${esc(c.note)}</div>` : ''}<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-crok="${c.id}" style="height:42px;font-size:14px">Aprovar</button><button class="small" data-crno="${c.id}" style="height:42px;color:var(--mut)">Recusar</button></div></div>`).join('') : '<div class="card empty" style="padding:14px">Nenhum pedido agora.</div>'}<div class="sub" style="font-size:12px;margin-top:6px">Ao aprovar, a equipe vira parceira e o treinador passa a validar os simulados dos atletas dela.</div></div>`;
+  }
+  if (ptabA === 'denuncias') {
+    html += `<div class="grp"><h4>Publicações denunciadas</h4>${repG.length ? repG.map(({ k, r, n }) => { const isP = !!r.post_id, who = (isP ? r.posts : r.comments)?.profiles?.name || 'Atleta';
+      return `<div class="card" style="padding:14px;margin-bottom:10px"><div style="display:flex;gap:12px;align-items:flex-start">${isP && r.posts?.photo_url ? `<img src="${esc(r.posts.photo_url)}" alt="Foto denunciada" style="width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none">` : ''}<div style="flex:1;min-width:0"><b>${isP ? 'Foto' : 'Comentário'} de ${esc(who)}</b><div class="sub" style="font-size:13px;margin-top:2px">${n} ${n === 1 ? 'denúncia' : 'denúncias'} · ${ago(r.created_at)}</div>${(isP ? r.posts?.caption : r.comments?.body) ? `<div style="margin-top:8px;font-size:14px;background:#ffffff08;border-radius:10px;padding:8px 10px;overflow-wrap:anywhere">${esc(isP ? r.posts.caption : r.comments.body)}</div>` : ''}</div></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="small" data-repdel="${k}" style="height:42px;flex:1;color:#FF8A8A;border-color:#FF8A8A55">Apagar</button><button class="small" data-repign="${k}" style="height:42px;flex:1;color:var(--mut)">Ignorar</button></div></div>`; }).join('') : '<div class="card empty">Nenhuma denúncia. Tudo em ordem.</div>'}</div>`;
   }
   if (ptabA === 'percursos') {
     html += routeForm + `<div class="grp"><h4>Percursos cadastrados</h4><div class="list">${(allR||[]).map(r => `<div class="li"><div style="flex:1"><b>${esc(r.name)}</b><div class="sub" style="font-size:12px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km</div></div><button class="small" data-ract="${r.id}" data-v="${r.active ? 0 : 1}" style="${r.active ? 'color:var(--ok);border-color:var(--ok)' : ''}">${r.active ? '✓ Ativo' : 'Ativar'}</button></div>`).join('') || '<div class="li sub">Nenhum percurso ainda.</div>'}</div></div>`;
@@ -1985,6 +1993,9 @@ document.addEventListener('click', async e => {
     if (await insertResult({ category:'hyrox', time_s:t2, level:'pessoal', status:'aprovado', source:'manual' }, 'Salvo no seu perfil (não entra no ranking).')) go('prof'); return; }
   if (el = q('[data-delres]')) { const { error } = await sb.from('results').delete().eq('id', el.dataset.delres); if (error) toast(error.message, true); else toast('Envio cancelado'); drawProf(); return; }
   if (el = q('[data-panel]')) { openPanel(el.dataset.panel); return; }
+  if (el = q('[data-repdel]') || q('[data-repign]')) { const del = el.dataset.repdel != null, [k, id] = (del ? el.dataset.repdel : el.dataset.repign).split(':'), col = k === 'p' ? 'post_id' : 'comment_id'; el.disabled = true;
+    const { error } = del ? await sb.from(k === 'p' ? 'posts' : 'comments').delete().eq('id', id) : await sb.from('reports').delete().eq(col, id);
+    toast(error ? 'Não foi possível: ' + error.message : del ? 'Publicação apagada' : 'Denúncia ignorada', !!error); openPanel('admin', 'denuncias'); return; }
   if (el = q('[data-ptabA]')) { openPanel('admin', el.dataset.ptaba); return; }
   if (el = q('[data-review]')) { const id = el.dataset.review, ok = el.dataset.ok === '1'; let nt = null, reason = null;
     const fx = $('#fix-' + id); if (ok && fx) { nt = parse(fx.value); if (!nt) { toast('Tempo inválido', true); return; } }

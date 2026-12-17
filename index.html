@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="/app/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--lime:#D4F542;--ink:#FFFFFF;--mut:#A3A3A3;--dim:#5C5C5C;--card:#161616;--line:#262626;--max:1180px}
 *{box-sizing:border-box}
@@ -23,8 +23,8 @@ body{margin:0;background:#000;color:var(--ink);font:400 17px/1.6 Inter,system-ui
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{width:min(var(--max),100% - 40px);margin:0 auto}
-.brand{font:italic 900 22px/1 Archivo,sans-serif;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-.brand b{color:var(--lime);font-weight:900}
+.brand{font:900 27px/1 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.01em;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand i{font-style:normal;color:var(--lime);margin:0 .06em;position:relative;top:-.04em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:var(--lime);color:#000;font:700 17px Inter,sans-serif;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.4,.4,1),box-shadow .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(212,245,66,.25)}
 .btn:active{transform:scale(.97)}
@@ -44,7 +44,7 @@ a{color:inherit}
 /* abertura */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:110px 0 60px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.hero h1{font:italic 900 clamp(46px,7.2vw,96px)/.95 Archivo,sans-serif;letter-spacing:-.03em;margin:0 0 26px;max-width:11ch}
+.hero h1{font:900 clamp(60px,9.4vw,132px)/.88 'Big Shoulders Display',Impact,sans-serif;letter-spacing:0;text-transform:uppercase;margin:0 0 26px;max-width:9ch}
 .hero p{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:34ch;margin:0 0 36px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .note{margin-top:22px;font-size:14px;color:var(--dim)}
@@ -52,32 +52,31 @@ a{color:inherit}
 .stage .photo{position:absolute;inset:0;border-radius:36px;overflow:hidden}
 .stage .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .stage .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85))}
-.clock{position:absolute;left:-14%;bottom:8%;width:min(330px,62%);aspect-ratio:1;display:grid;place-items:center;text-align:center}
-.clock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.clock>div{position:relative}
-.clock .track{stroke:rgba(255,255,255,.12)}
-.clock .arc{stroke:var(--lime);stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 14px rgba(212,245,66,.55))}
-.clock .disc{fill:rgba(0,0,0,.62)}
-.clock .t{font:italic 900 clamp(46px,6vw,76px)/1 Archivo,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.clock .k{font:600 13px Inter,sans-serif;color:var(--mut);margin-bottom:6px}
-.clock .pos{margin-top:8px;font:700 15px Inter,sans-serif;color:var(--lime);opacity:0;transform:translateY(6px);transition:.5s .1s}
-.clock.done .pos{opacity:1;transform:none}
+.hbib{position:absolute;left:-12%;bottom:9%;width:min(320px,64%);background:#F6F4EE;color:#0B0D10;border-radius:14px;padding:18px 20px 16px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.hbib::before,.hbib::after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:#0B0D10}
+.hbib::before{left:12px}.hbib::after{right:12px}
+.hbib .k{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-align:center}
+.hbib .n{font:900 clamp(96px,11vw,150px)/.84 'Big Shoulders Display',Impact,sans-serif;text-align:center;margin:6px 0 8px}
+.hbib .row{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #0B0D10;padding-top:10px}
+.hbib .t{font:700 26px/1 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.hbib .pos{font:700 12px Inter,sans-serif;background:#D4F542;border-radius:6px;padding:5px 8px;opacity:0;transition:opacity .4s}
+.hbib.done .pos{opacity:1}
 @media(max-width:900px){
   .hero{padding-top:96px}
   .hero .wrap{grid-template-columns:1fr}
   .stage{justify-self:stretch;max-height:none;aspect-ratio:4/4.4}
-  .clock{left:auto;right:-6px;bottom:-24px;width:min(250px,56%)}
+  .hbib{left:auto;right:8px;bottom:-22px;width:min(230px,58%);padding:14px 16px 12px}.hbib .n{font-size:92px}.hbib .t{font-size:21px}
 }
 
 /* seções */
 section{padding:clamp(80px,11vw,150px) 0}
-.h2{font:italic 900 clamp(36px,5vw,64px)/1 Archivo,sans-serif;letter-spacing:-.025em;margin:0 0 20px;max-width:16ch}
+.h2{font:900 clamp(44px,6.2vw,84px)/.92 'Big Shoulders Display',Impact,sans-serif;letter-spacing:0;text-transform:uppercase;margin:0 0 20px;max-width:15ch}
 .lede{color:var(--mut);font-size:clamp(17px,1.5vw,19px);max-width:46ch;margin:0}
 
 /* como funciona */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;counter-reset:s}
 .step{background:var(--card);border-radius:28px;padding:30px 28px 32px;position:relative}
-.step .n{font:italic 900 64px/1 Archivo,sans-serif;color:var(--lime);letter-spacing:-.03em}
+.step .n{font:900 84px/.9 'Big Shoulders Display',Impact,sans-serif;color:var(--lime)}
 .step h3{font:700 22px/1.25 Inter,sans-serif;margin:22px 0 8px;letter-spacing:-.01em}
 .step p{margin:0;color:var(--mut);font-size:16px}
 @media(max-width:820px){.steps{grid-template-columns:1fr}}
@@ -118,7 +117,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 
 /* fim */
 .final{text-align:center;padding-bottom:110px}
-.final .zero{font:italic 900 clamp(90px,19vw,250px)/.9 Archivo,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px #2E2E2E;margin:0;user-select:none}
+.final .zero{font:900 clamp(90px,19vw,250px)/.9 'Big Shoulders Display',Impact,sans-serif;letter-spacing:0;color:transparent;-webkit-text-stroke:2px #2E2E2E;margin:0;user-select:none}
 .final .h2{margin:-.2em auto 18px;max-width:18ch;position:relative}
 .final .lede{margin:0 auto 36px}
 .final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -135,8 +134,7 @@ footer a{text-decoration:none}footer .brand{color:#fff}footer a:hover{color:#fff
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Target Time, início">
-      <svg width="30" height="30" viewBox="96 96 320 320" aria-hidden="true"><circle cx="256" cy="272" r="97" fill="none" stroke="#D4F542" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="86.1 100" transform="rotate(272 256 272)"/><rect x="216" y="112" width="80" height="30" rx="15" fill="#D4F542"/><rect x="245" y="136" width="22" height="34" rx="4" fill="#D4F542"/><path d="M208 282L240 318L326 212" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>TARGET <b>TIME</b></span>
+      <span>TARGET<i>|</i>TIME</span>
     </a>
     <nav aria-label="Seções">
       <a href="#como-funciona">Como funciona</a>
@@ -162,13 +160,10 @@ footer a{text-decoration:none}footer .brand{color:#fff}footer a:hover{color:#fff
     </div>
     <div class="stage">
       <div class="photo"><img src="/app/hero-socio.jpg" alt="Corredor com a camiseta do Target Time" width="900" height="1350" fetchpriority="high"></div>
-      <div class="clock" id="clock" aria-label="Exemplo: 5 quilômetros em 24 minutos e 7 segundos, primeiro lugar em Natal">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="disc" cx="100" cy="100" r="88"/><circle class="track" cx="100" cy="100" r="92" fill="none" stroke-width="7"/><circle class="arc" id="arc" cx="100" cy="100" r="92" fill="none" stroke-width="7" stroke-linecap="round" pathLength="100" transform="rotate(-90 100 100)"/></svg>
-        <div>
-          <div class="k">Corrida 5K</div>
-          <div class="t" id="clock-t">24:07</div>
-          <div class="pos">#1 em Natal</div>
-        </div>
+      <div class="hbib" id="clock" aria-label="Exemplo: 5 quilômetros em 24 minutos e 7 segundos, número 001 em Natal">
+        <div class="k">CORRIDA 5K · NATAL</div>
+        <div class="n">001</div>
+        <div class="row"><div class="t" id="clock-t">24:07</div><div class="pos">Você lidera</div></div>
       </div>
     </div>
   </div>
@@ -196,6 +191,7 @@ footer a{text-decoration:none}footer .brand{color:#fff}footer a:hover{color:#fff
     <div class="phone"><div class="f"><img src="/assets/tela-corrida.jpg" alt="Tela de uma corrida com ritmo, tempo, posição e parciais por quilômetro" loading="lazy" width="780" height="1688"></div><h3>Cada quilômetro</h3><p>Ritmo, subida e o seu melhor km em destaque.</p></div>
     <div class="phone"><div class="f"><img src="/assets/tela-percursos.jpg" alt="Tela de percursos oficiais com o rei de cada percurso" loading="lazy" width="780" height="1688"></div><h3>Percursos oficiais</h3><p>Corra o trajeto e dispute a coroa de rei do percurso.</p></div>
     <div class="phone"><div class="f"><img src="/assets/tela-desafios.jpg" alt="Tela de desafios do mês com medalhas e progresso" loading="lazy" width="780" height="1688"></div><h3>Desafios do mês</h3><p>Metas como sub-25 no 5K ou 50 km no mês, com medalha ao concluir.</p></div>
+    <div class="phone"><div class="f"><img src="/assets/tela-feed.jpg" alt="Feed com fotos das corridas, curtidas e comentários" loading="lazy" width="780" height="1688"></div><h3>Feed da galera</h3><p>Fotos das corridas, curtidas e comentários de quem corre com você.</p></div>
     <div class="phone"><div class="f"><img src="/assets/tela-atleta.jpg" alt="Ficha de um atleta com recordes, posição e troféus" loading="lazy" width="780" height="1688"></div><h3>Ficha de cada atleta</h3><p>Recordes, troféus e últimas corridas de quem está na sua frente.</p></div>
   </div>
 </section>
@@ -253,7 +249,7 @@ footer a{text-decoration:none}footer .brand{color:#fff}footer a:hover{color:#fff
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#" style="font-size:18px">TARGET <b>TIME</b></a>
+    <a class="brand" href="#" style="font-size:22px">TARGET<i>|</i>TIME</a>
     <nav aria-label="Rodapé"><a href="/app/termos.html">Termos de uso</a><a href="/app/privacidade.html">Privacidade</a><a href="/app/">Entrar</a></nav>
     <span>© 2026 Target Time</span>
   </div>
@@ -265,17 +261,17 @@ const bar = document.getElementById('top');
 const onScroll = () => bar.classList.toggle('solid', scrollY > 10);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-// cronômetro da abertura: conta até 24:07 enquanto o anel fecha
+// abertura: o tempo conta até 24:07 no número de peito
 (() => {
-  const el = document.getElementById('clock-t'), arc = document.getElementById('arc'), box = document.getElementById('clock');
+  const el = document.getElementById('clock-t'), box = document.getElementById('clock');
   const END = 24 * 60 + 7, fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { arc.style.strokeDashoffset = 0; box.classList.add('done'); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.classList.add('done'); return; }
   el.textContent = '0:00';
   const dur = 2200, t0 = performance.now() + 350;
   const ease = t => 1 - Math.pow(1 - t, 3);
   const step = now => {
     const t = Math.min(1, Math.max(0, (now - t0) / dur)), e = ease(t);
-    el.textContent = fmt(END * e); arc.style.strokeDashoffset = 100 - 100 * e;
+    el.textContent = fmt(END * e);
     if (t < 1) requestAnimationFrame(step); else { el.textContent = '24:07'; box.classList.add('done'); }
   };
   requestAnimationFrame(step);

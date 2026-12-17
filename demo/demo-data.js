@@ -103,7 +103,7 @@
   posts.forEach(x => addC('post_id', x.id)); results.slice(0, 8).forEach(r => { if (rnd() < .6) addC('result_id', r.id); });
   const number_history = [[ '5k', 27, 120], ['5k', 9, 80], ['5k', 3, 40], ['5k', 1, 0.2], ['10k', 12, 60], ['10k', 1, 4], ['21k', 1, 16]].map(([category, pos, d], i) => ({ id: i, user_id: ME, category, city: 'Natal', pos, time_s: 0, created_at: iso(now - d * D) }));
   results.forEach(r => r.profiles.hide_counts = false);
-  const tables = { profiles, boxes, results, kudos, routes, route_results, challenges, challenge_members, notifications, posts, post_likes, comments, number_history, reports: [], box_coaches: [], coach_requests: [], push_subscriptions: [] };
+  const tables = { profiles, boxes, results, kudos, routes, route_results, challenges, challenge_members, notifications, posts, post_likes, comments, number_history, reports: [{ id: 1, created_at: iso(now - 3 * H), post_id: 'p2', comment_id: null, posts: posts[1], comments: null }, { id: 2, created_at: iso(now - 5 * H), post_id: null, comment_id: comments[0].id, posts: null, comments: comments[0] }], box_coaches: [], coach_requests: [], push_subscriptions: [] };
 
   const get = (row, path) => path.split('.').reduce((o, k) => o == null ? o : o[k], row);
   const toast = msg => { try { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('bad'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2600); } catch (e) {} };
@@ -130,6 +130,7 @@
         if (name === 'post_likes' || name === 'kudos') { if (st.op === 'insert') T.push({ ...st.payload }); else if (st.op === 'delete') { for (let i = T.length - 1; i >= 0; i--) if (st.filters.every(f => f(T[i]))) T.splice(i, 1); } return { data: null, error: null }; }
         if (name === 'comments' && st.op === 'insert') { T.push({ id: 'cx' + Date.now(), created_at: new Date().toISOString(), ...st.payload, profiles: { name: P(ME).name, avatar_url: P(ME).avatar_url } }); return { data: null, error: null }; }
         if (name === 'profiles' && st.op === 'update') { Object.assign(P(ME), st.payload); return { data: null, error: null }; }
+        if (st.op === 'delete' && ['posts','comments','reports'].includes(name)) { for (let i = T.length - 1; i >= 0; i--) if (st.filters.every(f => f(T[i]))) { const x = T.splice(i, 1)[0]; if (name !== 'reports') { const R = tables.reports; for (let j = R.length - 1; j >= 0; j--) if (R[j].post_id === x.id || R[j].comment_id === x.id) R.splice(j, 1); } } return { data: null, error: null }; }
         if (name !== 'notifications' && name !== 'challenge_members' && name !== 'reports') toast(DEMO_MSG); return { data: st.single ? st.payload : null, error: null }; }
       let rows = (views[name] ? views[name]() : tables[name] || []).filter(r => st.filters.every(f => f(r)));
       if (st.order) { const [c, asc] = st.order; rows = rows.slice().sort((a, b) => (get(a, c) > get(b, c) ? 1 : get(a, c) < get(b, c) ? -1 : 0) * (asc ? 1 : -1)); }
