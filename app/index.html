@@ -819,6 +819,25 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 .cmpr span i{display:block;font:900 20px/1 'Big Shoulders Display',Impact,sans-serif;font-style:normal;color:var(--ink);margin-bottom:3px}
 .prosticky{position:sticky;bottom:-24px;background:linear-gradient(#16161600,#161616 18px);padding:22px 0 24px;margin:4px 0 -24px}
 .athact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.athact .small{height:42px;padding:0 16px}
+
+/* ===== seguir, fotos no chat, tour ===== */
+.folrow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;min-height:34px;flex-wrap:wrap}
+.folc{font:500 14px Inter,sans-serif;color:var(--mut)}.folc b{color:var(--ink);font-weight:700}
+.folb{height:34px;padding:0 18px;border-radius:17px;background:var(--lime);color:#000;font:700 14px Inter,sans-serif}
+.folb.on{background:#262626;color:var(--ink)}
+.feedseg{display:flex;gap:6px;margin:14px 18px 0}
+.feedseg button{height:34px;padding:0 16px;border-radius:17px;font:600 14px Inter,sans-serif;color:var(--mut);background:#161616}
+.feedseg button[aria-pressed=true]{background:#fff;color:#000}
+.thcam{width:48px;height:48px;border-radius:50%;background:#1C1C1E;color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.bimg{display:block;width:220px;max-width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:2px 0 6px}
+.tour{position:absolute;inset:0;z-index:55;background:rgba(0,0,0,.55);pointer-events:none}
+.tourc{position:absolute;left:14px;right:14px;bottom:108px;background:#fff;color:#000;border-radius:20px;padding:16px 18px 14px;pointer-events:auto}
+.tourc b{display:block;font:900 26px/1 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;margin-top:2px}
+.tourc p{margin:6px 0 12px;font:400 15px/1.4 Inter,sans-serif;color:#222}
+.tourc .sub{color:#666}.tourc .ghost{color:#555}
+.tourc>i{position:absolute;bottom:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:3px}
+#nav{z-index:56}
+#nav button.tour-on{color:var(--lime)}
 </style>
 
 <!-- ENTRAR / CRIAR CONTA -->
@@ -907,7 +926,7 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
   <div class="hdr"><div class="l"><button class="rb" id="th-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><button class="t" id="th-title"></button><div class="r"><button class="rb" id="th-menu" aria-label="Mais opções" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></div>
   <div class="sep bleed"></div>
   <div class="thl" id="th-list" aria-live="polite"></div>
-  <form class="thin" id="th-form"><input id="th-in" maxlength="1000" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button class="thgo" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <form class="thin" id="th-form"><input type="file" id="th-file" accept="image/*" hidden><label class="thcam" for="th-file" aria-label="Enviar foto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label><input id="th-in" maxlength="1000" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button class="thgo" aria-label="Enviar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </section>
 
 <!-- CORRIDA -->
@@ -950,6 +969,7 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
   <div class="hdr"><div class="l"></div><div class="t"></div><div class="r"><button class="rb" id="b-settings" aria-label="Configurações e sair"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="pf"><div class="av" id="p-av"></div><div style="flex:1;min-width:0"><div class="h2" id="p-name" style="font-size:25px"></div><div class="sub" id="p-box" style="font-size:16px;margin-top:2px"></div></div></div>
   <div style="display:flex;gap:10px;margin-top:18px"><button class="pill2" id="b-edit3b" data-editp="1" style="flex:1">Editar perfil</button></div>
+  <div class="folrow" id="p-fol" style="justify-content:flex-start;margin:12px 0 14px"></div>
   <div class="tiles pstats" id="p-stats"><div class="tile"><b>–</b><span>Recordes</span></div><div class="tile"><b>–</b><span>Percursos</span></div><div class="tile"><b>–</b><span>Desafios</span></div></div>
   <div class="tabs bleed" role="group" aria-label="Seção" style="margin-top:20px"><button data-ptab="prog" aria-pressed="true">Progresso</button><button data-ptab="ativ" aria-pressed="false">Atividades</button></div>
   <div id="pt-prog" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
@@ -1166,6 +1186,7 @@ async function loadMe(){
   if (!me) { go('welcome'); return; }
   if (pushOk() && Notification.permission === 'granted') enablePush(false).catch(() => {});
   setTimeout(() => { if (profile && cur === 'rank') firstRunCard(false); }, 1200);
+  setTimeout(tourMaybe, 3600);
   const [{ data: p }, { data: bx }, { data: co }] = await Promise.all([
     sb.from('profiles').select('*').eq('id', me.id).maybeSingle(),
     sb.from('boxes').select('*').order('name'),
@@ -1233,10 +1254,20 @@ async function firstRunCard(force){
   setTimeout(() => $('#fr-ov').classList.add('on'), force ? 400 : 900);
 }
 function closeFirstRun(){ $('#fr-ov').classList.remove('on'); try { localStorage.setItem('tt-fr-' + me.id, '1'); } catch(_) {} }
+const TOUR = [['rank', 'Feed', 'Fotos, corridas e treinos marcados de quem corre com você. A lupa lá em cima acha qualquer atleta.'], ['comp', 'Corrida', 'O ranking da sua cidade, os percursos oficiais e os desafios ficam aqui.'], ['send', 'Enviar', 'Mande o arquivo do relógio. O GPS confere o tempo e você ganha o seu número de peito.'], ['chat', 'Mensagens', 'Salas por distância e conversas diretas com outros atletas.'], ['prof', 'Você', 'Seus números, sua evolução e as configurações, na engrenagem.']];
+let tourI = -1;
+function tourGo(i){ $$('#nav button').forEach(b => b.classList.remove('tour-on')); let ov = $('#tour');
+  if (i < 0 || i >= TOUR.length) { ov?.remove(); tourI = -1; try { localStorage.setItem('tt-tour-' + me.id, '1'); } catch (_) {} return; }
+  tourI = i; const [id, t, d] = TOUR[i], btn = $('#n-' + id); if (!btn) return tourGo(i + 1); btn.classList.add('tour-on');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'tour'; ov.className = 'tour'; $('#nav').parentNode.appendChild(ov); }
+  const r = btn.getBoundingClientRect(), pr = $('#nav').parentNode.getBoundingClientRect(), cx = r.left + r.width / 2 - pr.left;
+  ov.innerHTML = `<div class="tourc" role="dialog" aria-label="Conheça o app"><span class="sub" style="font-size:12px">${i + 1} de ${TOUR.length}</span><b>${t}</b><p>${d}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost" data-tour="skip" style="height:40px;width:auto;margin:0;padding:0 12px">Pular</button><button class="small on" data-tour="next" style="height:40px;background:var(--lime);color:#000;border-color:var(--lime)">${i === TOUR.length - 1 ? 'Entendi' : 'Próximo'}</button></div><i style="left:${Math.max(24, Math.min(pr.width - 24, cx)) - 18}px"></i></div>`;
+}
+function tourMaybe(){ try { if (!me || !profile || localStorage.getItem('tt-tour-' + me.id) || $('#fr-ov').classList.contains('on') || cur !== 'rank') return; } catch (_) { return; } tourGo(0); }
 document.addEventListener('click', e => {
   const t = e.target.closest('#fr-x,#fr-go,#fr-how,#fr-ov'); if (!t) return;
   if (t.id === 'fr-ov' && e.target !== t) return;
-  closeFirstRun();
+  closeFirstRun(); if (t.id === 'fr-x' || t.id === 'fr-ov') setTimeout(tourMaybe, 500);
   if (t.id === 'fr-go' || t.id === 'fr-how') { sendMode = 'run'; go('send'); if (t.id === 'fr-how') setTimeout(() => { const d = document.querySelector('#send-body details'); if (d) { d.open = true; d.scrollIntoView({ behavior:'smooth', block:'center' }); } }, 400); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#fr-ov')?.classList.contains('on')) closeFirstRun(); });
@@ -1270,7 +1301,7 @@ const OB_SPORTS = [{"id": "corrida", "t": "Corrida de rua", "ic": "<svg viewBox=
 const OB_STEPS = ['sports','sex','goals','level','perfil','priv','watch','notif','email','friends','pro','hello'];
 const ob = { i: 0, sports: ['corrida'], sex: null, goals: [], level: null, city: '' };
 function obStart(){ ob.i = 0; go('onb'); obGo(0); }
-window.ttPreview = { panel: (k, t) => openPanel(k, t), onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on'), athlete: uid => openAthlete(uid, true), story: (spec, extra, prof) => { if (prof && !profile) profile = prof; return openStory(spec, extra); } };
+window.ttPreview = { tour: () => tourGo(0), panel: (k, t) => openPanel(k, t), onboarding: obStart, step: i => obGo(i), welcome: () => go('welcome'), firstRun: () => $('#fr-ov').classList.add('on'), athlete: uid => openAthlete(uid, true), story: (spec, extra, prof) => { if (prof && !profile) profile = prof; return openStory(spec, extra); } };
 function obGo(i){
   ob.i = Math.max(0, Math.min(OB_STEPS.length - 1, i)); const st = OB_STEPS[ob.i], body = $('#onb-body'), nx = $('#ob-next');
   const saved = ob.i > OB_STEPS.indexOf('perfil');
@@ -1434,16 +1465,16 @@ async function openAthlete(uid, force){
   if (cur !== 'ath') return;
   best.forEach((r, i) => r._pos = pos[i]);
   const med = ['#F5C842','#C9D3E6','#E0A96D'];
-  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}<i class="pmk-slot big" data-pm="${uid}"></i></div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div>${uid !== me.id ? `<div class="athact"><button class="small" data-dm="${uid}" data-dmn="${esc(p.name)}" >Mensagem</button> <button class="small" data-duel="${uid}" data-dmn="${esc(p.name)}" >Desafiar</button> <button class="small" data-cmp="${uid}" data-dmn="${esc(p.name)}" >Comparar</button></div>` : ''}</div>
+  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}<i class="pmk-slot big" data-pm="${uid}"></i></div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div><div class="folrow" id="ath-fol"></div>${uid !== me.id ? `<div class="athact"><button class="small" data-dm="${uid}" data-dmn="${esc(p.name)}" >Mensagem</button> <button class="small" data-duel="${uid}" data-dmn="${esc(p.name)}" >Desafiar</button> <button class="small" data-cmp="${uid}" data-dmn="${esc(p.name)}" >Comparar</button></div>` : ''}</div>
     <div class="ath-st"><div><b>${best.length}</b><span>Recordes</span></div><div><b>${runs}</b><span>Corridas</span></div><div><b>${pos.length ? '#' + Math.min(...pos) : '–'}</b><span>Melhor posição</span></div></div>
     <div class="act-sec"><h4>Recordes</h4><div class="card" style="padding:4px 18px">${best.length ? best.sort((a, b) => (catOf(a.category).km || 99) - (catOf(b.category).km || 99)).map((r, i) => { const ps = r._pos;
-      return `<button class="recrow" data-act="${r.result_id}" style="width:100%;text-align:left"><span class="recmed" style="background:${ps <= 3 ? med[ps - 1] : '#2A2A2A'};color:${ps <= 3 ? '#0B1120' : 'var(--ink)'}">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">${esc(catOf(r.category).label)}</b><span class="sub" style="display:block;font-size:14px">#${ps} em ${esc(r.city)} · ${lvBadge(r.level)}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`;
-  markPros(body); }).join('') : '<div class="sub" style="padding:14px 0">Ainda sem tempos no ranking.</div>'}</div></div>
+      return `<button class="recrow" data-act="${r.result_id}" style="width:100%;text-align:left"><span class="recmed" style="background:${ps <= 3 ? med[ps - 1] : '#2A2A2A'};color:${ps <= 3 ? '#0B1120' : 'var(--ink)'}">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">${esc(catOf(r.category).label)}</b><span class="sub" style="display:block;font-size:14px">#${ps} em ${esc(r.city)} · ${lvBadge(r.level)}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`; }).join('') : '<div class="sub" style="padding:14px 0">Ainda sem tempos no ranking.</div>'}</div></div>
     <div class="act-sec"><h4>Números</h4><div class="nums" id="ath-nums" style="margin-top:0"></div></div>
     <div class="act-sec"><h4>Troféus</h4><div class="card" style="padding:16px"><div class="tgrid" id="ath-tro" style="margin-top:0"></div></div></div>
     <div class="act-sec"><h4>Últimas corridas</h4><div class="list">${(all || []).slice(0, 8).map(r => `<div class="li" data-act="${r.id}" role="button" tabindex="0" style="cursor:pointer"><div style="flex:1"><div style="font-weight:600">${esc(catOf(r.category).label)}</div><div class="ver">${lvBadge(r.level)} · ${ago(r.created_at)}</div></div><div class="tm">${fmt(r.time_s)}</div></div>`).join('') || '<div class="li sub">Nenhuma corrida validada ainda.</div>'}</div></div>
     <div style="height:30px"></div>`;
   drawTrophies(best, all, { uid, scr: 'ath', box: '#ath-tro', count: null, earnedOnly: true, team: p.box_id });
+  markPros(body); fillFollow(uid, '#ath-fol');
   drawNumbers(best, { scr: 'ath', box: '#ath-nums' });
 }
 function openTrust(){
@@ -1462,9 +1493,10 @@ const hideN = owner => !!(profile?.hide_counts || owner?.hide_counts);
 async function drawFeed(){
   const box = $('#v-feed'); box.innerHTML = spinner;
   const PF = 'name, city, avatar_url, hide_counts';
+  const fol = feedTab === 'fol' ? [...(await loadFollows()), me.id] : null; const fq = qy => fol ? qy.in('user_id', fol) : qy;
   const [{ data: rs, error }, { data: ps }] = await Promise.all([
-    sb.from('results').select(`id, user_id, category, time_s, level, source, event, created_at, profiles!results_user_id_fkey(${PF})`).eq('status','aprovado').neq('level','pessoal').order('created_at', { ascending: false }).limit(40),
-    sb.from('posts').select(`id, user_id, photo_url, caption, created_at, profiles(${PF})`).order('created_at', { ascending: false }).limit(40)]);
+    fq(sb.from('results').select(`id, user_id, category, time_s, level, source, event, created_at, profiles!results_user_id_fkey(${PF})`).eq('status','aprovado').neq('level','pessoal')).order('created_at', { ascending: false }).limit(40),
+    fq(sb.from('posts').select(`id, user_id, photo_url, caption, created_at, profiles(${PF})`)).order('created_at', { ascending: false }).limit(40)]);
   const { data: meets } = await sb.from('meetups').select('id, title, starts_at, place, note, route_id, routes(name, distance_m)').gte('starts_at', new Date(Date.now() - 3 * 3600e3).toISOString()).order('starts_at').limit(5);
   let pres = []; if ((meets || []).length) { const { data } = await sb.from('meetup_presence').select('meetup_id, user_id, profiles(name, avatar_url)').in('meetup_id', meets.map(m => m.id)); pres = data || []; }
   window._meetPres = pres; window._meets = meets || [];
@@ -1479,7 +1511,7 @@ async function drawFeed(){
   const items = rs.map(r => ({ t: 'r', at: r.created_at, r })).concat((ps || []).map(x => ({ t: 'p', at: x.created_at, r: x }))).sort((a, b) => b.at.localeCompare(a.at));
   const head = (r, you, menu) => `<div class="who"><button data-ath="${r.user_id}" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:left"><div class="av" ${you?'style="background:var(--lime);color:#000"':''}>${avIn(r.profiles?.name, r.profiles?.avatar_url)}</div><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(r.profiles?.name)}</b><div class="sub" style="font-size:14px">${ago(r.created_at)}${r.profiles?.city ? ' · ' + esc(r.profiles.city) : ''}</div></div></button>${menu}</div>`;
   const bar = (kind, id, n, on, nc, hid, you) => `<div class="act"><button data-${kind === 'r' ? 'kudo' : 'like'}="${id}" aria-pressed="${on}" ${kind === 'r' && you ? 'disabled style="opacity:.4"' : ''} aria-label="Curtir">${HEART(on)}${!hid && n ? `<span>${n}</span>` : ''}</button><button data-com="${kind}:${id}" aria-label="Comentários">${BUBBLE}${!hid && nc ? `<span>${nc}</span>` : ''}</button></div>`;
-  box.innerHTML = `<div id="bibstrip"></div><div id="przstrip"></div><button class="compose" id="b-newpost"><span class="av" style="background:var(--lime);color:#000">${avIn(profile.name, profile.avatar_url)}</span><span>Postar uma foto da corrida</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>` + ((meets || []).length ? `<div class="meets"><h4>Treinos marcados</h4><div class="mstrip">${meetStrip(meets, pres)}</div></div>` : '') + (items.length ? items.map(({ t, r }) => { const you = r.user_id === me.id, hid = hideN(r.profiles);
+  box.innerHTML = `<div id="bibstrip"></div><div id="przstrip"></div><button class="compose" id="b-newpost"><span class="av" style="background:var(--lime);color:#000">${avIn(profile.name, profile.avatar_url)}</span><span>Postar uma foto da corrida</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>` + ((meets || []).length ? `<div class="meets"><h4>Treinos marcados</h4><div class="mstrip">${meetStrip(meets, pres)}</div></div>` : '') + `<div class="feedseg" role="group" aria-label="Quem aparece no feed"><button data-ft="all" aria-pressed="${feedTab === 'all'}">Todos</button><button data-ft="fol" aria-pressed="${feedTab === 'fol'}">Seguindo</button></div>` + (items.length ? items.map(({ t, r }) => { const you = r.user_id === me.id, hid = hideN(r.profiles);
     if (t === 'p') { const n = lik.filter(k => k.post_id === r.id).length, on = lik.some(k => k.post_id === r.id && k.user_id === me.id), nc = com.filter(c => c.post_id === r.id).length;
       return `<article class="post">${head(r, you, `<button class="pmenu" data-pmenu="${r.id}" data-own="${you ? 1 : 0}" aria-label="Mais opções">${DOTS}</button>`)}<img class="pphoto" src="${esc(r.photo_url)}" alt="Foto publicada por ${esc(r.profiles?.name || 'atleta')}" loading="lazy">${r.caption ? `<p class="pcap">${esc(r.caption)}</p>` : ''}${bar('p', r.id, n, on, nc, hid, you)}</article>`; }
     const n = kud.filter(k => k.result_id === r.id).length, on = kud.some(k => k.result_id === r.id && k.user_id === me.id), nc = com.filter(c => c.result_id === r.id).length, C = catOf(r.category);
@@ -1487,7 +1519,7 @@ async function drawFeed(){
     <button data-act="${r.id}" style="display:block;width:100%;text-align:left"><div class="h2" style="margin-top:14px">${r.level === 'oficial' ? 'Prova oficial · ' + C.label : C.label + ' validada'}</div>
     <div class="sr">${C.km ? `<div><span>Distância</span><b>${String(C.km.toFixed(C.km % 1 ? 2 : 0)).replace('.', ',')} km</b></div><div><span>Ritmo</span><b>${paceOf(r.time_s, C.km)}</b></div>` : ''}<div><span>Tempo</span><b>${fmt(r.time_s)}</b></div></div>
     </button><div class="lvtag">${lvBadge(r.level)}</div>${bar('r', r.id, n, on, nc, hid, you)}</article>`; }).join('')
-    : '<div class="card empty" style="margin:12px 18px 0">Ainda não há nada por aqui. Poste a primeira foto ou envie uma corrida.</div>');
+    : `<div class="card empty" style="margin:12px 18px 0">${feedTab === 'fol' ? 'Você ainda não segue ninguém com publicações. Use a lupa para achar atletas e toque em “Seguir”.' : 'Ainda não há nada por aqui. Poste a primeira foto ou envie uma corrida.'}</div>`);
   drawBibStrip(); drawPrzStrip();
 }
 /* ---------- conversas: salas e mensagens diretas ---------- */
@@ -1500,10 +1532,10 @@ async function drawChat(){
   const box = $('#chat-body'); $$('#chat-seg [data-ct]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ct === chatTab)); box.innerHTML = spinner;
   if (chatTab === 'rooms') {
     const blk = await loadBlocks();
-    const last = await Promise.all(ROOMS.map(([id]) => sb.from('room_messages').select('user_id, body, created_at, profiles(name)').eq('room', id).order('id', { ascending: false }).limit(1)));
+    const last = await Promise.all(ROOMS.map(([id]) => sb.from('room_messages').select('user_id, body, photo_url, created_at, profiles(name)').eq('room', id).order('id', { ascending: false }).limit(1)));
     if (cur !== 'chat' || chatTab !== 'rooms') return;
     box.innerHTML = `<div class="list">${ROOMS.map(([id, name, sub], i) => { const m = (last[i].data || [])[0], ok = m && !blk.has(m.user_id);
-      return `<button class="li crow" data-room="${id}"><span class="rtag">${id === 'geral' ? '#' : id.toUpperCase()}</span><span style="flex:1;min-width:0"><b>${name}</b><span class="sub cprev">${ok ? esc((m.profiles?.name || '').split(' ')[0]) + ': ' + esc(m.body) : sub}</span></span>${ok ? `<span class="sub" style="font-size:12px;flex:none">${ago(m.created_at)}</span>` : ''}</button>`; }).join('')}</div>
+      return `<button class="li crow" data-room="${id}"><span class="rtag">${id === 'geral' ? '#' : id.toUpperCase()}</span><span style="flex:1;min-width:0"><b>${name}</b><span class="sub cprev">${ok ? esc((m.profiles?.name || '').split(' ')[0]) + ': ' + (m.body && m.body.trim() ? esc(m.body) : 'Foto') : sub}</span></span>${ok ? `<span class="sub" style="font-size:12px;flex:none">${ago(m.created_at)}</span>` : ''}</button>`; }).join('')}</div>
       <p class="sub" style="font-size:13px;margin:14px 2px 0">As salas são abertas a todos os atletas. Respeito sempre: mensagens ofensivas podem ser denunciadas e apagadas.</p>`;
   } else {
     const { data, error } = await sb.rpc('my_conversations'); if (cur !== 'chat' || chatTab !== 'dm') return;
@@ -1525,18 +1557,30 @@ async function openThread(kind, id, name){
 }
 async function thLoad(first){
   if (!th) return; const t = th; let rows = [];
-  if (t.kind === 'room') { const blk = await loadBlocks(); const { data } = await sb.from('room_messages').select('id, user_id, body, created_at, profiles(name, avatar_url)').eq('room', t.id).order('id', { ascending: false }).limit(80);
-    rows = (data || []).filter(m => !blk.has(m.user_id)).reverse().map(m => ({ id: m.id, sender: m.user_id, body: m.body, created_at: m.created_at, name: m.profiles?.name, av: m.profiles?.avatar_url })); }
+  if (t.kind === 'room') { const blk = await loadBlocks(); const { data } = await sb.from('room_messages').select('id, user_id, body, created_at, photo_url, profiles(name, avatar_url)').eq('room', t.id).order('id', { ascending: false }).limit(80);
+    rows = (data || []).filter(m => !blk.has(m.user_id)).reverse().map(m => ({ id: m.id, sender: m.user_id, body: m.body, photo_url: m.photo_url, created_at: m.created_at, name: m.profiles?.name, av: m.profiles?.avatar_url })); }
   else { const { data } = await sb.rpc('dm_thread', { peer: t.id }); rows = data || []; }
   if (th !== t) return;
   if (!first && rows.length === thMsgs.length && (rows[rows.length - 1] || {}).id === (thMsgs[thMsgs.length - 1] || {}).id) return;
   thMsgs = rows; const sc = $('#s-thread'), near = first || sc.scrollHeight - sc.scrollTop - sc.clientHeight < 140; let day = '';
   $('#th-list').innerHTML = rows.length ? rows.map((m, i) => { const mine = m.sender === me.id, d = new Date(m.created_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }), sep = d !== day ? `<div class="thday">${d}</div>` : ''; day = d;
     const head = t.kind === 'room' && !mine && (i === 0 || rows[i - 1].sender !== m.sender || sep);
-    return `${sep}<div class="cmsg ${mine ? 'mine' : ''}">${t.kind === 'room' && !mine ? (head ? `<button class="av" data-ath="${m.sender}">${avIn(m.name, m.av)}</button>` : '<span class="av" style="visibility:hidden"></span>') : ''}<button class="bub" data-msg="${m.id}">${head ? `<b>${esc(m.name || 'Atleta')}</b>` : ''}<span>${esc(m.body)}</span><small>${hm(m.created_at)}</small></button></div>`; }).join('')
+    return `${sep}<div class="cmsg ${mine ? 'mine' : ''}">${t.kind === 'room' && !mine ? (head ? `<button class="av" data-ath="${m.sender}">${avIn(m.name, m.av)}</button>` : '<span class="av" style="visibility:hidden"></span>') : ''}<button class="bub" data-msg="${m.id}">${head ? `<b>${esc(m.name || 'Atleta')}</b>` : ''}${m.photo_url ? `<img class="bimg" src="${esc(m.photo_url)}" alt="Foto enviada" loading="lazy">` : ''}${m.body && m.body.trim() ? `<span>${esc(m.body)}</span>` : ''}<small>${hm(m.created_at)}</small></button></div>`; }).join('')
     : `<div class="thempty">${t.kind === 'room' ? 'Ninguém falou aqui ainda. Puxe o assunto.' : 'Comece a conversa com ' + esc(t.name.split(' ')[0]) + '.'}</div>`;
   if (near) sc.scrollTop = sc.scrollHeight;
 }
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'th-file' || !e.target.files[0] || !th) return; const f = e.target.files[0], t = th; e.target.value = '';
+  const im = new Image(); im.src = URL.createObjectURL(f); try { await im.decode(); } catch (_) { toast('Não consegui abrir essa foto', true); return; }
+  const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .82)); toast('Enviando foto…');
+  const path = me.id + '/' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg';
+  const { error: ue } = await sb.storage.from('chat').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' }); if (ue) { if (ue.message !== 'demo') toast('Não foi possível enviar a foto', true); return; }
+  const url = sb.storage.from('chat').getPublicUrl(path).data.publicUrl, body = $('#th-in').value.trim(); $('#th-in').value = '';
+  const { error } = t.kind === 'room' ? await sb.from('room_messages').insert({ room: t.id, user_id: me.id, body, photo_url: url }) : await sb.from('dm_messages').insert({ sender: me.id, recipient: t.id, body, photo_url: url });
+  if (error) { toast(/row-level security/i.test(error.message) ? 'Não é possível enviar mensagem para este atleta.' : 'Não foi possível enviar: ' + error.message, true); return; }
+  const sc = $('#s-thread'); await thLoad(); sc.scrollTop = sc.scrollHeight;
+});
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'th-form') return; e.preventDefault();
   const inp = $('#th-in'), v = inp.value.trim(); if (!v || !th) return; inp.value = '';
@@ -1615,6 +1659,10 @@ async function shareReport(){ const r = window._rep; if (!r) return;
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: 'Meu mês no Target Time' }); return; } } catch (_) { return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast('Imagem salva. Poste nos seus Stories.');
 }
+let myFollows = null, feedTab = (() => { try { return localStorage.getItem('tt-feedtab') || 'all'; } catch (_) { return 'all'; } })();
+async function loadFollows(){ if (myFollows) return myFollows; const { data } = await sb.from('follows').select('followed').eq('follower', me.id); return myFollows = new Set((data || []).map(x => x.followed)); }
+async function fillFollow(uid, sel){ if (!$(sel)) return; const fs = await loadFollows(); const [{ count: a }, { count: b }] = await Promise.all([sb.from('follows').select('follower', { count: 'exact', head: true }).eq('followed', uid), sb.from('follows').select('followed', { count: 'exact', head: true }).eq('follower', uid)]);
+  const box = $(sel); if (!box) return; box.innerHTML = `<span class="folc"><b>${a || 0}</b> ${a === 1 ? 'seguidor' : 'seguidores'} · <b>${b || 0}</b> seguindo</span>${uid !== me.id ? `<button class="folb ${fs.has(uid) ? 'on' : ''}" data-follow="${uid}">${fs.has(uid) ? 'Seguindo' : 'Seguir'}</button>` : ''}`; }
 let srT = null;
 function openSearch(){ openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Buscar atletas</div><div class="field" style="margin-top:10px"><input id="sr-in" placeholder="Nome do atleta" autocomplete="off" aria-label="Nome do atleta"></div><div id="sr-out" style="margin-top:12px;min-height:220px"><div class="sub" style="padding:8px 2px">Digite pelo menos 2 letras. No perfil você pode enviar mensagem, desafiar ou comparar tempos.</div></div><button class="ghost" data-close>Fechar</button>`); setTimeout(() => $('#sr-in')?.focus(), 250); }
 document.addEventListener('input', e => { if (e.target.id !== 'sr-in') return; clearTimeout(srT); const v = e.target.value.trim();
@@ -2231,6 +2279,7 @@ async function drawProf(){
   const runs = new Map(); (all||[]).filter(r => r.source === 'gps' && r.status === 'aprovado').forEach(r => { const k = r.evidence?.hash || r.id; if (!runs.has(k)) runs.set(k, { at: new Date(r.evidence?.start || r.created_at), km: (r.distance_m || 0) / 1000, dur: r.evidence?.duration_s || 0 }); });
   const R = [...runs.values()], now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1);
   const mo = R.filter(x => x.at >= m0), km = mo.reduce((a,x) => a + x.km, 0), dur = mo.reduce((a,x) => a + x.dur, 0);
+  fillFollow(me.id, '#p-fol');
   $('#p-month').innerHTML = `<div><span>Distância</span><b>${km.toFixed(1).replace('.',',')} km</b></div><div><span>Corridas</span><b>${mo.length}</b></div><div><span>Tempo</span><b>${Math.floor(dur/3600)}h ${Math.round(dur%3600/60)}m</b></div>`;
   const wk = Array(12).fill(0), w0 = new Date(now); w0.setHours(0,0,0,0); w0.setDate(w0.getDate() - ((w0.getDay() + 6) % 7));
   R.forEach(x => { const i = Math.floor((w0 - x.at) / 6048e5) + 1; const idx = x.at >= w0 ? 11 : 11 - i; if (idx >= 0 && idx < 12) wk[idx] += x.km; });
@@ -2447,7 +2496,7 @@ document.addEventListener('click', async e => {
     openSheet(`<div class="grab"></div><div class="list">${mine || (room && profile?.is_admin) ? `<button class="li" data-delmsg="${m.id}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Apagar mensagem</span></button>` : ''}${mine ? '' : `${room ? `<button class="li" data-dm="${m.sender}" data-dmn="${esc(m.name || 'Atleta')}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Conversar com ${nm}</span></button>` : ''}<button class="li" data-repmsg="${m.id}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Denunciar mensagem</span></button><button class="li" data-block="${m.sender}" data-bn="${nm}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Bloquear ${nm}</span></button>`}</div><button class="ghost" data-close>Cancelar</button>`); return; }
   if (el = q('[data-delmsg]')) { const { error } = await sb.from(th.kind === 'room' ? 'room_messages' : 'dm_messages').delete().eq('id', +el.dataset.delmsg); closeSheet(); if (error) toast('Não foi possível apagar', true); thMsgs = []; thLoad(); return; }
   if (el = q('[data-repmsg]')) { const m = thMsgs.find(x => String(x.id) === el.dataset.repmsg); if (!m || !th) return;
-    const { error } = await sb.from('reports').insert({ reporter: me.id, reported_user: m.sender, excerpt: m.body.slice(0, 600), ...(th.kind === 'room' ? { room_message_id: m.id } : {}) }); closeSheet(); toast(error ? 'Não foi possível enviar' : 'Denúncia enviada. Vamos analisar.', !!error); return; }
+    const { error } = await sb.from('reports').insert({ reporter: me.id, reported_user: m.sender, excerpt: ((m.photo_url ? '[foto] ' + m.photo_url + ' ' : '') + (m.body || '')).slice(0, 600), ...(th.kind === 'room' ? { room_message_id: m.id } : {}) }); closeSheet(); toast(error ? 'Não foi possível enviar' : 'Denúncia enviada. Vamos analisar.', !!error); return; }
   if (el = q('[data-block]')) { const id = el.dataset.block; const { error } = await sb.from('blocks').insert({ blocker: me.id, blocked: id }); closeSheet();
     if (error && !/duplicate/i.test(error.message)) { toast('Não foi possível bloquear', true); return; } (await loadBlocks()).add(id); toast('Atleta bloqueado. Você não recebe mais mensagens dele.');
     if (th && th.kind === 'dm' && th.id === id) { go('chat'); } else { thMsgs = []; thLoad(); } return; }
@@ -2472,6 +2521,11 @@ document.addEventListener('click', async e => {
   if (el = q('[data-meetopen]')) { const m = (window._meets || []).find(x => x.id === el.dataset.meetopen); if (m) openSheet(`<div class="grab"></div><div class="meets" style="margin:6px 0 0">${meetHtml([m], window._meetPres || [])}</div><button class="ghost" data-close>Fechar</button>`); return; }
   if (el = q('[data-pro]')) { openPro(el.dataset.pro); return; }
   if (el = q('[data-prz]')) { openPrize(el.dataset.prz); return; }
+  if (el = q('[data-tour]')) { tourGo(el.dataset.tour === 'next' ? tourI + 1 : -1); return; }
+  if (el = q('[data-ft]')) { feedTab = el.dataset.ft; try { localStorage.setItem('tt-feedtab', feedTab); } catch (_) {} drawFeed(); return; }
+  if (el = q('[data-follow]')) { const id = el.dataset.follow, fs = await loadFollows(), on = fs.has(id); el.disabled = true;
+    const { error } = on ? await sb.from('follows').delete().eq('follower', me.id).eq('followed', id) : await sb.from('follows').insert({ follower: me.id, followed: id });
+    if (error) { toast('Não foi possível', true); el.disabled = false; return; } if (on) fs.delete(id); else fs.add(id); fillFollow(id, '#' + el.closest('.folrow').id); return; }
   if (q('#b-search')) { openSearch(); return; }
   if (q('[data-report]')) { if (!plan.pro) openPro('Receba o relatório do seu mês'); else openReport(); return; }
   if (q('#b-repshare')) { shareReport(); return; }
