@@ -1524,6 +1524,7 @@ async function drawFeed(){
 }
 /* ---------- conversas: salas e mensagens diretas ---------- */
 const ROOMS = [['geral','Geral','Tudo sobre corrida'],['5k','Sala 5K','Para quem corre ou vai estrear nos 5 km'],['10k','Sala 10K','Treinos, ritmo e provas de 10 km'],['15k','Sala 15K','Rodagem longa e provas de 15 km'],['21k','Sala 21K','Meia maratona: preparo e estratégia']];
+const dmSigned = {};
 let chatTab = 'rooms', th = null, thCh = null, thPoll = null, thMsgs = [], thFrom = 'chat', myBlocks = null;
 const hm = c => new Date(c).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 async function refreshChatN(){ if (!me) return; try { if (localStorage.getItem('tt-ref') || localStorage.getItem('tt-inv')) affInit(); } catch (_) {} const { data } = await sb.rpc('dm_unread'); const b = $('#chat-n'); if (!b) return; if (data > 0) { b.textContent = data > 9 ? '9+' : data; b.hidden = false; } else b.hidden = true; }
@@ -1559,7 +1560,10 @@ async function thLoad(first){
   if (!th) return; const t = th; let rows = [];
   if (t.kind === 'room') { const blk = await loadBlocks(); const { data } = await sb.from('room_messages').select('id, user_id, body, created_at, photo_url, profiles(name, avatar_url)').eq('room', t.id).order('id', { ascending: false }).limit(80);
     rows = (data || []).filter(m => !blk.has(m.user_id)).reverse().map(m => ({ id: m.id, sender: m.user_id, body: m.body, photo_url: m.photo_url, created_at: m.created_at, name: m.profiles?.name, av: m.profiles?.avatar_url })); }
-  else { const { data } = await sb.rpc('dm_thread', { peer: t.id }); rows = data || []; }
+  else { const { data } = await sb.rpc('dm_thread', { peer: t.id }); rows = data || [];
+    const need = rows.filter(m => m.photo_url && m.photo_url.startsWith('dm/') && !dmSigned[m.photo_url]);
+    if (need.length) { try { const { data: sg } = await sb.storage.from('dm').createSignedUrls(need.map(m => m.photo_url.slice(3)), 86400); (sg || []).forEach((x, i) => { if (x && x.signedUrl) dmSigned[need[i].photo_url] = x.signedUrl; }); } catch (_) {} }
+    rows.forEach(m => { if (m.photo_url && m.photo_url.startsWith('dm/')) { m.photo_path = m.photo_url; m.photo_url = dmSigned[m.photo_url] || null; if (!m.photo_url && !(m.body || '').trim()) m.body = 'Foto indisponível'; } }); }
   if (th !== t) return;
   if (!first && rows.length === thMsgs.length && (rows[rows.length - 1] || {}).id === (thMsgs[thMsgs.length - 1] || {}).id) return;
   thMsgs = rows; const sc = $('#s-thread'), near = first || sc.scrollHeight - sc.scrollTop - sc.clientHeight < 140; let day = '';
@@ -1574,9 +1578,9 @@ document.addEventListener('change', async e => {
   const im = new Image(); im.src = URL.createObjectURL(f); try { await im.decode(); } catch (_) { toast('Não consegui abrir essa foto', true); return; }
   const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
   const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .82)); toast('Enviando foto…');
-  const path = me.id + '/' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg';
-  const { error: ue } = await sb.storage.from('chat').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' }); if (ue) { if (ue.message !== 'demo') toast('Não foi possível enviar a foto', true); return; }
-  const url = sb.storage.from('chat').getPublicUrl(path).data.publicUrl, body = $('#th-in').value.trim(); $('#th-in').value = '';
+  const fname = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg', dm = t.kind === 'dm', path = dm ? me.id + '/' + t.id + '/' + fname : me.id + '/' + fname;
+  const { error: ue } = await sb.storage.from(dm ? 'dm' : 'chat').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' }); if (ue) { if (ue.message !== 'demo') toast('Não foi possível enviar a foto', true); return; }
+  const url = dm ? 'dm/' + path : sb.storage.from('chat').getPublicUrl(path).data.publicUrl, body = $('#th-in').value.trim(); $('#th-in').value = '';
   const { error } = t.kind === 'room' ? await sb.from('room_messages').insert({ room: t.id, user_id: me.id, body, photo_url: url }) : await sb.from('dm_messages').insert({ sender: me.id, recipient: t.id, body, photo_url: url });
   if (error) { toast(/row-level security/i.test(error.message) ? 'Não é possível enviar mensagem para este atleta.' : 'Não foi possível enviar: ' + error.message, true); return; }
   const sc = $('#s-thread'); await thLoad(); sc.scrollTop = sc.scrollHeight;
@@ -2496,7 +2500,7 @@ document.addEventListener('click', async e => {
     openSheet(`<div class="grab"></div><div class="list">${mine || (room && profile?.is_admin) ? `<button class="li" data-delmsg="${m.id}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Apagar mensagem</span></button>` : ''}${mine ? '' : `${room ? `<button class="li" data-dm="${m.sender}" data-dmn="${esc(m.name || 'Atleta')}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Conversar com ${nm}</span></button>` : ''}<button class="li" data-repmsg="${m.id}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Denunciar mensagem</span></button><button class="li" data-block="${m.sender}" data-bn="${nm}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Bloquear ${nm}</span></button>`}</div><button class="ghost" data-close>Cancelar</button>`); return; }
   if (el = q('[data-delmsg]')) { const { error } = await sb.from(th.kind === 'room' ? 'room_messages' : 'dm_messages').delete().eq('id', +el.dataset.delmsg); closeSheet(); if (error) toast('Não foi possível apagar', true); thMsgs = []; thLoad(); return; }
   if (el = q('[data-repmsg]')) { const m = thMsgs.find(x => String(x.id) === el.dataset.repmsg); if (!m || !th) return;
-    const { error } = await sb.from('reports').insert({ reporter: me.id, reported_user: m.sender, excerpt: ((m.photo_url ? '[foto] ' + m.photo_url + ' ' : '') + (m.body || '')).slice(0, 600), ...(th.kind === 'room' ? { room_message_id: m.id } : {}) }); closeSheet(); toast(error ? 'Não foi possível enviar' : 'Denúncia enviada. Vamos analisar.', !!error); return; }
+    const { error } = await sb.from('reports').insert({ reporter: me.id, reported_user: m.sender, excerpt: ((m.photo_path ? '[foto em conversa direta] ' : m.photo_url ? '[foto] ' + m.photo_url + ' ' : '') + (m.body || '')).slice(0, 600), ...(th.kind === 'room' ? { room_message_id: m.id } : {}) }); closeSheet(); toast(error ? 'Não foi possível enviar' : 'Denúncia enviada. Vamos analisar.', !!error); return; }
   if (el = q('[data-block]')) { const id = el.dataset.block; const { error } = await sb.from('blocks').insert({ blocker: me.id, blocked: id }); closeSheet();
     if (error && !/duplicate/i.test(error.message)) { toast('Não foi possível bloquear', true); return; } (await loadBlocks()).add(id); toast('Atleta bloqueado. Você não recebe mais mensagens dele.');
     if (th && th.kind === 'dm' && th.id === id) { go('chat'); } else { thMsgs = []; thLoad(); } return; }
