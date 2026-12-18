@@ -801,6 +801,24 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 .pstrip b{display:block;font:900 18px/1.05 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase}
 .pstrip span span{display:block;font:500 13px Inter,sans-serif;color:#5d594f;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pstrip .przt{flex:none}
+
+/* ===== análises do assinante ===== */
+.anar{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #232323}
+.anar:first-child{border-top:0}
+.anar b{display:block;font:700 15px Inter,sans-serif}.anar span{display:block;font:400 13px/1.35 Inter,sans-serif;color:var(--mut);margin-top:2px}
+.anar em{font:700 14px 'JetBrains Mono',monospace;font-style:normal;color:var(--lime);flex:none}
+#act-ana .blurlock{max-height:210px}
+.simlnk{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;height:40px;font:600 14px Inter,sans-serif;color:var(--lime)}
+.goalt{font:700 54px/1 'JetBrains Mono',monospace;text-align:center;letter-spacing:-.02em}
+#goal-r{width:100%;margin-top:16px;accent-color:#D4F542;height:28px}
+.goalx{display:flex;justify-content:space-between;font:500 12px Inter,sans-serif;color:var(--mut)}
+.cmph{display:flex;justify-content:space-between;font:700 13px Inter,sans-serif;color:var(--mut);padding:0 4px 6px}
+.cmpr{display:flex;align-items:center;gap:10px;padding:14px 4px;border-top:1px solid #232323}
+.cmpr>b{font:700 20px 'JetBrains Mono',monospace;width:92px;color:var(--mut)}.cmpr>b:last-child{text-align:right}
+.cmpr>b.win{color:var(--lime)}
+.cmpr span{flex:1;text-align:center;font:500 12px/1.3 Inter,sans-serif;color:var(--mut)}
+.cmpr span i{display:block;font:900 20px/1 'Big Shoulders Display',Impact,sans-serif;font-style:normal;color:var(--ink);margin-bottom:3px}
+.prosticky{position:sticky;bottom:-24px;background:linear-gradient(#16161600,#161616 18px);padding:22px 0 24px;margin:4px 0 -24px}
 .scr{padding-top:calc(max(env(safe-area-inset-top),44px) + 34px)!important}.scr>.hdr{top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));margin-top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));padding-top:calc(max(env(safe-area-inset-top),44px) + 40px)}.demo-chip{position:absolute;left:50%;transform:translateX(-50%);top:max(env(safe-area-inset-top),8px);z-index:40;display:flex;gap:8px;align-items:center;white-space:nowrap;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(22,22,22,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:600 12px Inter,sans-serif;color:#A3A3A3;text-decoration:none}.demo-chip b{background:#D4F542;color:#000;border-radius:999px;padding:4px 10px;font-weight:700}
 </style>
 
@@ -1018,12 +1036,12 @@ async function loadPros(ids){ const need = [...new Set(ids)].filter(Boolean); if
 const proTag = `<span class="protag">${LOCKI} Assinante</span>`;
 async function loadPlan(){ if (!me) return; const { data } = await sb.rpc('my_plan'); plan = data || { pro: false }; document.documentElement.classList.toggle('is-pro', !!plan.pro); }
 function openPro(why){
-  const B = [['Ranking premiado', 'Dispute os rankings com prêmio.'], ['Ranking do Brasil e filtros', 'Compare-se por gênero, equipe e com o país inteiro.'], ['Desafios e liga das equipes', 'Entre nos desafios e pontue pela sua equipe.'], ['Desafio entre amigos', 'Chame outro assinante para um duelo.'], ['Análises e previsões', 'Tempo previsto para a próxima prova, evolução e histórico de números.']];
+  const B = [['Ranking premiado', 'Dispute os rankings com prêmio.'], ['Simulador de meta', 'Veja quantas posições você ganha se baixar o seu tempo.'], ['Análise de cada corrida', 'Onde você perdeu tempo, ritmo por trecho e quanto ainda tem no tanque.'], ['Comparar com qualquer atleta', 'Seus tempos lado a lado com os de um rival.'], ['Previsões e evolução', 'Tempo previsto para a próxima prova e histórico de números.'], ['Ranking do Brasil e filtros', 'Compare-se por gênero, equipe e com o país inteiro.'], ['Desafios, liga e duelos', 'Entre nos desafios, pontue pela equipe e desafie amigos.']];
   openSheet(`<div class="grab"></div><div class="prohead"><span class="protag">${LOCKI} Assinante</span><div class="disp" style="font-size:30px;margin-top:10px">${why ? esc(why) : 'Corra para valer'}</div><div class="proprice"><b>${PRICE}</b><span>por mês</span></div></div>
     <div class="list" style="margin-top:14px">${B.map(([t, d]) => `<div class="li" style="align-items:flex-start"><span class="prock"></span><span style="flex:1"><b style="font-weight:700">${t}</b><span class="sub" style="display:block;font-size:13px;margin-top:1px">${d}</span></span></div>`).join('')}</div>
     <div class="sub" style="font-size:13px;margin-top:12px">Enviar corrida, ranking da sua cidade, feed e mensagens continuam grátis.</div>
-    <button class="btn" id="b-wantpro" style="margin-top:14px">${plan.interest ? '✓ Você será avisado' : 'Quero assinar'}</button>
-    <div class="sub" style="font-size:13px;text-align:center;margin-top:10px">A assinatura abre em breve. Toque para ser avisado assim que abrir.</div><button class="ghost" data-close>Agora não</button>`); }
+    <div class="prosticky"><button class="btn" id="b-wantpro">${plan.interest ? '✓ Você será avisado' : 'Quero assinar'}</button>
+    <div class="sub" style="font-size:12px;text-align:center;margin-top:8px">A assinatura abre em breve. Toque para ser avisado assim que abrir.</div><button class="ghost" data-close style="margin-top:2px">Agora não</button></div>`); }
 async function affInit(){ if (!me) return;
   try { const rc = localStorage.getItem('tt-ref'); if (rc && profile) { const { data: okc } = await sb.rpc('claim_ref', { p_code: rc }); if (okc === true || (profile.created_at && Date.now() - new Date(profile.created_at) > 7 * 864e5)) localStorage.removeItem('tt-ref'); } } catch (_) {}
   const { data } = await sb.rpc('affiliate_stats'); myAff = (Array.isArray(data) ? data : []).filter(a => a.mine); invCheck(); }
@@ -1355,7 +1373,7 @@ async function drawRank(){
     $('#mecard').innerHTML = `<div class="bibw"><div class="bib"><i class="bh l"></i><i class="bh r"></i><div class="bibtop"><span>${esc(C.label)}</span><span>${esc(scope === 'city' ? (profile?.city || '') : scope === 'all' ? 'Brasil' : 'Minha equipe')}</span></div>
       <div class="bibmid"><div class="bibn">${num}</div><div class="bibt"><b>${fmt(r.time_s)}</b>${C.km ? `<span>${paceOf(r.time_s, C.km)}</span>` : ''}<em>${lead ? 'Você lidera' : 'de ' + tot + ' atletas'}</em></div></div><u class="bibline"></u></div>
       <div class="tale">${tale}</div>
-      <div class="h2act"><button class="go" data-go="send">${lead ? 'Defender o ' + num : 'Buscar o ' + String(yi).padStart(3, '0')}</button></div></div>`;
+      <div class="h2act"><button class="go" data-go="send">${lead ? 'Defender o ' + num : 'Buscar o ' + String(yi).padStart(3, '0')}</button></div><button class="simlnk" data-goal="1">${plan.pro ? '' : LOCKI + ' '}E se eu baixar o meu tempo? Simular</button></div>`;
   } else {
     $('#mecard').innerHTML = `<div class="hero2"><div class="h2top"><span>${C.label}</span>${rows.length ? `<em>${rows.length} ${rows.length === 1 ? 'atleta' : 'atletas'}</em>` : ''}</div><div class="h1" style="font-size:26px;margin-top:12px">Você ainda não está neste ranking</div><div class="h2sub" style="margin-top:8px">${rows.length ? 'O tempo a bater para entrar no pódio é ' + fmt(rows[Math.min(2, rows.length - 1)].time_s) + '.' : 'Seja o primeiro nome desta lista.'}</div><div class="h2act"><button class="go" data-go="send">Enviar minha corrida</button></div></div>`;
   }
@@ -1414,7 +1432,7 @@ async function openAthlete(uid, force){
   if (cur !== 'ath') return;
   best.forEach((r, i) => r._pos = pos[i]);
   const med = ['#F5C842','#C9D3E6','#E0A96D'];
-  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}<i class="pmk-slot big" data-pm="${uid}"></i></div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div>${uid !== me.id ? `<button class="small" data-dm="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 18px">Enviar mensagem</button> <button class="small" data-duel="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 18px">Desafiar</button>` : ''}</div>
+  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}<i class="pmk-slot big" data-pm="${uid}"></i></div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div>${uid !== me.id ? `<button class="small" data-dm="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 18px">Enviar mensagem</button> <button class="small" data-duel="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 18px">Desafiar</button> <button class="small" data-cmp="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 18px">Comparar</button>` : ''}</div>
     <div class="ath-st"><div><b>${best.length}</b><span>Recordes</span></div><div><b>${runs}</b><span>Corridas</span></div><div><b>${pos.length ? '#' + Math.min(...pos) : '–'}</b><span>Melhor posição</span></div></div>
     <div class="act-sec"><h4>Recordes</h4><div class="card" style="padding:4px 18px">${best.length ? best.sort((a, b) => (catOf(a.category).km || 99) - (catOf(b.category).km || 99)).map((r, i) => { const ps = r._pos;
       return `<button class="recrow" data-act="${r.result_id}" style="width:100%;text-align:left"><span class="recmed" style="background:${ps <= 3 ? med[ps - 1] : '#2A2A2A'};color:${ps <= 3 ? '#0B1120' : 'var(--ink)'}">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">${esc(catOf(r.category).label)}</b><span class="sub" style="display:block;font-size:14px">#${ps} em ${esc(r.city)} · ${lvBadge(r.level)}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`;
@@ -1545,6 +1563,44 @@ const meetHtml = (ms, pres) => ms.map(m => { const who = pres.filter(x => x.meet
     <div class="sub" style="font-size:14px;margin-top:3px">${d.toLocaleDateString('pt-BR', { weekday: 'long' })}, ${hm(m.starts_at)}${m.routes ? ' · ' + esc(m.routes.name) + ' (' + (m.routes.distance_m / 1000).toFixed(1).replace('.', ',') + ' km)' : ''}</div>
     ${m.place ? `<div class="sub" style="font-size:14px;margin-top:2px">Encontro: ${esc(m.place)}</div>` : ''}${m.note ? `<p class="pcap" style="margin-top:8px;font-size:14px">${esc(m.note)}</p>` : ''}
     <div class="meeta"><button class="small ${on ? 'on' : ''}" data-meet="${m.id}" aria-pressed="${on}">${on ? '✓ Presença marcada' : 'Marcar presença'}</button>${who.length ? `<button class="meetw" data-meetwho="${m.id}"><span class="kst">${who.slice(0, 3).map(x => `<span class="av">${avIn(x.profiles?.name, x.profiles?.avatar_url)}</span>`).join('')}</span>${who.length} ${who.length === 1 ? 'vai' : 'vão'}</button>` : '<span class="sub" style="font-size:13px">Seja o primeiro</span>'}</div></div></article>`; }).join('');
+/* ---------- análises do assinante ---------- */
+const pk = sec => { const t = Math.round(sec); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+function anaHtml(ev, r, C){
+  const sp = (ev.splits || []).filter(x => x > 0); if (sp.length < 3) return '';
+  const n = sp.length, avg = sp.reduce((a, b) => a + b, 0) / n, fi = sp.indexOf(Math.min(...sp)), si = sp.indexOf(Math.max(...sp));
+  const sd = Math.sqrt(sp.reduce((a, b) => a + (b - avg) ** 2, 0) / n) / avg, h = Math.floor(n / 2), a1 = sp.slice(0, h).reduce((a, b) => a + b, 0) / h, a2 = sp.slice(n - h).reduce((a, b) => a + b, 0) / h;
+  const best3 = [...sp].sort((a, b) => a - b).slice(0, Math.min(3, n)).reduce((a, b) => a + b, 0) / Math.min(3, n), km = C.km || n, pot = Math.round(best3 * km), gain = r.time_s - pot;
+  const cons = sd < .03 ? ['Ritmo muito constante', 'Você quase não oscilou entre os quilômetros.'] : sd < .06 ? ['Ritmo constante', 'Pouca variação entre os quilômetros.'] : ['Ritmo irregular', 'Seu ritmo variou bastante. Largar mais controlado costuma render mais no fim.'];
+  const half = Math.abs(a2 - a1) < 2 ? ['Metades iguais', 'Você correu a segunda metade no mesmo ritmo da primeira.'] : a2 < a1 ? ['Final mais forte', `Segunda metade ${pk(a1 - a2)} mais rápida por km. É o jeito ideal de correr.`] : ['Perdeu ritmo no fim', `Segunda metade ${pk(a2 - a1)} mais lenta por km.`];
+  const row = (t, d, v) => `<div class="anar"><div style="flex:1;min-width:0"><b>${t}</b><span>${d}</span></div>${v ? `<em>${v}</em>` : ''}</div>`;
+  return `<div class="card" style="padding:6px 16px">${row(cons[0], cons[1], Math.round(sd * 100) + '%')}${row(half[0], half[1])}${row('Seu melhor km', `Km ${fi + 1}, ${pk(avg - sp[fi])} abaixo da sua média.`, pk(sp[fi]) + '/km')}${row('Onde você perdeu tempo', `Km ${si + 1}, ${pk(sp[si] - avg)} acima da sua média.`, pk(sp[si]) + '/km')}${gain > 3 ? row('Quanto ainda tem no tanque', `Seus ${Math.min(3, n)} melhores km saíram a ${pk(best3)}/km. Mantendo esse ritmo nos ${String(km).replace('.', ',')} km, o tempo seria ${fmt(pot)}.`, '−' + pk(gain)) : ''}</div>`;
+}
+async function openGoal(){
+  const C = catOf(cat), city = profile.city;
+  openSheet(`<div class="grab"></div><span class="protag">Simulador de meta</span><div class="disp" style="font-size:24px;margin-top:10px">E se você baixar o seu tempo no ${C.short}?</div><div id="goal-b" style="margin-top:14px">${spinner}</div><button class="ghost" data-close>Fechar</button>`);
+  let qy = sb.from('leaderboard').select('user_id, name, time_s').eq('category', cat).order('time_s').limit(300); if (city) qy = qy.eq('city', city);
+  const { data } = await qy; const L = data || [], box = $('#goal-b'); if (!box) return;
+  const mine = L.find(x => x.user_id === me.id);
+  if (!mine) { box.innerHTML = `<div class="card empty">Você ainda não tem tempo validado no ${C.short}. Envie uma corrida para simular.</div>`; return; }
+  const others = L.filter(x => x.user_id !== me.id), best = mine.time_s, lead = others.length ? others[0].time_s : best, min = Math.min(Math.round(best * .9), lead - 5);
+  const def = others.filter(x => x.time_s < best).length ? Math.max(min, others.filter(x => x.time_s < best).pop().time_s - 1) : Math.max(min, best - 15);
+  box.innerHTML = `<div class="goalt" id="goal-t"></div><input type="range" id="goal-r" min="${min}" max="${best}" step="1" value="${def}" aria-label="Tempo de meta"><div class="goalx"><span>${fmt(min)}</span><span>seu melhor: ${fmt(best)}</span></div><div id="goal-o"></div>`;
+  const upd = () => { const t = +$('#goal-r').value, p0 = others.filter(x => x.time_s < best).length + 1, p1 = others.filter(x => x.time_s < t).length + 1, passed = others.filter(x => x.time_s >= t && x.time_s < best).reverse(), km = C.km || 5;
+    $('#goal-t').textContent = fmt(t);
+    $('#goal-o').innerHTML = `<div class="tiles" style="margin-top:14px"><div class="tile"><b style="font-size:20px">${paceOf(t, km)}</b><span>Ritmo necessário</span></div><div class="tile"><b style="font-size:20px">−${pk((best - t) / km)}</b><span>Por km a menos</span></div><div class="tile"><b style="font-size:20px">${String(p1).padStart(3, '0')}</b><span>Seu novo número</span></div></div>
+      <div class="numstory" style="margin-top:14px"><i></i><span>${t === best ? 'Arraste para a esquerda e veja o que muda.' : p1 < p0 ? `Você sairia do <b>${p0}º</b> para o <b class="lime">${p1}º</b>${city ? ' em ' + esc(city) : ''}, passando ${passed.slice(0, 3).map(x => esc(x.name.split(' ')[0])).join(', ')}${passed.length > 3 ? ' e mais ' + (passed.length - 3) : ''}.` : `Baixando ${pk(best - t)} você continua em <b>${p0}º</b>. ${p0 > 1 ? 'Faltam ' + pk(t - others.filter(x => x.time_s < t).pop().time_s + 1) + ' para ganhar uma posição.' : 'Você abre mais vantagem na liderança.'}`}</span></div>
+      ${p0 > 1 ? `<div class="sub" style="font-size:13px;margin-top:10px">Para assumir a liderança: ${fmt(lead - 1)}, ou ${pk((best - lead + 1) / km)} a menos por km.</div>` : ''}`; };
+  $('#goal-r').addEventListener('input', upd); upd();
+}
+async function openCompare(uid, name){
+  const fn = esc((name || 'Atleta').split(' ')[0]);
+  openSheet(`<div class="grab"></div><span class="protag">Comparar</span><div class="disp" style="font-size:24px;margin-top:10px">Você × ${fn}</div><div id="cmp-b" style="margin-top:12px">${spinner}</div><button class="ghost" data-close>Fechar</button>`);
+  const { data } = await sb.from('leaderboard').select('user_id, category, time_s').in('user_id', [me.id, uid]); const box = $('#cmp-b'); if (!box) return;
+  const g = (u, c) => (data || []).filter(x => x.user_id === u && x.category === c).sort((a, b) => a.time_s - b.time_s)[0]?.time_s; let w = 0, l = 0;
+  const rows = ['5k', '10k', '21k'].map(c => { const a = g(me.id, c), b = g(uid, c), C = catOf(c); if (!a && !b) return ''; if (a && b) { if (a < b) w++; else if (b < a) l++; }
+    return `<div class="cmpr"><b class="${a && (!b || a < b) ? 'win' : ''}">${a ? fmt(a) : '–'}</b><span><i>${C.short.replace('Meia', '21K')}</i>${a && b ? (a === b ? 'empate' : (a < b ? 'você ' : fn + ' ') + pk(Math.abs(a - b)) + ' à frente') : a ? fn + ' sem tempo' : 'você sem tempo'}</span><b class="${b && (!a || b < a) ? 'win' : ''}">${b ? fmt(b) : '–'}</b></div>`; }).join('');
+  box.innerHTML = rows ? `<div class="cmph"><span>Você</span><span>${fn}</span></div>${rows}<div class="numstory" style="margin-top:14px"><i></i><span>${w + l === 0 ? 'Ainda não dá para comparar: falta um tempo na mesma prova.' : w > l ? `Você está na frente em <b class="lime">${w}</b> de ${w + l} ${w + l === 1 ? 'prova' : 'provas'}.` : w === l ? 'Vocês estão empatados nas provas em comum.' : `${fn} está na frente em <b>${l}</b> de ${w + l} ${w + l === 1 ? 'prova' : 'provas'}. Bora buscar.`}</span></div>` : '<div class="card empty">Nenhum dos dois tem tempo validado ainda.</div>';
+}
 /* ---------- ranking premiado e desafio entre amigos ---------- */
 const dmy = c => new Date(c).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).replace('.', '');
 let przCache = [];
@@ -1673,8 +1729,9 @@ function openTrophy(id){
 let actFrom = 'rank', actStory = null, actExtra = null;
 const CK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+let lastAct = null;
 async function openAct(id){
-  if (cur !== 'act') actFrom = cur; actStory = null; go('act');
+  if (cur !== 'act') actFrom = cur; actStory = null; lastAct = id; go('act');
   const body = $('#act-body');
   body.innerHTML = `<div style="padding-top:18px"><div class="skrow"><span class="sk" style="width:52px;height:52px;border-radius:16px"></span><span style="flex:1"><span class="sk" style="height:14px;width:50%"></span><span class="sk" style="height:11px;width:35%;margin-top:8px"></span></span></div><span class="sk" style="height:30px;width:70%;margin-top:16px"></span><span class="sk" style="height:150px;margin-top:20px;border-radius:20px"></span><span class="sk" style="height:220px;margin-top:20px;border-radius:20px"></span></div>`;
   const [{ data: r }, { data: kd }] = await Promise.all([
@@ -1717,11 +1774,13 @@ async function openAct(id){
     <div class="act-g">${stats.map(([l, v, u]) => `<div><span>${l}</span><b>${v}${u ? '<small>' + u + '</small>' : ''}</b></div>`).join('')}</div>
     <div id="act-map"></div>
     ${spl}
+    <div id="act-ana"></div>
     <div class="act-sec"><h4>Como este tempo foi conferido</h4><div class="card" style="padding:6px 16px">${how}</div></div>
     <div class="act-sec" style="display:flex;align-items:center;gap:12px"><div class="kst">${(kd || []).slice(0, 3).map(k => `<span class="av">${avIn(k.profiles?.name, k.profiles?.avatar_url)}</span>`).join('')}</div><span class="sub" style="flex:1;font-size:15px">${kn ? kn + (kn === 1 ? ' deu kudos' : ' deram kudos') : you ? 'Ainda sem kudos' : 'Seja o primeiro a dar kudos'}</span>
     <button class="small" data-com="r:${r.id}" style="height:44px">Comentar</button>${you ? '' : `<button class="small" data-kudo="${r.id}" aria-pressed="${mine}" style="height:44px;${mine ? 'color:var(--lime);border-color:var(--lime)' : ''}">${mine ? 'Kudos dado' : 'Dar kudos'}</button>`}</div>
     ${you && actStory ? '<button class="btn" id="act-story" style="margin-top:22px">Compartilhar nos Stories</button>' : ''}
     <div style="height:30px"></div>`;
+  { const ah = anaHtml(ev, r, C); if (ah && $('#act-ana')) $('#act-ana').innerHTML = `<div class="act-sec"><h4>Análise da corrida</h4>${plan.pro ? ah : `<div class="blurlock">${ah}</div><button class="prelock" data-pro="Veja a análise desta corrida">${LOCKI} Veja onde você perdeu tempo. Assine</button>`}</div>`; }
   sb.rpc('get_track', { rid: id }).then(({ data: tk }) => { const box = $('#act-map');
     if (!box || cur !== 'act' || !tk || !Array.isArray(tk.pts) || tk.pts.length < 2) return;
     box.innerHTML = `<div class="act-sec"><h4>Mapa</h4><div class="card mapw" id="act-mapc" style="height:260px;padding:0;overflow:hidden">${mapSvg({ name: 'da corrida', ref_points: tk.pts }, 'act')}</div><div class="sub" style="font-size:13px;margin-top:8px">${tk.mine ? (profile.share_map ? 'Você vê o trajeto inteiro. Os outros atletas não veem os primeiros e os últimos 200 m.' : 'Só você vê este mapa.') : 'A largada e a chegada ficam escondidas para proteger o atleta.'}</div></div>`;
@@ -2362,6 +2421,8 @@ document.addEventListener('click', async e => {
   if (el = q('[data-meetopen]')) { const m = (window._meets || []).find(x => x.id === el.dataset.meetopen); if (m) openSheet(`<div class="grab"></div><div class="meets" style="margin:6px 0 0">${meetHtml([m], window._meetPres || [])}</div><button class="ghost" data-close>Fechar</button>`); return; }
   if (el = q('[data-pro]')) { openPro(el.dataset.pro); return; }
   if (el = q('[data-prz]')) { openPrize(el.dataset.prz); return; }
+  if (q('[data-goal]')) { if (!plan.pro) openPro('Veja quantas posições você ganha'); else openGoal(); return; }
+  if (el = q('[data-cmp]')) { if (!plan.pro) openPro('Compare seus tempos com os de qualquer atleta'); else openCompare(el.dataset.cmp, el.dataset.dmn); return; }
   if (el = q('[data-duel]')) { if (!plan.pro) { openPro('Desafie um amigo'); return; } const nm = esc((el.dataset.dmn || 'Atleta').split(' ')[0]);
     openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Desafiar ${nm}</div><div class="sub" style="margin-top:4px">Escolha a prova. Depois que ${nm} aceitar, vale o melhor tempo validado de cada um nos 14 dias seguintes.</div><div class="list" style="margin-top:12px">${['5k', '10k', '21k'].map(c => `<button class="li" data-duelgo="${el.dataset.duel}:${c}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">${catOf(c).label}</span><span class="sub">›</span></button>`).join('')}</div><div class="err" id="duel-err" role="alert"></div><button class="ghost" data-close>Cancelar</button>`); return; }
   if (el = q('[data-duelgo]')) { const [op, c] = el.dataset.duelgo.split(':'); const { data, error } = await sb.rpc('create_duel', { p_opponent: op, p_category: c });
@@ -2375,7 +2436,7 @@ document.addEventListener('click', async e => {
     if (error) { err.textContent = 'Não foi possível criar: ' + error.message; return; } toast('Ranking premiado criado'); openPanel('admin', 'desafios'); return; }
   if (el = q('[data-przdel]')) { const { error } = await sb.from('prize_rankings').delete().eq('id', el.dataset.przdel); toast(error ? 'Não foi possível apagar' : 'Ranking apagado', !!error); openPanel('admin', 'desafios'); return; }
   if (q('#b-plan')) { if (plan.pro) { closeSheet(); toast('Você é assinante. Tudo liberado.'); } else openPro(); return; }
-  if (q('#b-wantpro')) { const { data: w } = await sb.rpc('want_pro'); await loadPlan(); closeSheet(); toast(plan.pro ? 'Plano Assinante ligado nesta demonstração' : 'Combinado. Avisaremos você quando a assinatura abrir.'); go(cur); return; }
+  if (q('#b-wantpro')) { const { data: w } = await sb.rpc('want_pro'); await loadPlan(); closeSheet(); toast(plan.pro ? 'Plano Assinante ligado nesta demonstração' : 'Combinado. Avisaremos você quando a assinatura abrir.'); if (cur === 'act' && lastAct) openAct(lastAct); else if (MAIN.includes(cur)) go(cur); return; }
   if (q('#b-grant')) { const em = $('#gp-email').value.trim(), d = parseInt($('#gp-days').value || '0', 10), err = $('#gp-err'); if (!em) { err.textContent = 'Informe o e-mail da conta.'; return; }
     const { data, error } = await sb.rpc('admin_grant_pro', { p_email: em, p_days: d }); if (error || data !== 'ok') { err.textContent = error ? error.message : data; return; } toast(d > 0 ? 'Plano liberado' : 'Cortesia removida'); openPanel('admin', 'assinantes'); return; }
   if (el = q('[data-affpay]')) { const { data: n, error } = await sb.rpc('admin_pay_commissions', { p_affiliate: el.dataset.affpay }); toast(error ? 'Não foi possível' : 'Comissão marcada como paga: ' + brl(n || 0), !!error); openPanel('admin', 'afiliados'); return; }
