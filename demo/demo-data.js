@@ -168,9 +168,12 @@
     if (fn === 'challenge_progress') { const c = challenges.find(x => x.id === args?.cid); if (!c) return { data: 0 }; if (c.kind === 'km') return { data: 31.4 }; const b = views.leaderboard().find(r => r.user_id === ME && r.category === c.category); return { data: b ? b.time_s : 0 }; }
     if (fn === 'log_my_numbers') return { data: null, error: null };
     if (fn === 'ref_click' || fn === 'claim_ref') return { data: false, error: null };
+    if (fn === 'my_plan') return { data: { pro: !!window.__demoPro, status: window.__demoPro ? 'active' : null, source: 'site', until: window.__demoPro ? iso(now + 30 * D) : null, interest: false }, error: null };
+    if (fn === 'want_pro') { window.__demoPro = true; return { data: true, error: null }; }
+    if (fn === 'admin_subscribers') return { data: { active: 41, paying: 34, interest: 58, revenue30_cents: 44166, list: profiles.slice(1, 7).map((u, i) => ({ name: u.name, email: u.name.split(' ')[0].toLowerCase() + '@email.com', status: 'active', source: ['site', 'apple', 'google', 'cortesia'][i % 4], until: iso(now + (5 + i * 4) * D) })) }, error: null };
     if (fn === 'admin_invites') return { data: [{ token: '3f2a9c1e-7b4d-4e2a-9c1e-5d6f7a8b9c0d', name: 'Ana Corredora', pct: 20, expires_at: iso(now + 12 * D) }], error: null };
     if (fn === 'invite_info') return { data: { valid: true, name: 'Lucas Andrade', pct: 20 }, error: null };
-    if (fn === 'affiliate_stats') return { data: [{ id: 'af1', code: 'lucascorre', name: 'Lucas Andrade', active: true, pct: 20, clicks: 214, signups: 37, last30: 21, actives: 19, mine: true, linked: true, created_at: iso(now - 40 * D),
+    if (fn === 'affiliate_stats') return { data: [{ id: 'af1', code: 'lucascorre', name: 'Lucas Andrade', active: true, pct: 20, paying: 12, earned_cents: 9353, pending_cents: 3118, clicks: 214, signups: 37, last30: 21, actives: 19, mine: true, linked: true, created_at: iso(now - 40 * D),
       recent: profiles.slice(3, 11).map((u, i) => ({ name: u.name.split(' ')[0], city: u.city, at: iso(now - (i * 2 + 1) * D), active: i % 3 !== 1 })) }], error: null };
     if (fn === 'dm_unread') return { data: dm_messages.filter(m => m.recipient === ME && !m.read_at).length, error: null };
     if (fn === 'dm_thread') { dm_messages.forEach(m => { if (m.sender === args.peer && m.recipient === ME) m.read_at = m.read_at || iso(Date.now()); }); return { data: dm_messages.filter(m => (m.sender === args.peer && m.recipient === ME) || (m.sender === ME && m.recipient === args.peer)).sort((a, b) => a.created_at < b.created_at ? -1 : 1).map(m => ({ id: m.id, sender: m.sender, body: m.body, created_at: m.created_at })), error: null }; }
