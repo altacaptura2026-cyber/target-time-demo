@@ -85,7 +85,7 @@
   const best = (rows, key) => { const m = new Map(); rows.forEach(r => { const k = key(r); if (!m.has(k) || m.get(k).time_s > r.time_s) m.set(k, r); }); return [...m.values()]; };
   const bx = id => boxes.find(b => b.id === id);
   const views = {
-    leaderboard: () => best(results.filter(r => r.status === 'aprovado' && r.level !== 'pessoal'), r => r.user_id + r.category).map(r => { const p = P(r.user_id); return { result_id: r.id, user_id: r.user_id, category: r.category, time_s: r.time_s, level: r.level, source: r.source, event: r.event, created_at: r.created_at, name: p.name, city: p.city, box_id: p.box_id, box_name: bx(p.box_id)?.name || null, sex: p.sex, avatar_url: p.avatar_url }; }),
+    leaderboard: () => best(results.filter(r => r.status === 'aprovado' && r.level !== 'pessoal'), r => r.user_id + r.category).map(r => { const p = P(r.user_id); return { age_group: ['sub30','30a39','40a49','50mais'][(parseInt(r.user_id.replace(/\D/g, '') || '1', 10)) % 4], result_id: r.id, user_id: r.user_id, category: r.category, time_s: r.time_s, level: r.level, source: r.source, event: r.event, created_at: r.created_at, name: p.name, city: p.city, box_id: p.box_id, box_name: bx(p.box_id)?.name || null, sex: p.sex, avatar_url: p.avatar_url }; }),
     route_leaderboard: () => best(route_results, r => r.route_id + r.user_id),
     league_month: () => boxes.map(b => { const ids = profiles.filter(p => p.box_id === b.id).map(p => p.id); return { box_id: b.id, name: b.name, city: b.city, partner: b.partner, points: results.filter(r => ids.includes(r.user_id)).length * 10 + route_results.filter(r => ids.includes(r.user_id)).length * 5, athletes: ids.length }; })
   };
@@ -178,6 +178,8 @@
     if (fn === 'create_duel' || fn === 'answer_duel') return { data: 'ok', error: null };
     if (fn === 'cancel_duel') return { data: null, error: null };
     if (fn === 'pro_ids') return { data: (args.p_ids || []).filter(i => (i === ME && window.__demoPro) || (i !== ME && parseInt(i.replace(/\D/g, '') || '0', 10) % 3 !== 0)), error: null };
+    if (fn === 'my_birth_year') return { data: 1994, error: null };
+    if (fn === 'set_birth_year') return { data: null, error: null };
     if (fn === 'my_plan') return { data: { pro: !!window.__demoPro, status: window.__demoPro ? 'active' : null, source: 'site', until: window.__demoPro ? iso(now + 30 * D) : null, interest: false }, error: null };
     if (fn === 'want_pro') { window.__demoPro = true; return { data: true, error: null }; }
     if (fn === 'admin_subscribers') return { data: { active: 41, paying: 34, interest: 58, revenue30_cents: 44166, list: profiles.slice(1, 7).map((u, i) => ({ name: u.name, email: u.name.split(' ')[0].toLowerCase() + '@email.com', status: 'active', source: ['site', 'apple', 'google', 'cortesia'][i % 4], until: iso(now + (5 + i * 4) * D) })) }, error: null };

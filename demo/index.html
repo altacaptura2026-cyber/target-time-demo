@@ -955,7 +955,7 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
   <div class="tabs bleed" role="group" aria-label="Seção" style="margin-top:20px"><button data-ptab="prog" aria-pressed="true">Progresso</button><button data-ptab="ativ" aria-pressed="false">Atividades</button></div>
   <div id="pt-prog" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">
     <div class="card" style="padding:18px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h3">Seus números</div><span class="sub" id="nums-n" style="font-size:13px"></span></div><div class="sub" style="font-size:13px;margin-top:2px">Sua posição em cada prova é o número que você veste.</div><div class="nums" id="p-nums"></div></div>
-    <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Este mês</span><span class="sub" style="font-size:14px">Corrida</span></div><div class="sr" id="p-month"><div><span>Distância</span><b>–</b></div><div><span>Corridas</span><b>–</b></div><div><span>Tempo</span><b>–</b></div></div><div class="sub" style="font-size:13px;margin-top:18px">Últimas 12 semanas</div><div id="p-chart"></div></div>
+    <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Este mês</span><button class="lnk" data-report="1">Relatório do mês</button></div><div class="sr" id="p-month"><div><span>Distância</span><b>–</b></div><div><span>Corridas</span><b>–</b></div><div><span>Tempo</span><b>–</b></div></div><div class="sub" style="font-size:13px;margin-top:18px">Últimas 12 semanas</div><div id="p-chart"></div></div>
     <div class="card" style="padding:18px 18px 8px"><div class="secrow" style="padding-bottom:10px"><span class="h3" style="font-size:20px">Previsões de desempenho</span><button class="lnk" data-tog="p-pred" data-needpro="Veja sua previsão para a próxima prova" aria-expanded="false">Ver</button></div><div id="p-pred" hidden></div></div>
     <div class="card" style="padding:18px 18px 8px"><div class="h3" style="font-size:20px">Melhores marcas</div><div id="p-best" style="margin-top:6px"></div></div>
     <div class="card" style="padding:18px"><div class="secrow"><span class="h3" style="font-size:20px">Coleção de troféus</span><span class="sub" id="tro-n" style="font-size:14px"></span></div><div class="tgrid clip" id="p-tro"></div><button class="lnk" data-togc="p-tro" aria-expanded="false" style="margin-top:12px">Ver todos</button></div>
@@ -1034,9 +1034,9 @@ const PMK = '<svg class="pmk" width="13" height="13" viewBox="0 0 24 24" aria-la
 let proSet = new Set();
 async function loadPros(ids){ const need = [...new Set(ids)].filter(Boolean); if (!need.length) return; const { data } = await sb.rpc('pro_ids', { p_ids: need }); (data || []).forEach(i => proSet.add(i)); }
 const proTag = `<span class="protag">${LOCKI} Assinante</span>`;
-async function loadPlan(){ if (!me) return; const { data } = await sb.rpc('my_plan'); plan = data || { pro: false }; document.documentElement.classList.toggle('is-pro', !!plan.pro); }
+async function loadPlan(){ if (!me) return; sb.rpc('my_birth_year').then(({ data: y }) => { myBY = y || null; }, () => {}); const { data } = await sb.rpc('my_plan'); plan = data || { pro: false }; document.documentElement.classList.toggle('is-pro', !!plan.pro); }
 function openPro(why){
-  const B = [['Ranking premiado', 'Dispute os rankings com prêmio.'], ['Simulador de meta', 'Veja quantas posições você ganha se baixar o seu tempo.'], ['Análise de cada corrida', 'Onde você perdeu tempo, ritmo por trecho e quanto ainda tem no tanque.'], ['Comparar com qualquer atleta', 'Seus tempos lado a lado com os de um rival.'], ['Previsões e evolução', 'Tempo previsto para a próxima prova e histórico de números.'], ['Ranking do Brasil e filtros', 'Compare-se por gênero, equipe e com o país inteiro.'], ['Desafios, liga e duelos', 'Entre nos desafios, pontue pela equipe e desafie amigos.']];
+  const B = [['Ranking premiado', 'Dispute os rankings com prêmio.'], ['Simulador de meta', 'Veja quantas posições você ganha se baixar o seu tempo.'], ['Análise de cada corrida', 'Onde você perdeu tempo, ritmo por trecho e quanto ainda tem no tanque.'], ['Comparar com qualquer atleta', 'Seus tempos lado a lado com os de um rival.'], ['Alerta de rival', 'Aviso na hora em que alguém passa o seu tempo na sua cidade.'], ['Previsões e relatório do mês', 'Tempo previsto para a próxima prova, evolução e resumo mensal para compartilhar.'], ['Ranking do Brasil e por idade', 'Filtre por faixa etária, gênero, equipe ou veja o país inteiro.'], ['Artes exclusivas para Stories', 'Um modelo só de assinante para postar seus tempos.'], ['Desafios, liga e duelos', 'Entre nos desafios, pontue pela equipe e desafie amigos.']];
   openSheet(`<div class="grab"></div><div class="prohead"><span class="protag">${LOCKI} Assinante</span><div class="disp" style="font-size:30px;margin-top:10px">${why ? esc(why) : 'Corra para valer'}</div><div class="proprice"><b>${PRICE}</b><span>por mês</span></div></div>
     <div class="list" style="margin-top:14px">${B.map(([t, d]) => `<div class="li" style="align-items:flex-start"><span class="prock"></span><span style="flex:1"><b style="font-weight:700">${t}</b><span class="sub" style="display:block;font-size:13px;margin-top:1px">${d}</span></span></div>`).join('')}</div>
     <div class="sub" style="font-size:13px;margin-top:12px">Enviar corrida, ranking da sua cidade, feed e mensagens continuam grátis.</div>
@@ -1080,7 +1080,7 @@ const lvBadge = l => `<span class="lv ${l}">${l === 'pendente' ? '●' : check}$
 const srcLabel = r => r.source === 'gps' ? 'GPS do relógio' : r.source === 'chip' ? 'Chip · ' + (r.event || 'prova oficial') : r.source === 'coach' ? 'Coach do box' : r.source === 'video' ? 'Vídeo revisado' : 'Lançado pelo atleta';
 
 let me = null, profile = null, boxes = [], coachOf = [], cur = 'auth', authMode = 'login';
-let cat = '5k', scope = 'city', view = 'feed', sendMode = 'run', sexf = 'all';
+let cat = '5k', scope = 'city', view = 'feed', sendMode = 'run', sexf = 'all', agef = 'all', myBY = null;
 
 /* ---------- interface ---------- */
 function toast(msg, bad){ const t = $('#toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 3200); }
@@ -1104,6 +1104,7 @@ function go(id){
   const sc = $('#s-' + id); if (sc) sc.scrollTop = 0;
 }
 let hubLast = 'rank';
+const AGES = { all: 'Todas as idades', sub30: 'Até 29 anos', '30a39': '30 a 39', '40a49': '40 a 49', '50mais': '50 ou mais' };
 async function markPros(root){ const sl = [...(root || document).querySelectorAll('.pmk-slot:empty')]; if (!sl.length) return; await loadPros(sl.map(e => e.dataset.pm).filter(i => !proSet.has(i))); sl.forEach(e => { if (proSet.has(e.dataset.pm)) e.innerHTML = PMK; }); }
 function navCur(){ const k = cur === 'rank' ? (view === 'rank' ? 'comp' : 'rank') : (cur === 'routes' || cur === 'chal') ? 'comp' : cur;
   ['rank','comp','send','chat','prof'].forEach(n => { const b = $('#n-' + n); if (!b) return; if (n === k) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
@@ -1189,6 +1190,7 @@ function profileForm(host){
     <div class="field"><label class="lbl" for="o-box">Equipe (box, assessoria ou academia)</label><select id="o-box"><option value="">Treino por conta própria</option>${boxes.map(b => `<option value="${b.id}" ${b.id === profile?.box_id ? 'selected' : ''}>${esc(b.name)}${b.partner ? ' · parceira' : ''}</option>`).join('')}<option value="new">+ Minha equipe não está na lista</option></select></div>
     <div class="field" id="fld-newbox" hidden><label class="lbl" for="o-newbox">Nome da sua equipe</label><input id="o-newbox" maxlength="60"></div>
     <div class="err" id="onb-err" role="alert"></div>
+    ${profile ? `<div class="field"><label class="lbl" for="o-by">Ano de nascimento (opcional, para o ranking por idade)</label><input id="o-by" type="number" inputmode="numeric" min="1920" max="2016" placeholder="1990" value="${myBY || ''}"><div class="sub" style="font-size:12px;margin-top:4px">Ninguém vê o ano; o ranking mostra só a sua faixa etária.</div></div>` : ''}
     <button class="btn" style="margin-top:10px">${profile ? 'Salvar' : 'Salvar e entrar'}</button></form>`;
 }
 document.addEventListener('change', async e => {
@@ -1218,6 +1220,7 @@ document.addEventListener('submit', async e => {
     const row = { name, city, box_id: box || null, ...(avatar_url ? { avatar_url } : {}), ...(profile ? {} : { sports: ob.sports, sex: ob.sex, goals: ob.goals, level: ob.level, terms_accepted_at: new Date().toISOString() }) }, had = !!profile;
     const { error } = had ? await sb.from('profiles').update(row).eq('id', me.id) : await sb.from('profiles').insert({ id: me.id, ...row });
     if (error) throw error;
+    if (had && $('#o-by')) { const y = parseInt($('#o-by').value, 10) || null; if (y !== myBY) { const { error: be } = await sb.rpc('set_birth_year', { p_year: y }); if (be) { err.textContent = 'Ano de nascimento inválido.'; return; } myBY = y; } }
     if (!had) { ob.city = city; ob.name = name; obGo(ob.i + 1); return; }
     closeSheet(); await loadMe(); toast('Perfil salvo');
   } catch (er) { err.textContent = 'Não foi possível salvar: ' + er.message; }
@@ -1338,7 +1341,7 @@ document.addEventListener('click', async e => {
 
 /* ---------- ranking ---------- */
 async function drawRank(){
-  if (!plan.pro && (scope !== 'city' || sexf !== 'all')) { scope = 'city'; sexf = 'all'; }
+  if (!plan.pro && (scope !== 'city' || sexf !== 'all' || agef !== 'all')) { scope = 'city'; sexf = 'all'; agef = 'all'; }
   navCur();
   if (view === 'routes') view = 'rank';
   $('#v-rank').style.display = view === 'rank' ? 'flex' : 'none'; $('#v-feed').style.display = view === 'feed' ? 'flex' : 'none';
@@ -1347,7 +1350,7 @@ async function drawRank(){
   $('#cats').innerHTML = CATS.filter(c => !c.soon).map(c => `<button class="chip" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.label}${c.soon ? ' <span style="font-size:10px;opacity:.7;font-weight:700">EM BREVE</span>' : ''}</button>`).join('');
   const myBox = boxes.find(b => b.id === profile?.box_id);
   const scL = { city: profile?.city || 'Minha cidade', all: 'Brasil', box: 'Minha equipe' }, sxL = { all: 'Geral', homem: 'Masculino', mulher: 'Feminino' };
-  $('#b-filt').innerHTML = `${esc(scL[scope])} · ${sxL[sexf]} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+  $('#b-filt').innerHTML = `${esc(scL[scope])} · ${sxL[sexf]}${agef !== 'all' ? ' · ' + AGES[agef] : ''} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
   const C = catOf(cat);
   if (C.soon) {
     const hx = C.id === 'hyrox';
@@ -1359,6 +1362,7 @@ async function drawRank(){
   let q = sb.from('leaderboard').select('*').eq('category', cat).order('time_s', { ascending: true }).limit(100);
   if (scope === 'city') q = q.eq('city', profile.city); else if (scope === 'box') q = q.eq('box_id', myBox.id);
   if (sexf !== 'all') q = q.eq('sex', sexf);
+  if (agef !== 'all') q = q.eq('age_group', agef);
   const { data: rows, error } = await q;
   if (cur !== 'rank' || view !== 'rank') return;
   if (error) { $('#list').innerHTML = `<div class="card empty">Não foi possível carregar o ranking. ${esc(error.message)}</div>`; return; }
@@ -1574,6 +1578,44 @@ function anaHtml(ev, r, C){
   const half = Math.abs(a2 - a1) < 2 ? ['Metades iguais', 'Você correu a segunda metade no mesmo ritmo da primeira.'] : a2 < a1 ? ['Final mais forte', `Segunda metade ${pk(a1 - a2)} mais rápida por km. É o jeito ideal de correr.`] : ['Perdeu ritmo no fim', `Segunda metade ${pk(a2 - a1)} mais lenta por km.`];
   const row = (t, d, v) => `<div class="anar"><div style="flex:1;min-width:0"><b>${t}</b><span>${d}</span></div>${v ? `<em>${v}</em>` : ''}</div>`;
   return `<div class="card" style="padding:6px 16px">${row(cons[0], cons[1], Math.round(sd * 100) + '%')}${row(half[0], half[1])}${row('Seu melhor km', `Km ${fi + 1}, ${pk(avg - sp[fi])} abaixo da sua média.`, pk(sp[fi]) + '/km')}${row('Onde você perdeu tempo', `Km ${si + 1}, ${pk(sp[si] - avg)} acima da sua média.`, pk(sp[si]) + '/km')}${gain > 3 ? row('Quanto ainda tem no tanque', `Seus ${Math.min(3, n)} melhores km saíram a ${pk(best3)}/km. Mantendo esse ritmo nos ${String(km).replace('.', ',')} km, o tempo seria ${fmt(pot)}.`, '−' + pk(gain)) : ''}</div>`;
+}
+async function openReport(){
+  const now = new Date(), m0 = new Date(now.getFullYear(), now.getMonth(), 1), mname = now.toLocaleDateString('pt-BR', { month: 'long' }), M = mname[0].toUpperCase() + mname.slice(1);
+  openSheet(`<div class="grab"></div><span class="protag">Relatório do mês</span><div class="disp" style="font-size:28px;margin-top:10px">${M} de ${now.getFullYear()}</div><div id="rep-b" style="margin-top:12px">${spinner}</div><button class="ghost" data-close>Fechar</button>`);
+  const [{ data: all }, { data: hist }] = await Promise.all([
+    sb.from('results').select('id, category, time_s, created_at, distance_m, evidence, source, level').eq('user_id', me.id).eq('status', 'aprovado'),
+    sb.from('number_history').select('category, pos, created_at').eq('user_id', me.id).gte('created_at', m0.toISOString()).order('created_at')]);
+  const A = all || [], ids = A.filter(r => new Date(r.created_at) >= m0).map(r => r.id); let kud = 0;
+  if (ids.length) { const { count } = await sb.from('kudos').select('user_id', { count: 'exact', head: true }).in('result_id', ids); kud = count || 0; }
+  const box = $('#rep-b'); if (!box) return;
+  const runs = new Map(); A.filter(r => r.source === 'gps').forEach(r => { const k = r.evidence?.hash || r.id, at = new Date(r.evidence?.start || r.created_at); if (at >= m0 && !runs.has(k)) runs.set(k, { km: (r.distance_m || 0) / 1000, dur: r.evidence?.duration_s || 0 }); });
+  const R = [...runs.values()], km = R.reduce((a, x) => a + x.km, 0), dur = R.reduce((a, x) => a + x.dur, 0);
+  const prs = ['5k', '10k', '21k'].map(c => { const L = A.filter(r => r.category === c && r.level !== 'pessoal').sort((a, b) => a.time_s - b.time_s); if (!L.length || new Date(L[0].created_at) < m0) return null; const prev = L.find(r => new Date(r.created_at) < m0); return { c, t: L[0].time_s, gain: prev ? prev.time_s - L[0].time_s : 0 }; }).filter(Boolean);
+  const by = {}; (hist || []).forEach(h => { (by[h.category] = by[h.category] || []).push(h.pos); }); const gained = Object.values(by).reduce((a, v) => a + Math.max(0, v[0] - v[v.length - 1]), 0);
+  const rep = { M, year: now.getFullYear(), km, runs: R.length, dur, prs, gained, kud }; window._rep = rep;
+  box.innerHTML = R.length || prs.length ? `<div class="tiles"><div class="tile"><b>${km.toFixed(1).replace('.', ',')}</b><span>km corridos</span></div><div class="tile"><b>${R.length}</b><span>${R.length === 1 ? 'corrida' : 'corridas'}</span></div><div class="tile"><b style="font-size:22px">${Math.floor(dur / 3600)}h ${Math.round(dur % 3600 / 60)}m</b><span>correndo</span></div></div>
+    <div class="card" style="padding:6px 16px;margin-top:12px">${prs.length ? prs.map(x => `<div class="anar"><div style="flex:1"><b>Recorde no ${catOf(x.c).short.replace('Meia', '21K')}</b><span>${x.gain > 0 ? pk(x.gain) + ' a menos que o anterior' : 'Primeiro tempo validado nessa prova'}</span></div><em>${fmt(x.t)}</em></div>`).join('') : `<div class="anar"><div style="flex:1"><b>Nenhum recorde neste mês</b><span>Ainda dá tempo de bater o seu melhor.</span></div></div>`}
+      <div class="anar"><div style="flex:1"><b>Posições ganhas no ranking</b><span>Somando todas as provas, na sua cidade.</span></div><em>${gained ? '+' + gained : '0'}</em></div>
+      <div class="anar"><div style="flex:1"><b>Curtidas nas suas corridas</b><span>De outros atletas, neste mês.</span></div><em>${kud}</em></div></div>
+    <button class="btn" id="b-repshare" style="margin-top:14px">Compartilhar relatório</button>` : '<div class="card empty">Nenhuma corrida validada neste mês ainda. Envie uma e o relatório aparece aqui.</div>';
+}
+async function shareReport(){ const r = window._rep; if (!r) return;
+  try { await Promise.all(["900 100px 'Big Shoulders Display'", "700 40px 'JetBrains Mono'", '600 40px Inter'].map(f => document.fonts.load(f))); } catch (_) {}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), L = '#D4F542', BS = "'Big Shoulders Display', Impact, sans-serif", MO = "'JetBrains Mono', monospace";
+  x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+  const sg = x.createLinearGradient(0, 0, 820, 0); sg.addColorStop(0, 'rgba(212,245,66,0)'); sg.addColorStop(1, L); x.fillStyle = sg; x.beginPath(); x.roundRect(-40, 300, 860, 56, [0, 28, 28, 0]); x.fill(); x.fillStyle = '#fff'; x.fillRect(820, 250, 6, 1420);
+  x.font = `900 64px ${BS}`; x.fillStyle = '#fff'; x.fillText('TARGET', 80, 170); const w1 = x.measureText('TARGET').width; x.fillStyle = L; x.fillText('|', 84 + w1, 166); x.fillStyle = '#fff'; x.fillText('TIME', 104 + w1, 170);
+  x.font = `700 34px ${MO}`; x.fillStyle = L; x.fillText('MEU MÊS · ' + r.year, 80, 500);
+  x.font = `900 200px ${BS}`; x.fillStyle = '#fff'; x.fillText(r.M.toUpperCase(), 76, 680);
+  const stat = (y, v, l) => { x.font = `900 190px ${BS}`; x.fillStyle = '#F6F4EE'; x.fillText(v, 76, y); x.font = '600 40px Inter, sans-serif'; x.fillStyle = '#8B949E'; x.fillText(l, 84, y + 62); };
+  stat(930, r.km.toFixed(1).replace('.', ','), 'km corridos'); stat(1230, String(r.runs), r.runs === 1 ? 'corrida validada' : 'corridas validadas');
+  let y = 1440; x.font = `700 44px ${MO}`;
+  r.prs.slice(0, 2).forEach(p => { x.fillStyle = L; x.fillText('RECORDE ' + catOf(p.c).short.replace('Meia', '21K').toUpperCase() + '  ' + fmt(p.t), 80, y); y += 70; });
+  if (r.gained) { x.fillStyle = '#fff'; x.fillText('+' + r.gained + ' POSIÇÕES NO RANKING', 80, y); y += 70; }
+  x.font = '600 38px Inter, sans-serif'; x.fillStyle = '#fff'; x.fillText(profile.name || '', 80, 1760); x.fillStyle = '#8B949E'; x.fillText('targettime.altatour.online', 80, 1816);
+  const blob = await new Promise(k => c.toBlob(k, 'image/jpeg', .92)), file = new File([blob], 'target-time-' + r.M.toLowerCase() + '.jpg', { type: 'image/jpeg' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: 'Meu mês no Target Time' }); return; } } catch (_) { return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast('Imagem salva. Poste nos seus Stories.');
 }
 async function openGoal(){
   const C = catOf(cat), city = profile.city;
@@ -2037,13 +2079,13 @@ async function openStory(spec, extra = {}){
   const badge = kind === 'route' ? (+pos === 1 ? 'Rei do percurso' : 'GPS verificado') : (lvl === 'oficial' ? 'Tempo oficial' : extra?.gps ? 'Validado pelo GPS' : 'Tempo validado');
   const city = extra?.city || profile.city || '';
   openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Postar nos Stories</div><div class="sub" style="margin-bottom:14px">Arte no tamanho do Instagram (1080×1920).</div>
-    <div class="seg" id="st-mode" role="tablist" style="margin-bottom:14px"><button aria-pressed="true" data-stm="dark">Fundo preto</button><button aria-pressed="false" data-stm="photo">Sobre sua foto</button></div>
+    <div class="seg" id="st-mode" role="tablist" style="margin-bottom:14px"><button aria-pressed="true" data-stm="dark">Fundo preto</button><button aria-pressed="false" data-stm="photo">Sobre sua foto</button><button aria-pressed="false" data-stm="pro">${plan.pro ? '' : LOCKI + ' '}Assinante</button></div>
     <input type="file" id="st-photo" accept="image/*" hidden>
     <div id="st-prev" style="min-height:300px;display:flex;align-items:center;justify-content:center">${spinner}</div><div id="st-act"></div>`);
   try { await Promise.all(["900 100px 'Big Shoulders Display'","700 40px 'JetBrains Mono'","500 40px 'JetBrains Mono'",'500 40px Inter','700 40px Inter','800 40px Inter'].map(f => document.fonts.load(f))); } catch(_) {}
   let av = null; if (profile.avatar_url) { try { av = new Image(); av.crossOrigin = 'anonymous'; av.src = profile.avatar_url; await av.decode(); } catch(_) { av = null; } }
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  const L = '#D4F542';
+  const L = '#D4F542'; let stTheme = 'dark';
   const ring = (cx, cy, r, w, frac, col, rot = -Math.PI / 2) => { x.beginPath(); x.arc(cx, cy, r, rot, rot + Math.PI * 2 * frac); x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.stroke(); };
   const mark = (ox, oy, k) => { x.save(); x.translate(ox, oy); x.scale(k, k); ring(256, 272, 97, 26, .861, L, 272 * Math.PI / 180);
     x.fillStyle = L; x.beginPath(); x.roundRect(216, 112, 80, 30, 15); x.fill(); x.beginPath(); x.roundRect(245, 136, 22, 34, 4); x.fill();
@@ -2058,6 +2100,9 @@ async function openStory(spec, extra = {}){
       const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,.6)'); g.addColorStop(.25, 'rgba(0,0,0,.05)'); g.addColorStop(.5, 'rgba(0,0,0,.2)'); g.addColorStop(1, 'rgba(0,0,0,.92)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     } else {
       x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+      if (stTheme === 'pro') { const g2 = x.createLinearGradient(0, 0, W, H); g2.addColorStop(0, '#222B05'); g2.addColorStop(.5, '#050600'); g2.addColorStop(1, '#161C06'); x.fillStyle = g2; x.fillRect(0, 0, W, H);
+        x.save(); x.globalAlpha = .06; x.fillStyle = L; for (let i = -4; i < 14; i++) { x.beginPath(); x.moveTo(i * 190, 0); x.lineTo(i * 190 + 80, 0); x.lineTo(i * 190 + 80 - 560, H); x.lineTo(i * 190 - 560, H); x.fill(); } x.restore();
+        x.strokeStyle = L; x.lineWidth = 8; x.strokeRect(26, 26, W - 52, H - 52); }
       // rastro e linha de chegada
       const lx = 800, sy = 300;
       const sg = x.createLinearGradient(0, 0, lx, 0); sg.addColorStop(0, 'rgba(212,245,66,0)'); sg.addColorStop(1, 'rgba(212,245,66,.95)');
@@ -2109,7 +2154,7 @@ async function openStory(spec, extra = {}){
   draw(null);
   let photo = null;
   $('#st-mode').onclick = e => { const b = e.target.closest('[data-stm]'); if (!b) return;
-    if (b.dataset.stm === 'photo') { if (photo) { setMode('photo'); draw(photo); } else $('#st-photo').click(); } else { setMode('dark'); draw(null); } };
+    if (b.dataset.stm === 'photo') { if (photo) { setMode('photo'); draw(photo); } else $('#st-photo').click(); } else if (b.dataset.stm === 'pro') { if (!plan.pro) { openPro('Artes exclusivas para os seus Stories'); return; } stTheme = 'pro'; setMode('pro'); draw(null); } else { stTheme = 'dark'; setMode('dark'); draw(null); } };
   const setMode = m => $$('#st-mode [data-stm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.stm === m));
   $('#st-photo').onchange = async e => { const f = e.target.files[0]; if (!f) return; const im = new Image(); im.src = URL.createObjectURL(f); try { await im.decode(); photo = im; setMode('photo'); draw(photo); } catch(_) { toast('Não consegui abrir essa foto', true); } };
 }
@@ -2317,6 +2362,7 @@ document.addEventListener('click', async e => {
   if (el = q('[data-go]')) { closeSheet(); go(el.dataset.go); return; }
   if (el = q('[data-view]')) { view = el.dataset.view; drawRank(); return; }
   if (el = q('[data-sx]')) { sexf = el.dataset.sx; closeSheet(); drawRank(); return; }
+  if (el = q('[data-ag]')) { agef = el.dataset.ag; closeSheet(); if (agef !== 'all' && !myBY) toast('Informe seu ano de nascimento em Editar perfil para aparecer na sua faixa.'); drawRank(); return; }
   if (el = q('[data-cat]')) { cat = el.dataset.cat; drawRank(); return; }
   if (el = q('[data-sc]')) { scope = el.dataset.sc; closeSheet(); drawRank(); return; }
   if (el = q('[data-gocat]')) { cat = el.dataset.gocat; scope = 'city'; view = 'rank'; closeSheet(); go('rank'); return; }
@@ -2412,8 +2458,8 @@ document.addEventListener('click', async e => {
   if (el = q('[data-delmeet]')) { const { error } = await sb.from('meetups').delete().eq('id', el.dataset.delmeet); toast(error ? 'Não foi possível apagar' : 'Treino apagado', !!error); openPanel('admin', 'percursos'); return; }
   if (el = q('[data-nav]')) { closeSheet(); if (el.dataset.nav === 'feed') { view = 'feed'; go('rank'); } else if (hubLast === 'rank') { view = 'rank'; go('rank'); } else go(hubLast); return; }
   if (el = q('[data-hub]')) { const h = el.dataset.hub; hubLast = h; if (h === 'rank') { view = 'rank'; go('rank'); } else go(h); return; }
-  if (q('#b-filt')) { const row = (attr, v, l, on) => { const lock = !plan.pro && !((attr === 'sc' && v === 'city') || (attr === 'sx' && v === 'all')); return `<button class="li" ${lock ? 'data-pro="Veja o ranking completo"' : `data-${attr}="${v}"`} aria-pressed="${on}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">${esc(l)}</span>${lock ? proTag : on ? '<span class="lime" style="font-weight:800">✓</span>' : ''}</button>`; };
-    openSheet(`<div class="grab"></div><div class="disp" style="font-size:22px">Ver ranking de</div><div class="grp" style="margin-top:6px"><h4>Onde</h4><div class="list">${[['city', profile?.city || 'Minha cidade'], ['all', 'Brasil'], ['box', 'Minha equipe']].map(([v, l]) => row('sc', v, l, v === scope)).join('')}</div></div><div class="grp"><h4>Quem</h4><div class="list">${[['all', 'Geral'], ['homem', 'Masculino'], ['mulher', 'Feminino']].map(([v, l]) => row('sx', v, l, v === sexf)).join('')}</div></div><button class="ghost" data-close>Fechar</button>`); return; }
+  if (q('#b-filt')) { const row = (attr, v, l, on) => { const lock = !plan.pro && !((attr === 'sc' && v === 'city') || ((attr === 'sx' || attr === 'ag') && v === 'all')); return `<button class="li" ${lock ? 'data-pro="Veja o ranking completo"' : `data-${attr}="${v}"`} aria-pressed="${on}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">${esc(l)}</span>${lock ? proTag : on ? '<span class="lime" style="font-weight:800">✓</span>' : ''}</button>`; };
+    openSheet(`<div class="grab"></div><div class="disp" style="font-size:22px">Ver ranking de</div><div class="grp" style="margin-top:6px"><h4>Onde</h4><div class="list">${[['city', profile?.city || 'Minha cidade'], ['all', 'Brasil'], ['box', 'Minha equipe']].map(([v, l]) => row('sc', v, l, v === scope)).join('')}</div></div><div class="grp"><h4>Quem</h4><div class="list">${[['all', 'Geral'], ['homem', 'Masculino'], ['mulher', 'Feminino']].map(([v, l]) => row('sx', v, l, v === sexf)).join('')}</div></div><div class="grp"><h4>Idade</h4><div class="list">${Object.entries(AGES).map(([v, l]) => row('ag', v, l, v === agef)).join('')}</div></div><button class="ghost" data-close>Fechar</button>`); return; }
   if (q('#b-rmore')) { openSheet(`<div class="grab"></div><div class="list">${myStory ? `<button class="li" data-story="${myStory}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Compartilhar minha posição nos Stories</span></button>` : ''}<button class="li" data-rv="${rview === 'pista' ? 'chegada' : 'pista'}" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">${rview === 'pista' ? 'Ver como linha de chegada' : 'Ver como pista'}</span></button><button class="li" id="b-trust" style="width:100%;text-align:left"><span style="flex:1;font-weight:600">Como validamos os tempos?</span></button></div><button class="ghost" data-close>Fechar</button>`); return; }
   if (el = q('[data-cmore]')) { openSheet(`<div class="grab"></div><div class="list"><button class="li" data-leave="${el.dataset.cmore}" style="width:100%;text-align:left;color:#FF8A8A"><span style="flex:1;font-weight:600">Sair do desafio</span></button></div><button class="ghost" data-close>Cancelar</button>`); return; }
   if (el = q('[data-tog]')) { if (el.dataset.needpro && !plan.pro) { openPro(el.dataset.needpro); return; } const t = $('#' + el.dataset.tog), open = t.hidden; t.hidden = !open; el.textContent = open ? 'Ocultar' : 'Ver'; el.setAttribute('aria-expanded', open); return; }
@@ -2421,6 +2467,8 @@ document.addEventListener('click', async e => {
   if (el = q('[data-meetopen]')) { const m = (window._meets || []).find(x => x.id === el.dataset.meetopen); if (m) openSheet(`<div class="grab"></div><div class="meets" style="margin:6px 0 0">${meetHtml([m], window._meetPres || [])}</div><button class="ghost" data-close>Fechar</button>`); return; }
   if (el = q('[data-pro]')) { openPro(el.dataset.pro); return; }
   if (el = q('[data-prz]')) { openPrize(el.dataset.prz); return; }
+  if (q('[data-report]')) { if (!plan.pro) openPro('Receba o relatório do seu mês'); else openReport(); return; }
+  if (q('#b-repshare')) { shareReport(); return; }
   if (q('[data-goal]')) { if (!plan.pro) openPro('Veja quantas posições você ganha'); else openGoal(); return; }
   if (el = q('[data-cmp]')) { if (!plan.pro) openPro('Compare seus tempos com os de qualquer atleta'); else openCompare(el.dataset.cmp, el.dataset.dmn); return; }
   if (el = q('[data-duel]')) { if (!plan.pro) { openPro('Desafie um amigo'); return; } const nm = esc((el.dataset.dmn || 'Atleta').split(' ')[0]);
