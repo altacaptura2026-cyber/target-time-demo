@@ -1029,7 +1029,7 @@ const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000);
 const paceOf = (t, km) => { const p = t / km; return Math.floor(p/60) + ':' + String(Math.round(p%60)).padStart(2,'0') + '/km'; };
 
 if (!window.supabase) { document.body.innerHTML = '<p style="color:#fff;padding:30px;font-family:sans-serif">Não foi possível carregar o app. Verifique sua internet e recarregue a página.</p>'; throw new Error('supabase-js não carregou'); }
-const sb = window.supabase.createClient(SB_URL, SB_KEY);
+const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { lock: async (_name, _timeout, fn) => await fn() } });
 /* afiliados: guarda o código do link (?ref=) até a pessoa criar a conta */
 try { const rc = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
   if (rc.length >= 3) { if (localStorage.getItem('tt-ref') !== rc) { localStorage.setItem('tt-ref', rc); sb.rpc('ref_click', { p_code: rc }).then(() => {}, () => {}); } history.replaceState(null, '', location.pathname); } } catch (_) {}
@@ -1225,6 +1225,7 @@ document.addEventListener('change', async e => {
 });
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'f-prof') return; e.preventDefault();
+  { const { data: sd } = await sb.auth.getSession(); if (!sd || !sd.session) { const em = me?.email || ''; toast('Sua sessão fechou neste navegador. Entre com seu e-mail e senha para continuar.', true); go('auth'); try { setAuthMode('login'); if (em && $('#a-email')) $('#a-email').value = em; } catch (_) {} return; } }
   const err = $('#onb-err'), name = $('#o-name').value.trim(); let city = $('#o-city').value, box = $('#o-box').value;
   if (name.length < 2) { err.textContent = 'Digite seu nome.'; return; }
   if (city === 'Outra') { city = $('#o-othercity').value.trim(); if (city.length < 2) { err.textContent = 'Digite sua cidade.'; return; } }
@@ -1242,7 +1243,7 @@ document.addEventListener('submit', async e => {
     if (had && $('#o-by')) { const y = parseInt($('#o-by').value, 10) || null; if (y !== myBY) { const { error: be } = await sb.rpc('set_birth_year', { p_year: y }); if (be) { err.textContent = 'Ano de nascimento inválido.'; return; } myBY = y; } }
     if (!had) { ob.city = city; ob.name = name; obGo(ob.i + 1); return; }
     closeSheet(); await loadMe(); toast('Perfil salvo');
-  } catch (er) { err.textContent = 'Não foi possível salvar: ' + er.message; }
+  } catch (er) { err.textContent = /permission denied|row-level security|JWT/i.test(er.message || '') ? 'Sua sessão fechou neste navegador. Feche esta tela, entre com seu e-mail e senha e tente de novo.' : 'Não foi possível salvar: ' + er.message; }
 });
 
 /* ---------- cartão da primeira corrida ---------- */
