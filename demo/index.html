@@ -819,6 +819,7 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 .cmpr span{flex:1;text-align:center;font:500 12px/1.3 Inter,sans-serif;color:var(--mut)}
 .cmpr span i{display:block;font:900 20px/1 'Big Shoulders Display',Impact,sans-serif;font-style:normal;color:var(--ink);margin-bottom:3px}
 .prosticky{position:sticky;bottom:-24px;background:linear-gradient(#16161600,#161616 18px);padding:22px 0 24px;margin:4px 0 -24px}
+.athact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.athact .small{height:42px;padding:0 16px}
 .scr{padding-top:calc(max(env(safe-area-inset-top),44px) + 34px)!important}.scr>.hdr{top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));margin-top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));padding-top:calc(max(env(safe-area-inset-top),44px) + 40px)}.demo-chip{position:absolute;left:50%;transform:translateX(-50%);top:max(env(safe-area-inset-top),8px);z-index:40;display:flex;gap:8px;align-items:center;white-space:nowrap;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(22,22,22,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:600 12px Inter,sans-serif;color:#A3A3A3;text-decoration:none}.demo-chip b{background:#D4F542;color:#000;border-radius:999px;padding:4px 10px;font-weight:700}
 </style>
 
@@ -875,7 +876,7 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 
 <!-- RANKING + FEED -->
 <section class="scr" id="s-rank">
-  <div class="hdr"><div class="l"></div><div class="disp brand" style="font-size:22px"><span class="wm">TARGET<i>|</i>TIME</span></div><div class="r"><button class="rb" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button></div></div>
+  <div class="hdr"><div class="l"><button class="rb" id="b-search" aria-label="Buscar atletas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button></div><div class="disp brand" style="font-size:22px"><span class="wm">TARGET<i>|</i>TIME</span></div><div class="r"><button class="rb" id="b-bell" aria-label="Notificações"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="badge" id="bell-n" hidden></span></button></div></div>
   <div class="sep bleed"></div>
   <div id="start" class="bleed"></div>
   <div id="v-rank" class="bleed" style="display:flex;flex-direction:column">
@@ -1034,7 +1035,7 @@ const PMK = '<svg class="pmk" width="13" height="13" viewBox="0 0 24 24" aria-la
 let proSet = new Set();
 async function loadPros(ids){ const need = [...new Set(ids)].filter(Boolean); if (!need.length) return; const { data } = await sb.rpc('pro_ids', { p_ids: need }); (data || []).forEach(i => proSet.add(i)); }
 const proTag = `<span class="protag">${LOCKI} Assinante</span>`;
-async function loadPlan(){ if (!me) return; sb.rpc('my_birth_year').then(({ data: y }) => { myBY = y || null; }, () => {}); const { data } = await sb.rpc('my_plan'); plan = data || { pro: false }; document.documentElement.classList.toggle('is-pro', !!plan.pro); }
+async function loadPlan(){ if (!me) return; sb.rpc('settle_my_duels').then(({ data: n }) => { if (n) refreshBell(); }, () => {}); sb.rpc('my_birth_year').then(({ data: y }) => { myBY = y || null; }, () => {}); const { data } = await sb.rpc('my_plan'); plan = data || { pro: false }; document.documentElement.classList.toggle('is-pro', !!plan.pro); }
 function openPro(why){
   const B = [['Ranking premiado', 'Dispute os rankings com prêmio.'], ['Simulador de meta', 'Veja quantas posições você ganha se baixar o seu tempo.'], ['Análise de cada corrida', 'Onde você perdeu tempo, ritmo por trecho e quanto ainda tem no tanque.'], ['Comparar com qualquer atleta', 'Seus tempos lado a lado com os de um rival.'], ['Alerta de rival', 'Aviso na hora em que alguém passa o seu tempo na sua cidade.'], ['Previsões e relatório do mês', 'Tempo previsto para a próxima prova, evolução e resumo mensal para compartilhar.'], ['Ranking do Brasil e por idade', 'Filtre por faixa etária, gênero, equipe ou veja o país inteiro.'], ['Artes exclusivas para Stories', 'Um modelo só de assinante para postar seus tempos.'], ['Desafios, liga e duelos', 'Entre nos desafios, pontue pela equipe e desafie amigos.']];
   openSheet(`<div class="grab"></div><div class="prohead"><span class="protag">${LOCKI} Assinante</span><div class="disp" style="font-size:30px;margin-top:10px">${why ? esc(why) : 'Corra para valer'}</div><div class="proprice"><b>${PRICE}</b><span>por mês</span></div></div>
@@ -1436,7 +1437,7 @@ async function openAthlete(uid, force){
   if (cur !== 'ath') return;
   best.forEach((r, i) => r._pos = pos[i]);
   const med = ['#F5C842','#C9D3E6','#E0A96D'];
-  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}<i class="pmk-slot big" data-pm="${uid}"></i></div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div>${uid !== me.id ? `<button class="small" data-dm="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 18px">Enviar mensagem</button> <button class="small" data-duel="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 18px">Desafiar</button> <button class="small" data-cmp="${uid}" data-dmn="${esc(p.name)}" style="height:44px;margin-top:14px;padding:0 18px">Comparar</button>` : ''}</div>
+  body.innerHTML = `<div class="ath-top"><span class="av">${avIn(p.name, p.avatar_url)}</span><div class="h2">${esc(p.name)}<i class="pmk-slot big" data-pm="${uid}"></i></div><div class="sub" style="font-size:16px;margin-top:4px">${esc(p.city || '')}${bx ? ' · ' + esc(bx.name) : ''}</div>${uid !== me.id ? `<div class="athact"><button class="small" data-dm="${uid}" data-dmn="${esc(p.name)}" >Mensagem</button> <button class="small" data-duel="${uid}" data-dmn="${esc(p.name)}" >Desafiar</button> <button class="small" data-cmp="${uid}" data-dmn="${esc(p.name)}" >Comparar</button></div>` : ''}</div>
     <div class="ath-st"><div><b>${best.length}</b><span>Recordes</span></div><div><b>${runs}</b><span>Corridas</span></div><div><b>${pos.length ? '#' + Math.min(...pos) : '–'}</b><span>Melhor posição</span></div></div>
     <div class="act-sec"><h4>Recordes</h4><div class="card" style="padding:4px 18px">${best.length ? best.sort((a, b) => (catOf(a.category).km || 99) - (catOf(b.category).km || 99)).map((r, i) => { const ps = r._pos;
       return `<button class="recrow" data-act="${r.result_id}" style="width:100%;text-align:left"><span class="recmed" style="background:${ps <= 3 ? med[ps - 1] : '#2A2A2A'};color:${ps <= 3 ? '#0B1120' : 'var(--ink)'}">${catOf(r.category).short}</span><span style="flex:1;min-width:0"><b style="font-size:17px">${esc(catOf(r.category).label)}</b><span class="sub" style="display:block;font-size:14px">#${ps} em ${esc(r.city)} · ${lvBadge(r.level)}</span></span><span class="tm" style="font-size:20px">${fmt(r.time_s)}</span></button>`;
@@ -1617,6 +1618,13 @@ async function shareReport(){ const r = window._rep; if (!r) return;
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: 'Meu mês no Target Time' }); return; } } catch (_) { return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast('Imagem salva. Poste nos seus Stories.');
 }
+let srT = null;
+function openSearch(){ openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Buscar atletas</div><div class="field" style="margin-top:10px"><input id="sr-in" placeholder="Nome do atleta" autocomplete="off" aria-label="Nome do atleta"></div><div id="sr-out" style="margin-top:12px;min-height:220px"><div class="sub" style="padding:8px 2px">Digite pelo menos 2 letras. No perfil você pode enviar mensagem, desafiar ou comparar tempos.</div></div><button class="ghost" data-close>Fechar</button>`); setTimeout(() => $('#sr-in')?.focus(), 250); }
+document.addEventListener('input', e => { if (e.target.id !== 'sr-in') return; clearTimeout(srT); const v = e.target.value.trim();
+  srT = setTimeout(async () => { const out = $('#sr-out'); if (!out) return; if (v.length < 2) { out.innerHTML = '<div class="sub" style="padding:8px 2px">Digite pelo menos 2 letras.</div>'; return; }
+    const { data } = await sb.from('profiles').select('id, name, city, avatar_url').ilike('name', '%' + v.replace(/[%_]/g, '') + '%').order('name').limit(25); if (!$('#sr-out') || $('#sr-in').value.trim() !== v) return;
+    const L = (data || []).filter(p => p.id !== me.id);
+    out.innerHTML = L.length ? `<div class="list">${L.map(p => `<button class="li" data-ath="${p.id}" style="width:100%;text-align:left"><span class="av" style="width:42px;height:42px">${avIn(p.name, p.avatar_url)}</span><span style="flex:1;min-width:0"><b style="font-weight:600">${esc(p.name)}<i class="pmk-slot" data-pm="${p.id}"></i></b><span class="sub" style="display:block;font-size:13px">${esc(p.city || '')}</span></span><span class="sub">›</span></button>`).join('')}</div>` : '<div class="card empty">Nenhum atleta com esse nome.</div>'; markPros(out); }, 280); });
 async function openGoal(){
   const C = catOf(cat), city = profile.city;
   openSheet(`<div class="grab"></div><span class="protag">Simulador de meta</span><div class="disp" style="font-size:24px;margin-top:10px">E se você baixar o seu tempo no ${C.short}?</div><div id="goal-b" style="margin-top:14px">${spinner}</div><button class="ghost" data-close>Fechar</button>`);
@@ -2366,7 +2374,7 @@ document.addEventListener('click', async e => {
   if (el = q('[data-cat]')) { cat = el.dataset.cat; drawRank(); return; }
   if (el = q('[data-sc]')) { scope = el.dataset.sc; closeSheet(); drawRank(); return; }
   if (el = q('[data-gocat]')) { cat = el.dataset.gocat; scope = 'city'; view = 'rank'; closeSheet(); go('rank'); return; }
-  if (el = q('[data-ath]')) { openAthlete(el.dataset.ath); return; }
+  if (el = q('[data-ath]')) { closeSheet(); openAthlete(el.dataset.ath); return; }
   if (q('#b-trust')) { closeSheet(); openTrust(); return; }
   if (q('#b-edit3') || q('[data-editp]')) { editProfile(); return; }
   if (el = q('[data-act]')) { openAct(el.dataset.act); return; }
@@ -2467,6 +2475,7 @@ document.addEventListener('click', async e => {
   if (el = q('[data-meetopen]')) { const m = (window._meets || []).find(x => x.id === el.dataset.meetopen); if (m) openSheet(`<div class="grab"></div><div class="meets" style="margin:6px 0 0">${meetHtml([m], window._meetPres || [])}</div><button class="ghost" data-close>Fechar</button>`); return; }
   if (el = q('[data-pro]')) { openPro(el.dataset.pro); return; }
   if (el = q('[data-prz]')) { openPrize(el.dataset.prz); return; }
+  if (q('#b-search')) { openSearch(); return; }
   if (q('[data-report]')) { if (!plan.pro) openPro('Receba o relatório do seu mês'); else openReport(); return; }
   if (q('#b-repshare')) { shareReport(); return; }
   if (q('[data-goal]')) { if (!plan.pro) openPro('Veja quantas posições você ganha'); else openGoal(); return; }

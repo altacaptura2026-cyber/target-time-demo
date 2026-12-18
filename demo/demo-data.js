@@ -178,6 +178,7 @@
     if (fn === 'create_duel' || fn === 'answer_duel') return { data: 'ok', error: null };
     if (fn === 'cancel_duel') return { data: null, error: null };
     if (fn === 'pro_ids') return { data: (args.p_ids || []).filter(i => (i === ME && window.__demoPro) || (i !== ME && parseInt(i.replace(/\D/g, '') || '0', 10) % 3 !== 0)), error: null };
+    if (fn === 'settle_my_duels') return { data: 0, error: null };
     if (fn === 'my_birth_year') return { data: 1994, error: null };
     if (fn === 'set_birth_year') return { data: null, error: null };
     if (fn === 'my_plan') return { data: { pro: !!window.__demoPro, status: window.__demoPro ? 'active' : null, source: 'site', until: window.__demoPro ? iso(now + 30 * D) : null, interest: false }, error: null };
