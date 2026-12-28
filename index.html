@@ -141,6 +141,7 @@ footer a{text-decoration:none}footer .brand{color:#fff}footer a:hover{color:#fff
 .pbtn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:28px;background:#0B0D10;color:#fff;font-weight:700;text-decoration:none}
 .psoon{font-size:14px;line-height:1.4;color:#B6BDC6;border-top:1px solid #2A2F36;padding-top:18px}
 @media(max-width:900px){.plans{padding:80px 0}.pgrid{grid-template-columns:1fr;margin-top:36px}.plan{padding:26px}.plan h3{font-size:36px}}
+.lng{display:inline-flex;gap:2px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.lng button{font:700 12px Inter,sans-serif;letter-spacing:.04em;color:#B9B9B9;background:none;border:0;padding:6px 9px;border-radius:999px;cursor:pointer}.lng button.on{background:#D4F542;color:#0B0D10}
 </style>
 </head>
 <body>
@@ -154,6 +155,7 @@ footer a{text-decoration:none}footer .brand{color:#fff}footer a:hover{color:#fff
       <a href="#como-funciona">Como funciona</a>
       <a href="#validacao">Validação</a>
       <a href="#equipes">Equipes</a><a href="#planos">Planos</a>
+      <span class="lng notr" role="group" aria-label="Idioma"><button data-lng="pt">PT</button><button data-lng="en">EN</button><button data-lng="es">ES</button></span>
       <a href="/app/" style="color:#fff">Entrar</a>
       <a class="btn" href="/app/">Criar conta</a>
     </nav>
@@ -309,5 +311,10 @@ try { var rc = (new URLSearchParams(location.search).get('ref') || '').toLowerCa
   if (rc.length >= 3 && localStorage.getItem('tt-ref') !== rc) { localStorage.setItem('tt-ref', rc);
     fetch('https://nquxfysqwwsuhyoobnfl.supabase.co/rest/v1/rpc/ref_click', { method: 'POST', headers: { apikey: 'sb_publishable_EhfNiEHpfaDcDAZoT38GOQ_j69NlOSp', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: rc }) }).catch(function(){}); } } catch (e) {}
 </script>
+<script src="/app/i18n-dict.js?v=1"></script>
+<script src="/app/i18n-dict2.js?v=1"></script>
+<script src="/app/i18n-site.js?v=1"></script>
+<script src="/app/i18n.js?v=1"></script>
+<script>document.querySelectorAll(".lng [data-lng]").forEach(function(b){b.classList.toggle("on",b.dataset.lng===TT.lang)})</script>
 </body>
 </html>
