@@ -5,7 +5,7 @@ name: App Android
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'native/**', '.github/workflows/app-android.yml']
+    paths: ['app/**', 'native/**', '!native/store/**', '.github/workflows/app-android.yml']
   workflow_dispatch:
 permissions:
   contents: read
