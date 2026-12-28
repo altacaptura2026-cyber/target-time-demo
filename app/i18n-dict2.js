@@ -1,5 +1,6 @@
 /* Target Time · dicionário, parte 2: avisos, erros, telas menos visitadas e regras com nomes. */
 Object.assign(window.TT_DICT, {
+"As notificações no celular chegam em uma próxima versão do app.":["Phone notifications arrive in an upcoming version of the app.","Las notificaciones en el móvil llegan en una próxima versión de la app."],
 ". A equipe Target Time confere e aprova.":[". The Target Time team reviews and approves it.",". El equipo de Target Time lo revisa y aprueba."],
 ". Abra o e-mail para confirmar e depois entre.":[". Open the email to confirm, then sign in.",". Abre el correo para confirmar y luego entra."],
 "A comissão precisa ficar entre # e #%.":["The commission must be between # and #%.","La comisión debe estar entre # y #%."],

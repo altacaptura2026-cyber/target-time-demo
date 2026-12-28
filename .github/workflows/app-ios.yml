@@ -1,0 +1,40 @@
+# Confere que o app iPhone do Target Time compila (sem assinatura, no simulador).
+# O envio para a App Store entra aqui quando a conta da Apple estiver ativa.
+name: App iPhone
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'native/**', '.github/workflows/app-ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: app-ios
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: native/package-lock.json
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
+      - name: Colocar o app dentro do pacote
+        run: node build-www.js && npx cap sync ios
+      - name: Versão do Xcode
+        run: xcodebuild -version
+      - name: Compilar para o simulador
+        working-directory: native/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -40
+          exit ${PIPESTATUS[0]}

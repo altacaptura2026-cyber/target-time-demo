@@ -1061,6 +1061,17 @@ const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && windo
 const SITE = NATIVE ? 'https://targettime.altatour.online' : location.origin;
 const APP_URL = NATIVE ? SITE + '/app/' : location.origin + location.pathname;
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { lock: async (_name, _timeout, fn) => await fn() } });
+// Ao excluir a conta, apaga também as fotos da pessoa (perfil, publicações, salas e mensagens).
+async function purgeMyFiles() {
+  for (const bucket of ['avatars', 'posts', 'chat', 'dm']) {
+    try { const st = sb.storage.from(bucket), paths = [], walk = async (dir, depth) => {
+        const { data } = await st.list(dir, { limit: 1000 });
+        for (const it of data || []) { const p = dir + '/' + it.name; if (it.id) paths.push(p); else if (depth < 3) await walk(p, depth + 1); } };
+      await walk(me.id, 0);
+      for (let i = 0; i < paths.length; i += 100) await st.remove(paths.slice(i, i + 100));
+    } catch (_) {}
+  }
+}
 /* afiliados: guarda o código do link (?ref=) até a pessoa criar a conta */
 try { const rc = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
   if (rc.length >= 3) { if (localStorage.getItem('tt-ref') !== rc) { localStorage.setItem('tt-ref', rc); sb.rpc('ref_click', { p_code: rc }).then(() => {}, () => {}); } history.replaceState(null, '', location.pathname); } } catch (_) {}
@@ -1326,7 +1337,7 @@ async function disablePush(){
   try { const reg = swReg || await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
     if (sub) { await sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); } } catch(_) {}
 }
-const pushHelp = r => r === 'unsupported' ? (/iPhone|iPad/.test(navigator.userAgent) ? 'No iPhone: toque em Compartilhar e "Adicionar à Tela de Início", abra o app por lá e ative aqui.' : 'Este navegador não recebe notificações.') : r === 'denied' ? 'As notificações estão bloqueadas. Libere nas configurações do navegador para o site do Target Time.' : r === 'error' ? 'Não foi possível ativar agora. Tente de novo.' : '';
+const pushHelp = r => r === 'unsupported' ? NATIVE ? 'As notificações no celular chegam em uma próxima versão do app.' : (/iPhone|iPad/.test(navigator.userAgent) ? 'No iPhone: toque em Compartilhar e "Adicionar à Tela de Início", abra o app por lá e ative aqui.' : 'Este navegador não recebe notificações.') : r === 'denied' ? 'As notificações estão bloqueadas. Libere nas configurações do navegador para o site do Target Time.' : r === 'error' ? 'Não foi possível ativar agora. Tente de novo.' : '';
 
 /* ---------- cadastro em etapas ---------- */
 const OB_SPORTS = [{"id": "corrida", "t": "Corrida de rua", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 16c0-2 1-3 3-3l4-6 3 2c1 .7 2 1 3 1h2c1.5 0 3 1.5 3 3v3H3z\"/><path d=\"M3 19h18\"/></svg>", "soon": false},{"id": "trail", "t": "Trail run", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 20l7-11 4 6 3-4 6 9z\"/><path d=\"M9 9l1.5 2.5\"/></svg>", "soon": false},{"id": "hyrox", "t": "Hyrox", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12\"/></svg>", "soon": true},{"id": "crossfit", "t": "CrossFit", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 8a4 4 0 1 1 8 0\"/><path d=\"M6 10h12l-1 10H7z\"/></svg>", "soon": true},{"id": "triathlon", "t": "Triathlon", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5\"/><circle cx=\"15\" cy=\"6\" r=\"2\"/><path d=\"M8 12l3-4 3 2\"/></svg>", "soon": true},{"id": "outros", "t": "Outros", "ic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h3l2-6 4 12 3-9 2 3h4\"/></svg>", "soon": false}];
@@ -2536,7 +2547,7 @@ document.addEventListener('click', async e => {
   if (q('#b-delacc')) { openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Excluir sua conta?</div><p class="sub" style="font-size:15px">Isso apaga para sempre o seu perfil, foto, tempos, posições no ranking, percursos, desafios e notificações. Não dá para desfazer.</p><div class="field"><label class="lbl" for="del-ok">Digite EXCLUIR para confirmar</label><input id="del-ok" autocomplete="off" autocapitalize="characters"></div><div class="err" id="del-err" role="alert"></div><button class="btn" id="b-delgo" style="margin-top:10px;background:#FF6B6B;color:#000">Excluir minha conta</button><button class="ghost" data-close>Cancelar</button>`); return; }
   if (q('#b-delgo')) { if ($('#del-ok').value.trim().toUpperCase() !== 'EXCLUIR') { $('#del-err').textContent = 'Digite EXCLUIR para confirmar.'; return; }
     const b = $('#b-delgo'); b.disabled = true; b.textContent = 'Excluindo...';
-    try { const { data: files } = await sb.storage.from('avatars').list(me.id); if (files?.length) await sb.storage.from('avatars').remove(files.map(f => me.id + '/' + f.name));
+    try { await purgeMyFiles();
       await disablePush(); const { error } = await sb.rpc('delete_my_account'); if (error) throw error;
       await sb.auth.signOut(); me = profile = null; closeSheet(); go('welcome'); toast('Sua conta foi excluída');
     } catch (er) { b.disabled = false; b.textContent = 'Excluir minha conta'; $('#del-err').textContent = 'Não foi possível excluir: ' + er.message; } return; }

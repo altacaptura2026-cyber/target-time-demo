@@ -11,6 +11,10 @@
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
     "@capacitor/ios": "^9.2.0",
+    "@fontsource/archivo": "^6.0.1",
+    "@fontsource/big-shoulders-display": "^6.0.1",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
     "@supabase/supabase-js": "^2.0.0"
   },
   "devDependencies": {
