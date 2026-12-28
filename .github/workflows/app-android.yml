@@ -1,0 +1,67 @@
+# Compila o app Android do Target Time.
+# Sempre gera um APK de teste (instala direto no celular).
+# Quando os segredos de assinatura existirem, gera também o AAB assinado para a Play Store.
+name: App Android
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'native/**', '.github/workflows/app-android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: app-android
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TT_VERSION_CODE: ${{ github.run_number }}
+      TT_VERSION_NAME: 1.0.${{ github.run_number }}
+      HAS_KEY: ${{ secrets.TT_KEYSTORE_BASE64 != '' }}
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: native/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
+      - name: Colocar o app dentro do pacote
+        run: node build-www.js && npx cap sync android
+      - name: Compilar APK de teste
+        working-directory: native/android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: target-time-teste-apk
+          path: native/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+      - name: Preparar chave de assinatura
+        if: env.HAS_KEY == 'true'
+        run: echo "${{ secrets.TT_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+      - name: Compilar AAB assinado para a Play Store
+        if: env.HAS_KEY == 'true'
+        working-directory: native/android
+        env:
+          TT_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          TT_KEYSTORE_PASSWORD: ${{ secrets.TT_KEYSTORE_PASSWORD }}
+          TT_KEY_ALIAS: ${{ secrets.TT_KEY_ALIAS }}
+          TT_KEY_PASSWORD: ${{ secrets.TT_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          name: target-time-play-store-aab
+          path: native/android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30

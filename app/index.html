@@ -1056,6 +1056,10 @@ const ago = iso => { const m = Math.round((Date.now() - new Date(iso)) / 60000);
 const paceOf = (t, km) => TT.pace(t / km) + TT.perU;
 
 if (!window.supabase) { document.body.innerHTML = '<p style="color:#fff;padding:30px;font-family:sans-serif">Não foi possível carregar o app. Verifique sua internet e recarregue a página.</p>'; throw new Error('supabase-js não carregou'); }
+// No app das lojas a página roda em https://localhost; os links públicos apontam para o site.
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const SITE = NATIVE ? 'https://targettime.altatour.online' : location.origin;
+const APP_URL = NATIVE ? SITE + '/app/' : location.origin + location.pathname;
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { lock: async (_name, _timeout, fn) => await fn() } });
 /* afiliados: guarda o código do link (?ref=) até a pessoa criar a conta */
 try { const rc = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
@@ -1091,7 +1095,7 @@ async function affInit(){ if (!me) return;
   try { const rc = localStorage.getItem('tt-ref'); if (rc && profile) { const { data: okc } = await sb.rpc('claim_ref', { p_code: rc }); if (okc === true || (profile.created_at && Date.now() - new Date(profile.created_at) > 7 * 864e5)) localStorage.removeItem('tt-ref'); } } catch (_) {}
   const { data } = await sb.rpc('affiliate_stats'); myAff = (Array.isArray(data) ? data : []).filter(a => a.mine); invCheck(); }
 const brl = c => 'R$ ' + (c / 100).toFixed(2).replace('.', ',');
-const affLink = c => location.origin + '/?ref=' + c;
+const affLink = c => SITE + '/?ref=' + c;
 const affNums = a => `<div class="tiles" style="margin-top:12px"><div class="tile"><b>${a.clicks}</b><span>Cliques</span></div><div class="tile"><b>${a.signups}</b><span>Contas criadas</span></div><div class="tile"><b>${a.actives}</b><span>Já correram</span></div></div>`;
 function openAff(){ const a = myAff[0]; if (!a) return;
   openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Painel de afiliado</div><div class="sub" style="margin-top:2px">${esc(a.name)}${a.active ? '' : ' · link pausado'}</div>
@@ -1194,7 +1198,7 @@ $('#f-auth').addEventListener('submit', async e => {
   const b = $('#b-auth'); b.disabled = true; b.innerHTML = '<span class="spin" style="border-top-color:#0B1120"></span>';
   try {
     if (authMode === 'signup') {
-      const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name }, emailRedirectTo: location.origin + location.pathname } });
+      const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name }, emailRedirectTo: APP_URL } });
       if (error) throw error;
       if (!data.session) { $('#auth-ok').textContent = 'Conta criada! Enviamos um link para ' + email + '. Abra o e-mail para confirmar e depois entre.'; setAuthMode('login'); $('#auth-ok').textContent = 'Conta criada! Confirme pelo link enviado para ' + email + ' e depois entre.'; }
     } else {
@@ -1205,7 +1209,7 @@ $('#f-auth').addEventListener('submit', async e => {
 });
 $('#b-forgot').addEventListener('click', async () => { const email = $('#a-email').value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { $('#auth-err').textContent = 'Digite seu e-mail acima e toque de novo em "Esqueci minha senha".'; return; }
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: APP_URL });
   if (error) $('#auth-err').textContent = authMsg(error); else $('#auth-ok').textContent = 'Enviamos um link para redefinir a senha.'; });
 
 async function loadMe(){
@@ -1304,7 +1308,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#fr-ov'
 const VAPID_PUB = 'BLYgvnWxwqMmRBX4HLsNncqMfcPvTxLbwJXtgbIhqBkHZdCnruTETmhxYi9l9K_DbEp4bZV6MESiSFFUrrgLKLU';
 const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 let swReg = null;
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).then(r => { swReg = r; }).catch(() => {});
+if (!NATIVE && 'serviceWorker' in navigator) navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).then(r => { swReg = r; }).catch(() => {});
 const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...b].map(c => c.charCodeAt(0))); };
 async function enablePush(ask = true){
   if (!pushOk()) return 'unsupported';
@@ -1445,7 +1449,7 @@ document.addEventListener('click', async e => {
     if (st === 'watch') ob.goSend = true;
     if (st === 'notif') { let r = 'error'; try { r = await enablePush(true); } catch(_) {} if (r === 'granted') toast('Notificações ativadas'); else if (pushHelp(r)) toast(pushHelp(r), r !== 'unsupported'); }
     if (st === 'email') await sb.from('profiles').update({ email_opt_in: true }).eq('id', me.id);
-    if (st === 'friends') { const url = location.origin + '/'; const text = 'Bora disputar o ranking de corrida no Target Time? Cria a conta e envia o seu tempo: ' + url;
+    if (st === 'friends') { const url = SITE + '/'; const text = 'Bora disputar o ranking de corrida no Target Time? Cria a conta e envia o seu tempo: ' + url;
       try { if (navigator.share) await navigator.share({ title: 'Target Time', text, url }); else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch(_) {} }
     if (st === 'pro') { await sb.from('profiles').update({ pro_interest: true }).eq('id', me.id); toast('Você está na lista do Pro'); }
     obGo(ob.i + 1); return; }
@@ -2448,7 +2452,7 @@ async function openPanel(kind, tab){
       <div class="grp"><h4>Planos ativos (${SL.length})</h4>${SL.length ? `<div class="list">${SL.map(x => `<div class="li"><div style="flex:1;min-width:0"><b>${esc(x.name || '')}</b><div class="sub" style="font-size:12px;overflow:hidden;text-overflow:ellipsis">${esc(x.email || '')}</div></div><div style="text-align:right;flex:none"><b style="font-size:13px">${src[x.source] || x.source}</b><div class="sub" style="font-size:12px">até ${new Date(x.until).toLocaleDateString(TT.LOC)}</div></div></div>`).join('')}</div>` : '<div class="card empty">Nenhum plano ativo ainda.</div>'}</div>`;
   }
   if (ptabA === 'afiliados') { const { data: affs } = await sb.rpc('affiliate_stats'); const L = Array.isArray(affs) ? affs : [];
-    const { data: invs } = await sb.rpc('admin_invites'); const IV = Array.isArray(invs) ? invs : [], invLink = t => location.origin + '/app/?afiliado=' + t;
+    const { data: invs } = await sb.rpc('admin_invites'); const IV = Array.isArray(invs) ? invs : [], invLink = t => SITE + '/app/?afiliado=' + t;
     html += `<div class="grp"><h4>Convidar afiliado</h4><div class="card" style="padding:14px"><div class="sub">Gere um link e mande para o influenciador. Ele cria a conta (ou entra), escolhe o código e já vira afiliado, com a porcentagem que você definir. O convite vale 14 dias e só pode ser usado uma vez.</div>
       <div class="field"><label class="lbl" for="af-name">Nome do influenciador</label><input id="af-name" maxlength="60" placeholder="Ana Corredora" autocomplete="off"></div>
       <div class="field"><label class="lbl" for="af-pct">Comissão (% de cada mensalidade)</label><input id="af-pct" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="20"></div>
@@ -2538,7 +2542,7 @@ document.addEventListener('click', async e => {
     } catch (er) { b.disabled = false; b.textContent = 'Excluir minha conta'; $('#del-err').textContent = 'Não foi possível excluir: ' + er.message; } return; }
   if (q('#b-shareprof')) { const { data: b } = await sb.from('leaderboard').select('*').eq('user_id', me.id).eq('category', '5k').maybeSingle();
     if (b) { const { count } = await sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category','5k').eq('city', profile.city).lt('time_s', b.time_s); openStory('cat:5k:' + ((count||0) + 1) + ':' + b.time_s + ':' + b.level); }
-    else { const url = location.origin + '/'; try { if (navigator.share) await navigator.share({ title:'Target Time', text:'Vem bater tempo comigo no Target Time', url }); else { await navigator.clipboard.writeText(url); toast('Link copiado'); } } catch(_) {} }
+    else { const url = SITE + '/'; try { if (navigator.share) await navigator.share({ title:'Target Time', text:'Vem bater tempo comigo no Target Time', url }); else { await navigator.clipboard.writeText(url); toast('Link copiado'); } } catch(_) {} }
     return; }
   if (q('[data-coachreq]')) { const bx = boxes.find(b => b.id === profile.box_id);
     openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px">Sou treinador</div><div class="sub" style="margin:4px 0 6px">Você vai representar no Target Time a equipe <b style="color:var(--ink)">${esc(bx?.name || '')}</b>. A equipe Target Time confere e aprova.</div>
