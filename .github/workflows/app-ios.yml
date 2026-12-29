@@ -2,9 +2,7 @@
 # O envio para a App Store entra aqui quando a conta da Apple estiver ativa.
 name: App iPhone
 on:
-  push:
-    branches: [main]
-    paths: ['app/**', 'native/**', '!native/store/**', '.github/workflows/app-ios.yml']
+  # Só manual: as máquinas Mac do GitHub andam sem vaga, e o app também compila no Mac do projeto.
   workflow_dispatch:
 permissions:
   contents: read
