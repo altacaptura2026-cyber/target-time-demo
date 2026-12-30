@@ -1,5 +1,7 @@
 /* Target Time · dicionário, parte 2: avisos, erros, telas menos visitadas e regras com nomes. */
 Object.assign(window.TT_DICT, {
+"Tempo validado":["Time verified","Tiempo validado"],
+"Rei":["King","Rey"],
 "Você ainda não correu":["You haven't run it yet","Aún no lo has corrido"],
 "A #:# da coroa":["#:# off the crown","A #:# de la corona"],
 "Você defende a coroa":["You hold the crown","Defiendes la corona"],

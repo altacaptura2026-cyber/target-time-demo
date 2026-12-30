@@ -533,6 +533,23 @@ nav svg{stroke-width:1.8}
 .act-g b{display:block;font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:2px;font-variant-numeric:tabular-nums}
 .act-g b small{font-size:14px;font-weight:700;color:var(--mut);margin-left:2px}
 .act-sec{margin-top:26px}
+/* comemoração */
+.cel{position:absolute;inset:0;z-index:57;background:#000;display:flex;flex-direction:column;overflow:hidden;animation:celIn .35s ease both}.cel.calm{animation:none}
+.cel::before{content:"";position:absolute;left:50%;top:36%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(212,245,66,.22),rgba(212,245,66,.05) 55%,transparent 72%);pointer-events:none}
+.cel-ring{position:absolute;left:50%;top:36%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;box-shadow:0 0 0 2px rgba(212,245,66,.5);opacity:0;pointer-events:none}
+.cel:not(.calm) .cel-ring{animation:celRing 2.2s .3s cubic-bezier(.2,.7,.3,1) 2}.cel:not(.calm) .cel-ring.b{animation-delay:.75s}
+.cel-in{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(env(safe-area-inset-top),30px) 24px 0;text-align:center}
+.cel-ok{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;background:var(--lime);color:#0B0D10;font:800 13px Inter,sans-serif}.cel-ok svg{width:14px;height:14px}
+.cel-cat{margin-top:16px;font-size:17px;font-weight:700;color:#D9DBDD}
+.cel-time{margin-top:6px;font:900 132px/.84 'Big Shoulders Display',sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.005em}.cel-time.long{font-size:96px}.cel-time.done{animation:celPunch .45s cubic-bezier(.3,1.6,.5,1)}
+.cel-pace{margin-top:10px;font:600 15px 'JetBrains Mono',monospace;color:#B4BAC2}
+.cel-bibw{height:92px;margin-top:22px;display:flex;align-items:center;justify-content:center}.cel-bib{width:132px;padding:15px 8px 9px;margin:0;transform:rotate(-2.5deg)}.cel-bib b{font-size:58px}.cel-bib.on{background:var(--lime)}
+.cel:not(.calm) .cel-bib{animation:ahB .7s cubic-bezier(.3,1.5,.5,1) both}
+.cel-list{width:100%;max-width:330px;margin-top:20px;border-radius:16px;background:rgba(255,255,255,.06);padding:2px 14px}.cel-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;font-size:14px;font-weight:600}.cel-row+.cel-row{border-top:1px solid rgba(255,255,255,.08)}
+.cel-row b{font:700 14px 'JetBrains Mono',monospace;white-space:nowrap}.cel-row.kg,.cel-row.kg b{color:#F5C842}.cel-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.cel-bot{position:relative;padding:14px 20px max(env(safe-area-inset-bottom),18px)}
+@keyframes celIn{from{opacity:0}}@keyframes celRing{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(2.6)}}@keyframes celPunch{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:none}}
+@media(max-width:350px){.cel-time{font-size:108px}.cel-time.long{font-size:78px}}
 /* herói da corrida */
 .ahero{position:relative;margin-top:18px;padding:18px 18px 16px;border-radius:24px;background:linear-gradient(160deg,#1B1D1F 0%,#111213 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
 .ahero::before{content:"";position:absolute;left:-20%;top:-60%;width:90%;height:140%;background:radial-gradient(closest-side,rgba(212,245,66,.13),transparent);pointer-events:none}
@@ -2129,6 +2146,25 @@ async function openAct(id){
     realMap($('#act-mapc'), tk.pts, !tk.mine); });
 }
 
+/* ---------- comemoração: o tempo entrou no ranking ---------- */
+function celebrate(res){
+  try { const rs = res.results || [], rts = res.routes || [], r0 = rs[0], t0 = r0 ? r0.time_s : (rts[0] || {}).time_s; if (!t0) return;
+    $('#cel')?.remove(); const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, C0 = r0 ? catOf(r0.category) : null, city = profile?.city || '';
+    const extra = rs.slice(1).map(r => `<div class="cel-row"><span>${esc(catOf(r.category).label)}</span><b class="notr">${fmt(r.time_s)}</b></div>`).join('')
+      + rts.map(r => `<div class="cel-row${r.king ? ' kg' : ''}"><span>${r.king ? crown + ' ' : ''}${esc(r.name)}</span><b>${r.king ? 'Rei' : '#' + r.position} · ${fmt(r.time_s)}</b></div>`).join('');
+    const el = document.createElement('div'); el.id = 'cel'; el.className = 'cel' + (calm ? ' calm' : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Tempo validado');
+    el.innerHTML = `<i class="cel-ring"></i><i class="cel-ring b"></i><div class="cel-in"><span class="cel-ok">${check} Tempo validado</span><div class="cel-cat">${esc(C0 ? C0.label : rts[0].name)}</div>
+      <div class="cel-time notr${fmt(t0).length > 5 ? ' long' : ''}" id="cel-time">${calm ? fmt(t0) : fmt(0)}</div>${C0 && C0.km ? `<div class="cel-pace">${paceOf(t0, C0.km)}</div>` : ''}
+      <div class="cel-bibw" id="cel-bibw"></div>${extra ? `<div class="cel-list">${extra}</div>` : ''}</div>
+      <div class="cel-bot"><button class="btn" ${rs.length ? `data-gocat="${r0.category}"` : 'data-goroutes="1"'}>Ver minha posição</button><button class="ghost" data-celx>Fechar</button></div>`;
+    $('#app').appendChild(el); el.addEventListener('click', e => { if (e.target.closest('[data-celx],[data-gocat],[data-goroutes]')) setTimeout(() => el.remove(), 0); });
+    try { navigator.vibrate && navigator.vibrate([18, 60, 28]); } catch (_) {}
+    if (!calm) { const T = $('#cel-time'), t1 = performance.now() + 350, dur = 1100, step = n => { const k = Math.min(1, Math.max(0, (n - t1) / dur)), e2 = 1 - Math.pow(1 - k, 3); if (!T.isConnected) return; T.textContent = fmt(Math.round(t0 * e2)); if (k < 1) requestAnimationFrame(step); else T.classList.add('done'); }; requestAnimationFrame(step); }
+    if (r0 && city) sb.from('leaderboard').select('user_id', { count:'exact', head:true }).eq('category', r0.category).eq('city', city).lt('time_s', r0.time_s).then(({ count }) => { const w = $('#cel-bibw'); if (!w) return; const pos = (count || 0) + 1;
+      w.innerHTML = `<div class="ah-bib cel-bib${pos <= 3 ? ' on' : ''}" aria-label="Sua posição"><i></i><i></i><b class="notr">${String(pos).padStart(3, '0')}</b><span>${esc(city)}</span></div>`; });
+  } catch (_) {}
+}
+
 /* ---------- coach do próximo alvo ---------- */
 const TGT = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>';
 let myStory = null;
@@ -2248,6 +2284,7 @@ document.addEventListener('change', async e => {
       <div style="margin-top:8px">${res.checks.map(c => `<div class="chk2">${okIcon(c.ok)}${esc(c.name)}</div>`).join('')}</div>
       ${res.approved ? `${res.results.length ? `<div class="lbl" style="margin-top:10px">Entraram no ranking</div>${res.results.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10"><b>${catOf(r.category).label}</b><span class="tm">${fmt(r.time_s)}</span></div>`).join('')}` : ''}${(res.routes||[]).length ? `<div class="lbl" style="margin-top:10px">Percursos oficiais</div>${res.routes.map(r => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff10"><b>${esc(r.name)} ${r.king ? '<span class="king" style="height:22px">'+crown+' Rei</span>' : '#' + r.position}</b><span class="tm">${fmt(r.time_s)}</span></div>`).join('')}` : ''}<button class="btn" ${res.results.length ? `data-gocat="${res.results[0].category}"` : 'data-goroutes="1"'} style="margin-top:14px">Ver minha posição</button>`
       : '<div class="err">Esse treino não passou na validação, então não entrou no ranking.</div>'}</div>`;
+    if (res.approved && ((res.results || []).length || (res.routes || []).length)) celebrate(res);
     if (res.approved && profile.share_map && (res.results || []).length) { try {
       const all = [], re = /<trkpt[^>]*>/g; let m;
       while ((m = re.exec(gpx))) { const la = /lat="([-\d.]+)"/.exec(m[0]), lo = /lon="([-\d.]+)"/.exec(m[0]); if (la && lo) all.push([+(+la[1]).toFixed(5), +(+lo[1]).toFixed(5)]); }
