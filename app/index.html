@@ -316,7 +316,8 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 /* ===== primeiro contato ===== */
 #s-welcome{padding:0;background:#000;overflow:hidden}
 #s-welcome > *{margin:0}
-.wl-logo{position:absolute;top:max(env(safe-area-inset-top),26px);left:0;right:0;z-index:3;display:flex;justify-content:center;pointer-events:none}
+.wl-logo{position:absolute;top:max(env(safe-area-inset-top),26px);left:20px;right:0;z-index:3;display:flex;justify-content:flex-start;pointer-events:none}
+@media(max-width:350px){.wl-logo .wm{font-size:29px!important}}
 .wl-logo .brand{font-size:34px;color:#fff;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
 .wl-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
 .wl-track::-webkit-scrollbar{display:none}
