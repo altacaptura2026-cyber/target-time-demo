@@ -1,5 +1,13 @@
 /* Target Time · dicionário, parte 2: avisos, erros, telas menos visitadas e regras com nomes. */
 Object.assign(window.TT_DICT, {
+"Você ainda não correu":["You haven't run it yet","Aún no lo has corrido"],
+"A #:# da coroa":["#:# off the crown","A #:# de la corona"],
+"Você defende a coroa":["You hold the crown","Defiendes la corona"],
+"A coroa é sua. Defenda.":["The crown is yours. Defend it.","La corona es tuya. Defiéndela."],
+"Você está a #:# da coroa":["You are #:# from the crown","Estás a #:# de la corona"],
+"Corra o trajeto e dispute a coroa":["Run the route and go for the crown","Corre el trayecto y disputa la corona"],
+"Atletas":["Athletes","Atletas"],
+"Sua posição":["Your position","Tu posición"],
 "Você subiu 1 posição":["You moved up 1 place","Subiste 1 puesto"],
 "Você subiu # posições":["You moved up # places","Subiste # puestos"],
 "▲ #":["▲ #","▲ #"],

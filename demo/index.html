@@ -768,6 +768,22 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 .rdot.a{background:#D4F542}.rdot.z{background:#fff;border-radius:3px;width:8px;height:20px;border-width:2px}
 .rleg{display:flex;gap:18px;margin-top:10px;font:500 13px Inter,sans-serif;color:var(--mut)}
 .rleg span{display:inline-flex;align-items:center;gap:8px}.rleg .rdot{border-color:#161616}
+.rleg .rl{width:14px;height:14px;border-radius:50%;box-sizing:border-box;flex:none}.rleg .rl.a{border:3px solid #3DDC97}.rleg .rl.z{background:#F6F4EE conic-gradient(#101214 0 25%,transparent 0 50%,#101214 0 75%,transparent 0) center/8px 8px;box-shadow:inset 0 0 0 2px #F6F4EE}
+/* percursos */
+.rt .mapw{height:176px;overflow:hidden}.rt .mapw svg{overflow:visible;transform:translateY(16px) scale(.72)}.rt.mine{position:relative}.rt.mine::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(245,200,66,.6);pointer-events:none}
+.rt-km{position:absolute;left:12px;top:12px;font:800 12px Inter,sans-serif;color:#0B0D10;background:var(--lime);border-radius:99px;padding:5px 10px}
+.rt-bib{position:absolute;right:12px;top:12px;width:58px;padding:9px 4px 5px;border-radius:7px;background:#F6F4EE;color:#0B0D10;text-align:center;transform:rotate(3deg);box-shadow:0 8px 18px rgba(0,0,0,.5)}.rt-bib.on{background:var(--lime)}
+.rt-bib i{position:absolute;top:3.5px;width:4px;height:4px;border-radius:50%;background:#111}.rt-bib i:first-child{left:4px}.rt-bib i:nth-child(2){right:4px}.rt-bib b{display:block;font:900 26px/.84 'Big Shoulders Display',sans-serif}
+.rt-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.rt-foot .king{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:28px}.rt-foot .king svg{vertical-align:-2px;margin-right:4px}.rt-gap{flex:none;font-size:12.5px;font-weight:600;color:var(--mut);text-align:right;white-space:nowrap}.rt-gap.on{color:#F5C842}
+.rt-meta{margin-top:14px;padding:14px 16px;border-top:0;background:#161616;border-radius:18px}
+.rt-king{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(245,200,66,.16),rgba(245,200,66,.04) 60%);box-shadow:inset 0 0 0 1px rgba(245,200,66,.32)}
+.rt-king .ck{width:42px;height:42px;border-radius:50%;background:rgba(245,200,66,.18);color:#F5C842;display:flex;align-items:center;justify-content:center;flex:none}.rt-king .ck svg{width:22px;height:22px}
+.rt-king small{display:block;font-size:11.5px;font-weight:700;color:#F5C842;text-transform:none}.rt-king b{display:block;font-size:17px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt-king em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:1px}
+.rt-king .kt{font:900 40px/.9 'Big Shoulders Display',sans-serif;color:#F5C842;font-variant-numeric:tabular-nums}
+.rt-list{border-radius:18px;background:#161616;overflow:hidden}.rt-row{display:flex;align-items:center;gap:12px;padding:0 16px;height:56px;border-top:1px solid rgba(255,255,255,.06)}.rt-row:first-child{border-top:0}
+.rt-row .pos{width:22px;font:800 15px Inter,sans-serif;color:var(--mut);text-align:center}.rt-row .nm{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-row.you{background:linear-gradient(90deg,rgba(212,245,66,.16),rgba(212,245,66,.03));box-shadow:inset 3px 0 0 var(--lime)}
+.rt-t{text-align:right;font-family:'JetBrains Mono',monospace}.rt-t b{display:block;font-size:15px;font-weight:700}.rt-t small{display:block;font-size:10px;color:#8B949E;margin-top:1px}.rt-row.you .rt-t b{color:var(--lime)}
 .maplibregl-ctrl-attrib{font:400 10px Inter,sans-serif!important}
 
 /* ===== conversas ===== */
@@ -910,7 +926,7 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 .tourc p{margin:6px 0 12px;font:400 15px/1.4 Inter,sans-serif;color:#222}
 .tourc .sub{color:#666}.tourc .ghost{color:#555}
 .tourc>i{position:absolute;bottom:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:3px}
-#nav{z-index:56}
+#nav.in-tour{z-index:56}
 #nav button.tour-on{color:var(--lime)}
 
 /* ===== cadastro: telas de marca ===== */
@@ -1402,9 +1418,9 @@ function closeFirstRun(){ $('#fr-ov').classList.remove('on'); try { localStorage
 const TOUR = [['rank', 'Feed', 'Fotos, corridas e treinos marcados de quem corre com você. A lupa lá em cima acha qualquer atleta.'], ['comp', 'Corrida', 'O ranking da sua cidade, os percursos oficiais e os desafios ficam aqui.'], ['send', 'Enviar', 'Mande o arquivo do relógio. O GPS confere o tempo e você ganha o seu número de peito.'], ['chat', 'Mensagens', 'Salas por distância e conversas diretas com outros atletas.'], ['prof', 'Você', 'Seus números, sua evolução e as configurações, na engrenagem.']];
 let tourI = -1;
 function tourGo(i){ $$('#nav button').forEach(b => b.classList.remove('tour-on')); let ov = $('#tour');
-  if (i < 0 || i >= TOUR.length) { ov?.remove(); tourI = -1; try { localStorage.setItem('tt-tour-' + me.id, '1'); } catch (_) {} return; }
+  if (i < 0 || i >= TOUR.length) { ov?.remove(); $('#nav').classList.remove('in-tour'); tourI = -1; try { localStorage.setItem('tt-tour-' + me.id, '1'); } catch (_) {} return; }
   tourI = i; const [id, t, d] = TOUR[i], btn = $('#n-' + id); if (!btn) return tourGo(i + 1); btn.classList.add('tour-on');
-  if (!ov) { ov = document.createElement('div'); ov.id = 'tour'; ov.className = 'tour'; $('#nav').parentNode.appendChild(ov); }
+  if (!ov) { ov = document.createElement('div'); ov.id = 'tour'; ov.className = 'tour'; $('#nav').parentNode.appendChild(ov); } $('#nav').classList.add('in-tour');
   const r = btn.getBoundingClientRect(), pr = $('#nav').parentNode.getBoundingClientRect(), cx = r.left + r.width / 2 - pr.left;
   ov.innerHTML = `<div class="tourc" role="dialog" aria-label="Conheça o app"><span class="sub" style="font-size:12px">${i + 1} de ${TOUR.length}</span><b>${t}</b><p>${d}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost" data-tour="skip" style="height:40px;width:auto;margin:0;padding:0 12px">Pular</button><button class="small on" data-tour="next" style="height:40px;background:var(--lime);color:#000;border-color:var(--lime)">${i === TOUR.length - 1 ? 'Entendi' : 'Próximo'}</button></div><i style="left:${Math.max(24, Math.min(pr.width - 24, cx)) - 18}px"></i></div>`;
 }
@@ -2288,19 +2304,22 @@ async function drawRoutes(){
   if (!routes.length) { box.innerHTML = '<div class="card empty">Os percursos oficiais de ' + esc(profile?.city || 'Natal') + ' estão sendo definidos. Em breve aparecem aqui.</div>'; return; }
   box.innerHTML = routes.map(r => {
     const b = (lb||[]).filter(x => x.route_id === r.id).sort((a,c) => a.time_s - c.time_s), k = b[0], yi = b.findIndex(x => x.user_id === me.id);
-    return `<button class="card rt" data-route="${r.id}"><div class="mapw">${mapSvg(r, 'l' + r.id.slice(0,8))}</div><div style="padding:14px 16px"><div class="disp" style="font-size:19px;line-height:1.15">${esc(r.name)}</div>
+    const mine = k && k.user_id === me.id, gap = yi > 0 ? b[yi].time_s - k.time_s : 0;
+    return `<button class="card rt${mine ? ' mine' : ''}" data-route="${r.id}"><div class="mapw">${mapSvg(r, 'l' + r.id.slice(0,8))}<span class="rt-km notr">${TT.dist(r.distance_m / 1000, TT.unit === 'mi' || r.distance_m % 1000 ? 1 : 0)} ${TT.du}</span>${yi >= 0 ? `<span class="rt-bib${yi === 0 ? ' on' : ''}" aria-label="Sua posição"><i></i><i></i><b class="notr">${String(yi + 1).padStart(3, '0')}</b></span>` : ''}</div><div style="padding:14px 16px 16px"><div class="disp" style="font-size:20px;line-height:1.15">${esc(r.name)}</div>
     <div class="sub" style="margin-top:4px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km · ${r.elevation_m} m de subida · ${b.length} atleta${b.length === 1 ? '' : 's'}</div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px">${k ? `<span class="king">${crown} ${k.user_id === me.id ? 'Você é o Rei' : esc(k.name)} · ${fmt(k.time_s)}</span>` : '<span class="king">Coroa livre</span>'}${yi >= 0 ? `<span class="tm" style="font-size:14px">Você: #${yi+1}</span>` : '<span class="sub" style="font-size:12px">Você ainda não correu</span>'}</div></div></button>`; }).join('');
+    <div class="rt-foot">${k ? `<span class="king">${crown} ${mine ? 'Você é o Rei' : esc(k.name)} · ${fmt(k.time_s)}</span>` : '<span class="king">Coroa livre</span>'}<span class="rt-gap${mine ? ' on' : ''}">${mine ? 'Você defende a coroa' : yi > 0 ? `A ${fmt(gap)} da coroa` : 'Você ainda não correu'}</span></div></div></button>`; }).join('');
 }
 async function openRoute(id){
   const r = routes.find(x => x.id === id); if (!r) return;
   openSheet('<div class="grab"></div>' + spinner);
   const { data: b } = await sb.from('route_leaderboard').select('*').eq('route_id', id).order('time_s').limit(50);
   const yi = (b||[]).findIndex(x => x.user_id === me.id), medal = ['#F5C842','#C9D3E6','#E0A96D'];
-  openSheet(`<div class="grab"></div><div class="disp" style="font-size:24px;line-height:1.1">${esc(r.name)}</div>${r.description ? `<div class="sub" style="margin-top:4px">${esc(r.description)}</div>` : ''}
-  <div class="card mapw" id="rt-map" style="margin-top:14px;height:260px;padding:0;overflow:hidden">${mapSvg(r, 'b' + r.id.slice(0,8))}</div><div class="rleg"><span><i class="rdot a"></i>Largada</span><span><i class="rdot z"></i>Chegada</span></div>
-  <div class="sub" style="margin-top:10px">${(r.distance_m/1000).toFixed(2).replace('.',',')} km · ${r.elevation_m} m de subida · ${esc(r.city)}</div>
-  <div class="grp"><h4>Ranking do percurso</h4><div class="list">${(b||[]).length ? b.slice(0, 10).map((x,i) => `<div class="li" style="${x.user_id === me.id ? 'background:#24321A' : ''}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div style="flex:1;font-weight:600">${esc(x.name)}${i === 0 ? ' <span style="color:#F5C842">' + crown + '</span>' : ''}${x.user_id === me.id ? ' <span class="lime" style="font-size:12px">(você)</span>' : ''}</div><div class="tm">${fmt(x.time_s)}</div></div>`).join('') : '<div class="li sub">Ninguém correu ainda. A coroa está livre.</div>'}</div></div>
+  const kg = (b||[])[0], kMine = kg && kg.user_id === me.id, gapK = yi > 0 ? b[yi].time_s - kg.time_s : 0;
+  openSheet(`<div class="grab"></div><div class="disp" style="font-size:26px;line-height:1.08">${esc(r.name)}</div>${r.description ? `<div class="sub" style="margin-top:6px">${esc(r.description)}</div>` : ''}
+  <div class="card mapw" id="rt-map" style="margin-top:14px;height:260px;padding:0;overflow:hidden">${mapSvg(r, 'b' + r.id.slice(0,8))}</div><div class="rleg"><span><i class="rl a"></i>Largada</span><span><i class="rl z"></i>Chegada</span></div>
+  <div class="ah-meta rt-meta"><div><span>Distância</span><b>${TT.unit === 'mi' ? TT.dist(r.distance_m / 1000, 2) : (r.distance_m/1000).toFixed(2).replace('.',',')}<small>${TT.du}</small></b></div><div><span>Subida</span><b>${r.elevation_m}<small>m</small></b></div><div><span>Atletas</span><b>${(b||[]).length}</b></div></div>
+  ${kg ? `<div class="rt-king${kMine ? ' mine' : ''}"><span class="ck">${crown}</span><div style="flex:1;min-width:0"><small>Rei do percurso</small><b>${kMine ? 'Você' : esc(kg.name)}</b><em>${kMine ? 'A coroa é sua. Defenda.' : yi > 0 ? `Você está a ${fmt(gapK)} da coroa` : 'Corra o trajeto e dispute a coroa'}</em></div><div class="kt notr">${fmt(kg.time_s)}</div></div>` : ''}
+  <div class="grp"><h4>Ranking do percurso</h4><div class="rt-list">${(b||[]).length ? b.slice(0, 10).map((x,i) => `<div class="rt-row${x.user_id === me.id ? ' you' : ''}"><div class="pos" style="${i<3?'color:'+medal[i]:''}">${i+1}</div><div class="nm">${esc(x.name)}${i === 0 ? ' <span style="color:#F5C842">' + crown + '</span>' : ''}${x.user_id === me.id ? ' <span class="lime" style="font-size:12px">(você)</span>' : ''}</div><div class="rt-t"><b>${fmt(x.time_s)}</b><small>${i ? '+' + fmt(x.time_s - b[0].time_s) : 'líder'}</small></div></div>`).join('') : '<div class="li sub">Ninguém correu ainda. A coroa está livre.</div>'}</div></div>
   <button class="btn" data-go="send" style="margin-top:16px">Enviar meu GPX</button>
   ${yi >= 0 ? `<button class="ghost" data-story="route:${encodeURIComponent(r.name)}:${yi+1}:${b[yi].time_s}:${r.distance_m}" style="color:var(--lime)">Compartilhar nos Stories</button>` : ''}<button class="ghost" data-close>Fechar</button>`);
   realMap($('#rt-map'), r.ref_points);
@@ -2768,7 +2787,7 @@ document.addEventListener('click', async e => {
     const { error } = await sb.from('prize_rankings').insert({ title: t, prize: pr, category: $('#pz-cat').value, city: $('#pz-city').value.trim() || null, starts_at: new Date(a + 'T00:00').toISOString(), ends_at: new Date(b + 'T23:59').toISOString(), created_by: me.id });
     if (error) { err.textContent = 'Não foi possível criar: ' + error.message; return; } toast('Ranking premiado criado'); openPanel('admin', 'desafios'); return; }
   if (el = q('[data-przdel]')) { const { error } = await sb.from('prize_rankings').delete().eq('id', el.dataset.przdel); toast(error ? 'Não foi possível apagar' : 'Ranking apagado', !!error); openPanel('admin', 'desafios'); return; }
-  if (q('#b-lang')) { const L = TT.lang, U = TT.unit, on = (a, b) => a === b ? ' class="on"' : ''; openSheet(`<div class="grab"></div><h2 class="disp" style="font-size:26px;margin:4px 0 2px">Idioma e unidades</h2><div class="lbl" style="margin-top:16px">Idioma</div><div class="lngrow notr"><button data-lng="pt"${on(L,'pt')}>Português</button><button data-lng="en"${on(L,'en')}>English</button><button data-lng="es"${on(L,'es')}>Español</button></div><div class="lbl">Distância e ritmo</div><div class="lngrow"><button data-unit="km"${on(U,'km')}>Quilômetros</button><button data-unit="mi"${on(U,'mi')}>Milhas</button></div><div style="height:88px"></div>`); return; }
+  if (q('#b-lang')) { const L = TT.lang, U = TT.unit, on = (a, b) => a === b ? ' class="on"' : ''; openSheet(`<div class="grab"></div><h2 class="disp" style="font-size:26px;margin:4px 0 2px">Idioma e unidades</h2><div class="lbl" style="margin-top:16px">Idioma</div><div class="lngrow notr"><button data-lng="pt"${on(L,'pt')}>Português</button><button data-lng="en"${on(L,'en')}>English</button><button data-lng="es"${on(L,'es')}>Español</button></div><div class="lbl">Distância e ritmo</div><div class="lngrow"><button data-unit="km"${on(U,'km')}>Quilômetros</button><button data-unit="mi"${on(U,'mi')}>Milhas</button></div>`); return; }
   if (q('#b-plan')) { if (plan.pro) { closeSheet(); toast('Você é assinante. Tudo liberado.'); } else openPro(); return; }
   if (q('#b-wantpro')) { const { data: w } = await sb.rpc('want_pro'); await loadPlan(); closeSheet(); toast(plan.pro ? 'Plano Assinante ligado nesta demonstração' : 'Combinado. Avisaremos você quando a assinatura abrir.'); if (cur === 'act' && lastAct) openAct(lastAct); else if (MAIN.includes(cur)) go(cur); return; }
   if (q('#b-grant')) { const em = $('#gp-email').value.trim(), d = parseInt($('#gp-days').value || '0', 10), err = $('#gp-err'); if (!em) { err.textContent = 'Informe o e-mail da conta.'; return; }
