@@ -332,6 +332,9 @@ body{font-family:Inter,system-ui,-apple-system,sans-serif}
 .tile b{display:block;font-size:26px;font-weight:800}.tile span{font-size:13px;color:var(--mut);font-weight:600}
 /* estados vazios */
 .empty{padding:28px 20px 24px;color:var(--mut)}
+/* telas vazias: a marca do app em cima do texto, em vez de uma frase solta num cartão cinza */
+.card.empty{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;font-size:15px;line-height:1.45;color:#B4BAC2;background:linear-gradient(180deg,#171717,#0F0F0F);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);text-wrap:balance}
+.card.empty::before{content:"";width:60px;height:34px;flex:none;opacity:.9;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23D4F542' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23D4F542'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 12h40a5 5 0 0 1 0 10H0z' fill='url(%23g)'/%3E%3Crect x='45' y='0' width='4' height='34' rx='2' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
 .empty::before{content:"";display:block;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:#1E1E1E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4F542' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='13' r='7'/%3E%3Cpath d='M12 10v3l2 1M10 3h4'/%3E%3C/svg%3E") center/22px no-repeat}
 .list .empty::before,.li.sub::before{display:none}
 /* menu inferior em pílula */
