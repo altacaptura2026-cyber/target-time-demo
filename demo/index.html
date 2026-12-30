@@ -362,7 +362,8 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 .mrow .p{width:12px;font-weight:800;color:#9A9A9A}.mrow .a{width:18px;height:18px;border-radius:50%;background:#2A2A2A;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800}
 .mrow .n{flex:1;font-weight:700}.mrow .t{font-weight:800;font-variant-numeric:tabular-nums}
 .mrow.you{box-shadow:inset 0 0 0 1px var(--lime)}.mrow.you .a{background:var(--lime);color:#000}
-.mcard{background:#161616;border-radius:10px;padding:8px}
+/* cartões da ilustração de boas-vindas: escopo próprio, para não herdar o .mcard dos treinos marcados do feed */
+.wl-scr .mcard{display:block;width:auto;flex:0 1 auto;gap:0;padding:8px;border-radius:10px;background:#161616;text-align:left;scroll-snap-align:none}
 .msr{display:flex;gap:10px;margin-top:5px}.msr span{display:block;color:#9A9A9A;font-size:7px}.msr b{font-size:11px}
 .mchk{display:flex;align-items:center;gap:5px;font-size:8px;margin-top:4px}.mchk::before{content:"✓";width:12px;height:12px;border-radius:50%;background:var(--lime);color:#000;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:8px}
 .wl-copy{position:relative;z-index:2;margin-top:auto;padding:22px 26px 0;text-align:center;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-.3px;color:#fff}
