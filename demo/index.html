@@ -488,6 +488,12 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 
 /* ===== slide de abertura em tela cheia ===== */
 .wl-slide.hero .wl-photo{height:100%;background-position:47% 30%}
+/* cena da marca, sem foto de ninguém: raias, brilho e o número de peito */
+.tt-scene{background:radial-gradient(120% 62% at 28% 26%,rgba(212,245,66,.22),rgba(212,245,66,0) 62%),repeating-linear-gradient(166deg,rgba(255,255,255,0) 0 52px,rgba(255,255,255,.06) 52px 53px),#000}
+.wl-scene{position:absolute;inset:0;background:radial-gradient(120% 62% at 28% 26%,rgba(212,245,66,.22),rgba(212,245,66,0) 62%),repeating-linear-gradient(166deg,rgba(255,255,255,0) 0 52px,rgba(255,255,255,.06) 52px 53px),#000;display:flex;align-items:center;justify-content:center;padding:0 22px 30%}
+.wl-scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(0,0,0,0),#000 78%);pointer-events:none}
+.wl-bib{width:100%;max-width:340px;transform:rotate(-3deg);animation:none}.wl-bib #wl-be{transition:opacity .35s}.wl-bib .bibn,.wl-bib .bibt b{font-variant-numeric:tabular-nums}
+.tt-mark{position:absolute;left:50%;top:30%;width:170px;height:96px;margin:-48px 0 0 -85px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23D4F542' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23D4F542'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 12h40a5 5 0 0 1 0 10H0z' fill='url(%23g)'/%3E%3Crect x='45' y='0' width='4' height='34' rx='2' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
 .wl-slide.hero .wl-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.75) 78%,#000 100%)}
 .wl-slide.hero .wl-copy{font-size:30px;font-weight:800;letter-spacing:-.6px;line-height:1.12;padding-bottom:4px}
 .wl-slide.hero .wl-copy small{display:block;font-size:16px;font-weight:500;color:#E5E5E5;letter-spacing:0;margin-top:10px;line-height:1.4}
@@ -500,7 +506,7 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 .fr-top{position:relative;height:210px;display:grid;grid-template-columns:42% 58%}
 .fr-topo{background:#D4F542;position:relative;overflow:hidden}
 .fr-topo svg.tp{position:absolute;inset:0;width:100%;height:100%}
-.fr-ph{background:#222 url('hero-socio.jpg') 46% 18%/cover no-repeat}
+.fr-ph{background:radial-gradient(120% 62% at 28% 26%,rgba(212,245,66,.22),rgba(212,245,66,0) 62%),repeating-linear-gradient(166deg,rgba(255,255,255,0) 0 52px,rgba(255,255,255,.06) 52px 53px),#000}
 .fr-watch{position:absolute;left:12%;top:50%;transform:translateY(-50%);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55))}
 .fr-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#000;color:var(--lime);display:flex;align-items:center;justify-content:center}
 .fr-b{padding:22px 24px 24px}
@@ -995,7 +1001,7 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 <!-- PRIMEIRO CONTATO -->
 <section class="scr" id="s-welcome">
   <div class="wl-logo"><div class="wm" style="font-size:40px">TARGET<i>|</i>TIME</div></div>
-  <div class="wl-track" id="wl-track"><div class="wl-slide hero"><div class="wl-photo" style="background-image:url('hero-socio.jpg')"></div><div class="wl-copy">Cada segundo conta.<br>Agora ele vale posição.<small>O ranking de corrida de Natal, conferido pelo GPS do seu relógio.</small></div></div><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1760315972424-1637530daead?w=900&q=70&auto=format&fit=crop')"></div>
+  <div class="wl-track" id="wl-track"><div class="wl-slide hero"><div class="wl-scene"><div class="bib wl-bib"><i class="bh l"></i><i class="bh r"></i><div class="bibtop"><span>Corrida 5K</span><span>Natal</span></div><div class="bibmid"><div class="bibn notr" id="wl-bn">001</div><div class="bibt"><b class="notr" id="wl-bt">24:07</b><span id="wl-bp">4:49/km</span><em id="wl-be">Você lidera</em></div></div><u class="bibline"></u></div></div><div class="wl-copy">Cada segundo conta.<br>Agora ele vale posição.<small>O ranking de corrida de Natal, conferido pelo GPS do seu relógio.</small></div></div><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1760315972424-1637530daead?w=900&q=70&auto=format&fit=crop')"></div>
       <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Início</b><i></i></div><div class="mb"><div style="font-size:12px;font-weight:800">Corrida 5K · Natal</div>
   <div class="wrk"><span class="p" style="color:#F5C842">1</span><div class="mrow"><span class="a">AL</span><span class="n">Ana Lima</span><span class="t">19:42</span></div>
   <span class="p" style="color:#C9D3E6">2</span><div class="mrow"><span class="a">RS</span><span class="n">Rafael Souza</span><span class="t">20:15</span></div>
@@ -1206,6 +1212,12 @@ if (!window.supabase) { document.body.innerHTML = '<p style="color:#fff;padding:
 // No app das lojas a página roda em https://localhost; os links públicos apontam para o site.
 // Quem pede menos movimento no celular vê o mapa da abertura parado, já com o percurso desenhado.
 try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.wmap svg').forEach(v => { v.pauseAnimations(); v.setCurrentTime(3.4); }); } catch (_) {}
+// Abertura: o número de peito desce de 012 até 001 enquanto o tempo cai. Parado, mostra o 001.
+(function () { const n = document.getElementById('wl-bn'), t = document.getElementById('wl-bt'), p = document.getElementById('wl-bp'), e = document.getElementById('wl-be'); if (!n || !t) return;
+  let calm = false; try { calm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) {} if (calm) return;
+  const S = [[12, 1618], [7, 1551], [4, 1506], [2, 1471], [1, 1447]], mm = s2 => Math.floor(s2 / 60) + ':' + String(s2 % 60).padStart(2, '0'); let i = S.length - 1, hold = 5;
+  setInterval(() => { const w = document.getElementById('s-welcome'); if (!w || !w.classList.contains('on')) return; if (hold > 0) { hold--; return; }
+    i = (i + 1) % S.length; const [pos, sec] = S[i]; n.textContent = String(pos).padStart(3, '0'); t.textContent = mm(sec); if (p) p.textContent = mm(Math.round(sec / 5)) + '/km'; e.style.opacity = pos === 1 ? 1 : 0; if (pos === 1) hold = 6; }, 620); })();
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const SITE = NATIVE ? 'https://targettime.altatour.online' : location.origin;
 const APP_URL = NATIVE ? SITE + '/app/' : location.origin + location.pathname;
@@ -1595,7 +1607,7 @@ function obGo(i){
     <div class="wrows">${[['Competir', 'Ranking premiado, desafios, liga e duelos entre amigos.'], ['Se medir', 'Simulador de meta, análise de cada corrida e previsão para a próxima prova.'], ['Não perder nada', 'Alerta de rival, relatório do mês e ranking por idade.']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
     <p class="ob-note" style="text-align:left;margin-top:16px">A assinatura abre em breve. Quem entrar na lista é avisado primeiro.</p></div>`;
     nx.textContent = 'Quero ser avisado'; }
-  if (st === 'hello') { body.innerHTML = `<div class="ob-hello" style="background-image:url('hero-socio.jpg');background-position:47% 25%"></div><div class="ob-hello-t"><h2>Boas-vindas, ${esc((ob.name || '').split(' ')[0] || 'atleta')}!</h2><p>Está tudo pronto. Envie suas corridas, dispute o ranking de ${esc(ob.city || 'sua cidade')}, some pontos para a sua equipe e, acima de tudo, divirta-se!</p></div>`; nx.textContent = 'OK'; }
+  if (st === 'hello') { body.innerHTML = `<div class="ob-hello tt-scene"><i class="tt-mark"></i></div><div class="ob-hello-t"><h2>Boas-vindas, ${esc((ob.name || '').split(' ')[0] || 'atleta')}!</h2><p>Está tudo pronto. Envie suas corridas, dispute o ranking de ${esc(ob.city || 'sua cidade')}, some pontos para a sua equipe e, acima de tudo, divirta-se!</p></div>`; nx.textContent = 'OK'; }
   obCheck();
 }
 function obCheck(){ const st = OB_STEPS[ob.i]; $('#ob-next').disabled = (st === 'sports' && !ob.sports.length) || (st === 'sex' && !ob.sex) || (st === 'level' && !ob.level); }
