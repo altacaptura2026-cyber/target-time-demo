@@ -50,6 +50,9 @@ a{color:inherit}
 .hero .note{margin-top:22px;font-size:14px;color:var(--dim)}
 .stage{position:relative;aspect-ratio:4/5;max-height:78svh;justify-self:end;width:100%}
 .stage .photo{position:absolute;inset:0;border-radius:36px;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:-6% -10%;background:radial-gradient(60% 55% at 55% 45%,rgba(212,245,66,.2),rgba(212,245,66,0) 70%);pointer-events:none}
+.hphone{position:absolute;top:0;bottom:0;right:4%;aspect-ratio:390/844;border-radius:44px;padding:9px;background:#1C1C1E;box-shadow:0 0 0 1px #3A3A3C,0 40px 90px rgba(0,0,0,.65);transform:rotate(3deg)}
+.hphone img{display:block;width:100%;height:100%;border-radius:36px;object-fit:cover;object-position:top}
 .stage .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .stage .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85))}
 .hbib{position:absolute;left:-12%;bottom:9%;width:min(320px,64%);background:#F6F4EE;color:#0B0D10;border-radius:14px;padding:18px 20px 16px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.55)}
@@ -175,7 +178,7 @@ footer a{text-decoration:none}footer .brand{color:#fff}footer a:hover{color:#fff
       <div class="note">Funciona no navegador do celular. Sem baixar nada.</div>
     </div>
     <div class="stage">
-      <div class="photo"><img src="/app/hero-socio.jpg" alt="Corredor com a camiseta do Target Time" width="900" height="1350" fetchpriority="high"></div>
+      <div class="hphone"><img src="/assets/tela-corrida.jpg" alt="Tela de uma corrida de 5K validada no Target Time, com tempo, ritmo e mapa" width="780" height="1688" fetchpriority="high"></div>
       <div class="hbib" id="clock" aria-label="Exemplo: 5 quilômetros em 24 minutos e 7 segundos, número 001 em Natal">
         <div class="k">CORRIDA 5K · NATAL</div>
         <div class="n">001</div>
