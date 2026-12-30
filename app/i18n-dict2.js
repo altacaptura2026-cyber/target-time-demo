@@ -1,5 +1,8 @@
 /* Target Time · dicionário, parte 2: avisos, erros, telas menos visitadas e regras com nomes. */
 Object.assign(window.TT_DICT, {
+"Você subiu para o 3º lugar":["You moved up to 3rd place","Subiste al 3.º puesto"],
+"✓ Validado":["✓ Verified","✓ Validado"],
+"▲ 1":["▲ 1","▲ 1"],
 "As notificações no celular chegam em uma próxima versão do app.":["Phone notifications arrive in an upcoming version of the app.","Las notificaciones en el móvil llegan en una próxima versión de la app."],
 ". A equipe Target Time confere e aprova.":[". The Target Time team reviews and approves it.",". El equipo de Target Time lo revisa y aprueba."],
 ". Abra o e-mail para confirmar e depois entre.":[". Open the email to confirm, then sign in.",". Abre el correo para confirmar y luego entra."],
