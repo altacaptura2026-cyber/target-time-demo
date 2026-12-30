@@ -9,6 +9,7 @@ def rep(a, b):
     s = s.replace(a, b)
 rep('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/app/">\n<meta name="robots" content="noindex">')
 rep('<link rel="manifest" href="manifest.webmanifest">\n', '')
+rep('if (/*LANGGATE*/true &&', 'if (/*LANGGATE*/false &&')  # a demonstração não pergunta o idioma
 rep('<title>Target Time</title>', '<title>Target Time · Demonstração</title>')
 rep('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>', '<script src="/demo/demo-data.js"></script>')
 rep("if (!NATIVE && 'serviceWorker' in navigator) navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).then(r => { swReg = r; }).catch(() => {});", '')

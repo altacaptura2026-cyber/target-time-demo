@@ -78,6 +78,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </style>
 </head>
 <body>
+<!-- ESCOLHA DE IDIOMA: só na primeira vez. Depois fica em Você → Configurações → Idioma e unidades. -->
+<div class="lgate notr" id="lgate" hidden>
+  <div class="wm">TARGET<i>|</i>TIME</div>
+  <h1 id="lg-h"></h1><p id="lg-p"></p>
+  <div class="lg-list" role="radiogroup"><button type="button" role="radio" data-lg="pt"><span>Português<small>Brasil</small></span><i></i></button><button type="button" role="radio" data-lg="en"><span>English<small>United States</small></span><i></i></button><button type="button" role="radio" data-lg="es"><span>Español<small>Latinoamérica · España</small></span><i></i></button></div>
+  <button type="button" class="lg-go" id="lg-go"></button>
+</div>
+<script>
+(function () {
+  var LANGS = ['pt', 'en', 'es'], saved = null, g = document.getElementById('lgate');
+  try { saved = localStorage.getItem('tt-lang'); } catch (_) {}
+  var fromUrl = /[?&]lang=(pt|en|es)\b/.test(location.search);
+  if (/*LANGGATE*/false && LANGS.indexOf(saved) < 0 && !fromUrl) open();
+  function open() {
+    var nav = (navigator.language || 'pt').toLowerCase(), cur = LANGS.indexOf(saved) >= 0 ? saved : nav.indexOf('pt') === 0 ? 'pt' : nav.indexOf('es') === 0 ? 'es' : 'en';
+    var T = { pt: ['Escolha seu idioma', 'Você pode mudar depois em Configurações.', 'Continuar'], en: ['Choose your language', 'You can change it later in Settings.', 'Continue'], es: ['Elige tu idioma', 'Puedes cambiarlo después en Ajustes.', 'Continuar'] };
+    function paint() { document.getElementById('lg-h').textContent = T[cur][0]; document.getElementById('lg-p').textContent = T[cur][1]; document.getElementById('lg-go').textContent = T[cur][2];
+      [].forEach.call(g.querySelectorAll('[data-lg]'), function (b) { var on = b.getAttribute('data-lg') === cur; b.className = on ? 'on' : ''; b.setAttribute('aria-checked', on); }); }
+    g.addEventListener('click', function (e) { var b = e.target.closest('[data-lg]'); if (b) { cur = b.getAttribute('data-lg'); paint(); } });
+    document.getElementById('lg-go').addEventListener('click', function () { if (window.TT && TT.setLang) { if (TT.lang === cur && TT.chosen) g.hidden = true; else TT.setLang(cur); } else { try { localStorage.setItem('tt-lang', cur); } catch (_) {} location.reload(); } });
+    paint(); g.hidden = false;
+  }
+  window.ttLangGate = open;
+})();
+</script>
 <aside class="deskside" aria-label="Sobre o Target Time">
   <svg width="56" height="56" viewBox="96 96 320 320" aria-hidden="true"><circle cx="256" cy="272" r="97" fill="none" stroke="#D4F542" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="86.1 100" transform="rotate(272 256 272)"/><rect x="216" y="112" width="80" height="30" rx="15" fill="#D4F542"/><rect x="245" y="136" width="22" height="34" rx="4" fill="#D4F542"/><path d="M208 282L240 318L326 212" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div class="ds-brand">TARGET <b>TIME</b></div>
@@ -317,8 +342,7 @@ nav button[aria-current=page] .navav{box-shadow:0 0 0 2px var(--lime)}
 /* ===== primeiro contato ===== */
 #s-welcome{padding:0;background:#000;overflow:hidden}
 #s-welcome > *{margin:0}
-.wl-logo{position:absolute;top:max(env(safe-area-inset-top),26px);left:20px;right:0;z-index:3;display:flex;justify-content:flex-start;pointer-events:none}
-@media(max-width:350px){.wl-logo .wm{font-size:29px!important}}
+.wl-logo{position:absolute;top:max(env(safe-area-inset-top),26px);left:0;right:0;z-index:3;display:flex;justify-content:center;pointer-events:none}
 .wl-logo .brand{font-size:34px;color:#fff;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
 .wl-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
 .wl-track::-webkit-scrollbar{display:none}
@@ -862,7 +886,13 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 @media(prefers-reduced-motion:reduce){.wstk,.warc,.wline,.wbib{animation:none;opacity:1}}
 .wstep.wtop{padding-top:max(env(safe-area-inset-top),8px)}
 .pvr{animation:pvr 1.2s .3s ease-out both}@keyframes pvr{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.pvr{animation:none}}
-.lngsw{position:absolute;top:calc(max(env(safe-area-inset-top),14px) + 6px);right:16px;z-index:6;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(11,13,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.lngsw button{font:700 12px Inter,sans-serif;letter-spacing:.04em;color:#B9B9B9;padding:6px 10px;border-radius:999px;background:none;border:0}.lngsw button.on{background:#D4F542;color:#0B0D10}.lngrow{display:flex;gap:8px;margin:10px 0 18px}.lngrow button{flex:1;padding:14px 8px;border-radius:14px;font:700 15px Inter,sans-serif;color:#EDEDED;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border:0}.lngrow button.on{background:#D4F542;color:#0B0D10;box-shadow:none}
+.lngsw{position:absolute;top:calc(max(env(safe-area-inset-top),14px) + 6px);right:16px;z-index:6;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(11,13,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.lngsw button{font:700 12px Inter,sans-serif;letter-spacing:.04em;color:#B9B9B9;padding:6px 10px;border-radius:999px;background:none;border:0}.lngsw button.on{background:#D4F542;color:#0B0D10}.lgate{position:fixed;inset:0;z-index:9000;background:#000;display:flex;flex-direction:column;padding:calc(max(env(safe-area-inset-top),26px) + 6px) 24px calc(max(env(safe-area-inset-bottom),18px) + 14px)}.lgate[hidden]{display:none}
+.lgate .wm{display:block;font-size:30px;text-align:center}.lgate h1{font:800 34px/1.04 'Big Shoulders Display',Inter,sans-serif;text-transform:uppercase;color:#F6F4EE;margin:auto 0 6px;letter-spacing:.01em}.lgate p{font:500 15px/1.4 Inter,sans-serif;color:#8E96A0;margin:0 0 22px}
+.lgate .lg-list{display:flex;flex-direction:column;gap:10px;margin-bottom:auto}.lgate .lg-list button{display:flex;align-items:center;gap:14px;width:100%;padding:17px 18px;border-radius:18px;border:0;text-align:left;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#EDEDED;font:600 17px Inter,sans-serif;transition:background .15s,box-shadow .15s}
+.lgate .lg-list button small{display:block;font:500 12.5px Inter,sans-serif;color:#7C848E;margin-top:2px}.lgate .lg-list button i{margin-left:auto;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);flex:none}
+.lgate .lg-list button.on{background:rgba(212,245,66,.1);box-shadow:inset 0 0 0 1.5px #D4F542}.lgate .lg-list button.on i{background:#D4F542;box-shadow:inset 0 0 0 5px #0B0D10,0 0 0 2px #D4F542}
+.lgate .lg-go{width:100%;padding:17px;border-radius:999px;border:0;background:#D4F542;color:#0B0D10;font:700 17px Inter,sans-serif}.lgate .lg-go:focus-visible,.lgate .lg-list button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lngrow{display:flex;gap:8px;margin:10px 0 18px}.lngrow button{flex:1;padding:14px 8px;border-radius:14px;font:700 15px Inter,sans-serif;color:#EDEDED;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border:0}.lngrow button.on{background:#D4F542;color:#0B0D10;box-shadow:none}
 .scr{padding-top:calc(max(env(safe-area-inset-top),44px) + 34px)!important}.scr>.hdr{top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));margin-top:calc(-1 * (max(env(safe-area-inset-top),44px) + 34px));padding-top:calc(max(env(safe-area-inset-top),44px) + 40px)}.lngsw{top:calc(max(env(safe-area-inset-top),44px) + 44px)!important}.demo-chip{position:absolute;left:50%;transform:translateX(-50%);top:max(env(safe-area-inset-top),8px);z-index:40;display:flex;gap:8px;align-items:center;white-space:nowrap;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(22,22,22,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font:600 12px Inter,sans-serif;color:#A3A3A3;text-decoration:none}.demo-chip b{background:#D4F542;color:#000;border-radius:999px;padding:4px 10px;font-weight:700}
 </style>
 
@@ -870,7 +900,6 @@ textarea{width:100%;background:#161616;border:0;border-radius:14px;padding:14px 
 <!-- PRIMEIRO CONTATO -->
 <section class="scr" id="s-welcome">
   <div class="wl-logo"><div class="wm" style="font-size:40px">TARGET<i>|</i>TIME</div></div>
-  <div class="lngsw notr" id="lngsw" role="group" aria-label="Idioma"><button data-lng="pt">PT</button><button data-lng="en">EN</button><button data-lng="es">ES</button></div>
   <div class="wl-track" id="wl-track"><div class="wl-slide hero"><div class="wl-photo" style="background-image:url('hero-socio.jpg')"></div><div class="wl-copy">Cada segundo conta.<br>Agora ele vale posição.<small>O ranking de corrida de Natal, conferido pelo GPS do seu relógio.</small></div></div><div class="wl-slide"><div class="wl-photo" style="background-image:url('https://images.unsplash.com/photo-1760315972424-1637530daead?w=900&q=70&auto=format&fit=crop')"></div>
       <div class="wl-phone"><div class="wl-scr"><div class="mh"><i></i><b>Início</b><i></i></div><div class="mb"><div style="font-size:12px;font-weight:800">Corrida 5K · Natal</div>
   <div class="mrow"><span class="p" style="color:#F5C842">1</span><span class="a">AL</span><span class="n">Ana Lima</span><span class="t">19:42</span></div>
