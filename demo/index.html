@@ -683,16 +683,25 @@ button,.row,.card,.ck2,.rb,.go,.btn{-webkit-tap-highlight-color:transparent}
 .seg2 button{height:34px;padding:0 16px;border-radius:9px;font:700 13px Inter,sans-serif;color:#8B949E}
 .seg2 button[aria-pressed=true]{background:#fff;color:#000}
 .lanes{position:relative}
-.lane{display:flex;align-items:center;width:100%;height:52px;border-top:1px solid rgba(255,255,255,.07);text-align:left;color:var(--ink)}
-.ltrk{position:relative;flex:1;min-width:0;height:52px;display:block}
-.ltrk .st{position:absolute;left:0;top:16px;height:20px;border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(255,255,255,0),#E9EEF2);opacity:.5;transform-origin:left center;animation:laneRun 1.3s cubic-bezier(.16,.84,.3,1) both}
-.lane.you .st{background:linear-gradient(90deg,rgba(212,245,66,0),#D4F542);opacity:1}
+.lane{display:flex;align-items:center;width:100%;height:58px;border-top:1px solid rgba(255,255,255,.07);text-align:left;color:var(--ink)}
+.ltrk{position:relative;flex:1;min-width:0;height:58px;display:block}
+/* a raia: uma linha fina sob o nome, com o corredor na ponta. O nome nunca fica por cima da barra. */
+.ltrk .st{position:absolute;left:0;bottom:9px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(233,238,242,0),rgba(233,238,242,.55));transform-origin:left center}
+.ltrk .st::after{content:"";position:absolute;right:-3px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#E9EEF2;box-shadow:0 0 0 2px #000}
+.lane.you{background:linear-gradient(90deg,rgba(212,245,66,.10),rgba(212,245,66,0) 72%)}
+.lane.you .st{background:linear-gradient(90deg,rgba(212,245,66,0),#D4F542);height:4px}.lane.you .st::after{background:#D4F542;width:9px;height:9px;margin-top:-4.5px;box-shadow:0 0 0 2px #000,0 0 12px rgba(212,245,66,.8)}
+.lnm .upchip{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:99px;background:var(--lime);color:#0B0D10;font:800 10px Inter,sans-serif;vertical-align:1px}
+.lane.p1 .lnm em{color:#F5C842}.lane.p2 .lnm em{color:#C9D3E6}.lane.p3 .lnm em{color:#E0A96D}
+.lane.p1 .lnm .av{box-shadow:0 0 0 1.5px #F5C842}.lane.p2 .lnm .av{box-shadow:0 0 0 1.5px #C9D3E6}.lane.p3 .lnm .av{box-shadow:0 0 0 1.5px #E0A96D}
+.lane.p1 .lnm b,.lane.p2 .lnm b,.lane.p3 .lnm b{font-weight:800}
+@media (prefers-reduced-motion:no-preference){.ltrk .st{animation:laneRun 1.3s cubic-bezier(.16,.84,.3,1) both}.bib{animation:bibIn .75s cubic-bezier(.3,1.35,.5,1) both}}
+@keyframes bibIn{from{opacity:0;transform:rotate(-7deg) translateY(-22px) scale(.94)}}
 @keyframes laneRun{from{transform:scaleX(0)}}
-.lnm{position:absolute;inset:0;display:flex;align-items:center;gap:8px;min-width:0;padding-right:10px}
+.lnm{position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;gap:8px;min-width:0;padding-right:10px}
 .lnm em{font:700 11px/1 'JetBrains Mono',monospace;font-style:normal;color:#8B949E;flex:none}
 .lane.you .lnm em{color:var(--lime)}
 .lnm .av{width:28px;height:28px;font-size:11px;flex:none}
-.lnm b{font:700 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px #000}
+.lnm b{font:700 15px Inter,sans-serif;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lnm small{font-weight:600;font-size:11px;color:var(--lime)}
 .ltm{width:78px;flex:none;padding-left:14px;font-family:'JetBrains Mono',monospace;white-space:nowrap}
 .ltm b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -1612,7 +1621,7 @@ async function drawRank(){
   if (!rows.length) { $('#list').innerHTML = `<div class="card empty">Ninguém cruzou esta linha ainda.<br>Envie seu tempo e seja o 001.</div>`; return; }
   const t0 = rows[0].time_s, maxGap = Math.max(30, rows[rows.length - 1].time_s - t0);
   const lanes = rows.map((r, i) => { const you = r.user_id === me.id, g = r.time_s - t0;
-    return `<button class="lane ${you ? 'you' : ''}" data-ath="${r.user_id}"><span class="ltrk"><i class="st" style="width:${(100 - g / maxGap * 58).toFixed(1)}%;animation-delay:${Math.min(i, 12) * 60}ms"></i><span class="lnm"><em>${String(i + 1).padStart(3, '0')}</em><span class="av">${avIn(r.name, r.avatar_url)}</span><b>${esc(r.name)}<i class="pmk-slot" data-pm="${r.user_id}"></i>${you ? ' <small>(você)</small>' : ''}</b></span></span><span class="ltm"><b>${fmt(r.time_s)}</b><small>${g ? '+' + fmt(g) : 'líder'}</small></span></button>`; }).join('');
+    return `<button class="lane ${you ? 'you' : ''}${i < 3 ? ' p' + (i + 1) : ''}" data-ath="${r.user_id}"><span class="ltrk"><i class="st" style="width:${(100 - g / maxGap * 58).toFixed(1)}%;animation-delay:${Math.min(i, 12) * 60}ms"></i><span class="lnm"><em>${String(i + 1).padStart(3, '0')}</em><span class="av">${avIn(r.name, r.avatar_url)}</span><b>${esc(r.name)}<i class="pmk-slot" data-pm="${r.user_id}"></i>${you ? ' <small>(você)</small>' : ''}</b></span></span><span class="ltm"><b>${fmt(r.time_s)}</b><small>${g ? '+' + fmt(g) : 'líder'}</small></span></button>`; }).join('');
   let track = '';
   if (rview === 'pista') {
     const W = 280, H = 330, rad = 96, cx = W / 2, st = H - 2 * rad, per = 2 * st + 2 * Math.PI * rad, ymid = H / 2 + 20, half = st / 2, lap = Math.max(300, maxGap * 1.3);
@@ -1624,6 +1633,15 @@ async function drawRank(){
     track = `<div class="trackw"><svg viewBox="-74 0 ${W + 148} ${H + 40}" role="img" aria-label="Pista vista de cima com os atletas posicionados pela diferença de tempo"><rect x="${cx - rad}" y="20" width="${2 * rad}" height="${H}" rx="${rad}" fill="none" stroke="#12161B" stroke-width="40"/><rect x="${cx - rad}" y="20" width="${2 * rad}" height="${H}" rx="${rad}" fill="none" stroke="#2A323C" stroke-width="1.5" stroke-dasharray="6 8"/><line x1="${fx - 24}" y1="${fy - 14}" x2="${fx + 24}" y2="${fy - 14}" stroke="#fff" stroke-width="2.5"/>${dots}<text x="${cx}" y="${H / 2 + 4}" text-anchor="middle" font-family="Big Shoulders Display,sans-serif" font-weight="900" font-size="60" fill="#fff">${fmt(ref.time_s)}</text><text x="${cx}" y="${H / 2 + 30}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#D4F542">${yi === 0 && rows[1] ? fmt(rows[1].time_s - ref.time_s) + ' de vantagem' : yi > 0 ? fmt(ref.time_s - t0) + ' atrás do líder' : 'tempo do líder'}</text></svg><p>Se todos largassem juntos hoje, a volta final seria assim.</p></div>`;
   }
   $('#list').innerHTML = track + `<div class="lanes">${lanes}<u class="fline"></u></div>`; markPros($('#list'));
+  // ultrapassagem: se você subiu desde a última vez que abriu este ranking, a sua raia sobe até o novo lugar
+  try { const k = 'tt-pos:' + cat + ':' + scope + ':' + (typeof agef === 'string' ? agef : ''), prev = +localStorage.getItem(k) || 0, now = yi + 1, el = $('#list .lane.you');
+    if (yi >= 0) localStorage.setItem(k, now);
+    if (el && prev && now < prev) { const up = prev - now;
+      drawRank.up = { k, up, t: Date.now() };
+      setTimeout(() => toast(up === 1 ? 'Você subiu 1 posição' : `Você subiu ${up} posições`), 900); }
+    const u = drawRank.up; if (el && u && u.k === k && Date.now() - u.t < 9000) { const b = el.querySelector('.lnm b'); if (b) b.insertAdjacentHTML('beforeend', ` <small class="upchip">▲ ${u.up}</small>`);
+      const age = Date.now() - u.t; // a lista pode ser redesenhada logo em seguida: a subida recomeça de onde faz sentido
+      if (age < 1200 && !matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.position = 'relative'; el.style.zIndex = 2; el.animate([{ transform: `translateY(${Math.min(u.up, 5) * 58}px)`, backgroundColor: '#39431A' }, { transform: 'none', backgroundColor: '#39431A', offset: .7 }, { transform: 'none', backgroundColor: '#0d0f08' }], { duration: 1500, delay: Math.max(0, 450 - age), easing: 'cubic-bezier(.3,0,.1,1)', fill: 'backwards' }); } } } catch (_) {}
 }
 async function drawNumbers(best, o = {}){
   const box = $(o.box || '#p-nums'); if (!box) return; const scr = o.scr || 'prof', mine = !o.scr;

@@ -1,5 +1,8 @@
 /* Target Time · dicionário, parte 2: avisos, erros, telas menos visitadas e regras com nomes. */
 Object.assign(window.TT_DICT, {
+"Você subiu 1 posição":["You moved up 1 place","Subiste 1 puesto"],
+"Você subiu # posições":["You moved up # places","Subiste # puestos"],
+"▲ #":["▲ #","▲ #"],
 "Média #:#":["Avg #:#","Media #:#"],
 "Você subiu para o 3º lugar":["You moved up to 3rd place","Subiste al 3.º puesto"],
 "✓ Validado":["✓ Verified","✓ Validado"],
