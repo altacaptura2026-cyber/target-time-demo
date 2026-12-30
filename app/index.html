@@ -295,6 +295,15 @@ body{font-family:Inter,system-ui,-apple-system,sans-serif}
 /* feed */
 .post{background:var(--card);border-radius:0;padding:18px 18px 8px;margin:0}
 .post+.post{border-top:8px solid #000}
+/* corrida no feed: o tempo é o herói, a prova aparece como marca d'água */
+.fres{position:relative;display:block;width:100%;text-align:left;margin-top:14px;padding:14px 16px 15px;border-radius:20px;background:linear-gradient(150deg,#1D1F21,#0F1011 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.fres:active{transform:scale(.985)}.fres{transition:transform .15s}
+@media (prefers-reduced-motion:no-preference){.post .act button[aria-pressed=true] svg{animation:likePop .38s cubic-bezier(.3,1.7,.5,1)}}@keyframes likePop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:none}}
+.rsc-wm{position:absolute;right:10px;bottom:-14px;font:900 118px/1 'Big Shoulders Display',sans-serif;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1.5px rgba(212,245,66,.24);pointer-events:none;user-select:none}
+.fres.of .rsc-wm{-webkit-text-stroke-color:rgba(245,200,66,.3)}.fres.of{box-shadow:inset 0 0 0 1px rgba(245,200,66,.28)}
+.rsc-hd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}.rsc-cat{font-size:14px;font-weight:700;color:#D9DBDD}
+.rsc-time{position:relative;display:block;margin-top:8px;font:900 68px/.84 'Big Shoulders Display',sans-serif;color:#fff;font-variant-numeric:tabular-nums}.rsc-time.long{font-size:54px}
+.rsc-meta{position:relative;display:flex;align-items:center;gap:8px;margin-top:10px;font:600 13px 'JetBrains Mono',monospace;color:#B4BAC2}.rsc-meta i{width:3px;height:3px;border-radius:50%;background:#5B616B}
 .post .who{display:flex;align-items:center;gap:12px}
 .post .who .av{width:46px;height:46px;border-radius:14px;font-size:15px}
 .post .act{display:flex;justify-content:space-around;border-top:1px solid #232323;margin-top:14px;padding:4px 0}
@@ -1745,9 +1754,9 @@ async function drawFeed(){
       return `<article class="post">${head(r, you, `<button class="pmenu" data-pmenu="${r.id}" data-own="${you ? 1 : 0}" aria-label="Mais opções">${DOTS}</button>`)}<img class="pphoto" src="${esc(r.photo_url)}" alt="Foto publicada por ${esc(r.profiles?.name || 'atleta')}" loading="lazy">${r.caption ? `<p class="pcap">${esc(r.caption)}</p>` : ''}${bar('p', r.id, n, on, nc, hid, you)}</article>`; }
     const n = kud.filter(k => k.result_id === r.id).length, on = kud.some(k => k.result_id === r.id && k.user_id === me.id), nc = com.filter(c => c.result_id === r.id).length, C = catOf(r.category);
     return `<article class="post">${head(r, you, '')}
-    <button data-act="${r.id}" style="display:block;width:100%;text-align:left"><div class="h2" style="margin-top:14px">${r.level === 'oficial' ? 'Prova oficial · ' + C.label : C.label + ' validada'}</div>
-    <div class="sr">${C.km ? `<div><span>Distância</span><b>${String(C.km.toFixed(C.km % 1 ? 2 : 0)).replace('.', ',')} km</b></div><div><span>Ritmo</span><b>${paceOf(r.time_s, C.km)}</b></div>` : ''}<div><span>Tempo</span><b>${fmt(r.time_s)}</b></div></div>
-    </button><div class="lvtag">${lvBadge(r.level)}</div>${bar('r', r.id, n, on, nc, hid, you)}</article>`; }).join('')
+    <button class="fres${r.level === 'oficial' ? ' of' : ''}" data-act="${r.id}"><span class="rsc-wm notr" aria-hidden="true">${esc((C.short || '').replace('Meia', '21K'))}</span><span class="rsc-hd"><span class="rsc-cat">${esc(C.label)}</span><span class="lvtag" style="margin:0">${lvBadge(r.level)}</span></span>
+    <b class="rsc-time notr${fmt(r.time_s).length > 5 ? ' long' : ''}">${fmt(r.time_s)}</b>${C.km ? `<span class="rsc-meta"><span>${paceOf(r.time_s, C.km)}</span><i></i><span>${String(C.km.toFixed(C.km % 1 ? 2 : 0)).replace('.', ',')} km</span></span>` : ''}
+    </button>${bar('r', r.id, n, on, nc, hid, you)}</article>`; }).join('')
     : `<div class="card empty" style="margin:12px 18px 0">${feedTab === 'fol' ? 'Você ainda não segue ninguém com publicações. Use a lupa para achar atletas e toque em “Seguir”.' : 'Ainda não há nada por aqui. Poste a primeira foto ou envie uma corrida.'}</div>`);
   drawBibStrip(); drawPrzStrip();
 }
